@@ -28,7 +28,7 @@ T3 → T4 → T5
 ```
 
 ## Task Breakdown
-### T1: Photo
+### T1: Photo ✅
 **What**: Foto com espaço reservado 4:5 quando não há `src` (HERO-12, HERO-13).
 **Where**: `src/components/Photo.astro`
 **Depends on**: None

@@ -69,8 +69,8 @@ Hoje a Home só mostra o h1 solto, com ".NET" sozinho na segunda linha em 1440px
 | HERO-09 | AC 9 | T3 | Pending |
 | HERO-10 | AC 10 | T2 | Pending |
 | HERO-11 | AC 11 | T5 | Pending |
-| HERO-12 | AC 12 | T1 | Pending |
-| HERO-13 | AC 13 | T1 | Pending |
+| HERO-12 | AC 12 | T1 | Done |
+| HERO-13 | AC 13 | T1 | Done |
 | HERO-14 | AC 14 | T3 | Pending |
 | HERO-15 | AC 15 | T4 | Pending |
 | HERO-16 | AC 16 | T4 | Pending |
