@@ -21,9 +21,29 @@ describe('parseContent', () => {
     expect(() => parseContent(input)).toThrow(/pessoa\.email/);
   });
 
-  it('recusa campo desconhecido (BOOT-07)', () => {
+  // Todo objeto do schema é estrito: campo inventado em qualquer nível derruba o build.
+  const objectPaths = [
+    '',
+    'pessoa',
+    'hero',
+    'hero.acoes.0',
+    'hero.destaques.0',
+    'sobre',
+    'sobre.formacao.0',
+    'experiencia',
+    'experiencia.empresas.0',
+    'experiencia.empresas.0.entregas.0',
+    'projetos',
+    'projetos.itens.0',
+    'contato',
+    'rodape',
+  ];
+
+  it.each(objectPaths)('recusa campo desconhecido em "%s" (BOOT-07)', (path) => {
     const input = clone();
-    input.experiencia.empresas[0].salario = 'confidencial';
-    expect(() => parseContent(input)).toThrow(/experiencia\.empresas\.0.*salario/s);
+    const target = path === '' ? input : path.split('.').reduce((obj, key) => obj[key], input);
+    target.campo_inventado = 'x';
+    const where = path === '' ? '\\(raiz\\)' : path.replaceAll('.', '\\.');
+    expect(() => parseContent(input)).toThrow(new RegExp(`${where}: .*campo_inventado`));
   });
 });
