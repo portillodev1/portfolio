@@ -16,6 +16,7 @@ O agente não se autoavalia: quem decide "pronto" é `scripts/verify.sh`.
 - Bug corrigido entra com teste de regressão que falha sem o fix.
 - e2e roda contra o servidor buildado (`node dist/server/entry.mjs`), não o dev server.
 - Seção nova da página entra no `a11y.spec.ts` (claro e escuro), sem exceções de regra axe.
+- axe e medidas de layout rodam depois de `document.getAnimations()` terminarem (estado final).
 - Seletores por papel e nome acessível (`getByRole('heading', { level: 1 })`), não por classe.
 - Sem rede externa: o site não faz request a terceiros.
 

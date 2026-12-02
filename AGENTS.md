@@ -24,6 +24,7 @@ Node), TypeScript, conteúdo em `src/content/content.json`, tokens gerados do Fi
 - Editar `src/styles/tokens.css` ou `docs/design/tokens.json` à mão (são gerados).
 - Escrever cor, espaçamento ou fonte literal em componente (use os tokens).
 - Colocar o Claude como autor ou adicionar `Co-Authored-By`/atribuição a IA em commit ou PR.
+- Commitar ou dar push direto na `main`: toda feature vai por branch + PR revisado pelo dono.
 - Enfraquecer, pular ou apagar teste para o gate passar.
 
 ## Comece aqui
@@ -59,7 +60,9 @@ Node), TypeScript, conteúdo em `src/content/content.json`, tokens gerados do Fi
 ## Git e limpeza
 - Conventional Commits (`feat(hero): ...`), um commit por tarefa, autor = dono do repo.
   O hook `scripts/hooks/commit-msg` valida o formato e barra atribuição a IA.
-- Commit só com aprovação do dono; push, PR e merge só com pedido explícito.
-- Feature aprovada: apague `tasks.md`; preserve `spec.md`, `design.md`, `validation.md`,
+- Uma branch por feature (`feat/<slug>`, criada da `main` atualizada); PR para a `main`.
+  O dono revisa e faz o merge; o agente nunca faz merge (ADR-0004).
+- Commit só com aprovação do dono; push e PR só com pedido explícito.
+- Feature aprovada (PR mergeado): apague `tasks.md`; preserve `spec.md`, `design.md`, `validation.md`,
   `STATE.md`, `ROADMAP.md`, `rules/`, `docs/`, `HARNESS.md`.
 - No `loop-engineering`, limpe só quando o loop inteiro terminar e for aprovado.

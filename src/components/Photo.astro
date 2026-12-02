@@ -1,0 +1,34 @@
+---
+// Foto do hero (4:5). Sem `src` reserva o espaço com um bloco decorativo, para a página não
+// pular quando a foto chegar (handoff › Foto ausente).
+interface Props {
+  src?: string;
+  alt: string;
+  width: number;
+  height: number;
+}
+
+const { src, alt, width, height } = Astro.props;
+---
+
+{src ? (
+  <img class="photo" src={src} alt={alt} width={width} height={height} loading="eager" />
+) : (
+  <div class="photo placeholder" aria-hidden="true" />
+)}
+
+<style>
+  .photo {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 5;
+    border: 1px solid var(--color-border-default);
+    border-radius: var(--radius-md);
+    object-fit: cover;
+  }
+
+  .placeholder {
+    background: var(--color-bg-surface);
+  }
+</style>

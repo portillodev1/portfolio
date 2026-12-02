@@ -47,7 +47,7 @@ export function generate({ vars, textStyles }) {
   for (const [k, v] of Object.entries(vars.Radius))
     out += `  ${css(k)}: ${v === 999 ? '999px' : px(v)};\n`;
   out += `\n  /* Famílias */\n`;
-  out += `  --font-family-display: "Source Serif 4", Georgia, serif;\n  --font-family-body: "Libre Franklin", system-ui, sans-serif;\n  --font-family-mono: "IBM Plex Mono", ui-monospace, monospace;\n`;
+  out += `  --font-family-display: "Source Serif 4 Variable", "Source Serif 4", Georgia, serif;\n  --font-family-body: "Libre Franklin", system-ui, sans-serif;\n  --font-family-mono: "IBM Plex Mono", ui-monospace, monospace;\n`;
   out += `\n  /* Tamanhos por breakpoint (nomes iguais ao code syntax do Figma) */\n`;
   for (const [k, v] of Object.entries(T))
     if (k.startsWith('font/size') || k.startsWith('font/line-height'))

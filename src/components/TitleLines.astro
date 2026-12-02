@@ -1,0 +1,16 @@
+---
+// Conteúdo de um título com quebra depois da primeira vírgula (splitHeading). Sem vírgula,
+// texto corrido. O espaço antes do <br> mantém "Portillo, desenvolvedor" no textContent.
+import { splitHeading } from '~/lib/heading';
+
+interface Props {
+  text: string;
+}
+
+const [first, second] = splitHeading(Astro.props.text);
+---
+
+{first}
+{second && ' '}
+{second && <br />}
+{second}
