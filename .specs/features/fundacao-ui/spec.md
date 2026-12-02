@@ -67,32 +67,32 @@ de seção, NavBar com tema e menu, rodapé); sem eles, cada seção reinventari
 ## Requirement Traceability
 | Requirement ID | Story | Task | Status |
 |---|---|---|---|
-| UI-01 | AC 1 | T3 | Done |
-| UI-02 | AC 2 | T4 | Done |
-| UI-03 | AC 3 | T4 | Done |
-| UI-04 | AC 4 | T4 | Done |
-| UI-05 | AC 5 | T5 | Done |
-| UI-06 | AC 6 | T7 | Done |
-| UI-07 | AC 7 | T8 | Done |
-| UI-08 | AC 8 | T6 | Done |
-| UI-09 | AC 9 | T1 | Done |
-| UI-10 | AC 10 | T9 | Done |
-| UI-11 | AC 11 | T9 | Done |
-| UI-12 | AC 12 | T9 | Done |
-| UI-13 | AC 13 | T9 | Done |
-| UI-14 | AC 14 | T10 | Done |
-| UI-15 | AC 15 | T10 | Done |
-| UI-16 | AC 16 | T10 | Done |
-| UI-17 | AC 17 | T10 | Done |
-| UI-18 | AC 18 | T10 | Done |
-| UI-19 | AC 19 | T10 | Done |
-| UI-20 | AC 20 | T10 | Done |
-| UI-21 | AC 21 | T11 | Done |
-| UI-22 | AC 22 | T12 | Done |
-| UI-23 | AC 23 | T12 | Done |
-| UI-24 | AC 24 | T12 | Done |
-| UI-25 | AC 25 | T2 | Done |
-| UI-26 | AC 26 | T10 | Done |
+| UI-01 | AC 1 | T3 | Verified |
+| UI-02 | AC 2 | T4 | Verified |
+| UI-03 | AC 3 | T4 | Verified |
+| UI-04 | AC 4 | T4 | Verified |
+| UI-05 | AC 5 | T5 | Verified |
+| UI-06 | AC 6 | T7 | Verified |
+| UI-07 | AC 7 | T8 | Verified |
+| UI-08 | AC 8 | T6 | Verified |
+| UI-09 | AC 9 | T1 | Verified |
+| UI-10 | AC 10 | T9 | Verified |
+| UI-11 | AC 11 | T9 | Verified |
+| UI-12 | AC 12 | T9 | Verified |
+| UI-13 | AC 13 | T9 | Verified |
+| UI-14 | AC 14 | T10 | Verified |
+| UI-15 | AC 15 | T10 | Verified |
+| UI-16 | AC 16 | T10 | Verified |
+| UI-17 | AC 17 | T10 | Verified |
+| UI-18 | AC 18 | T10 | Verified |
+| UI-19 | AC 19 | T10 | Verified |
+| UI-20 | AC 20 | T10 | Verified |
+| UI-21 | AC 21 | T11 | Verified |
+| UI-22 | AC 22 | T12 | Verified |
+| UI-23 | AC 23 | T12 | Verified |
+| UI-24 | AC 24 | T12 | Verified |
+| UI-25 | AC 25 | T2 | Verified |
+| UI-26 | AC 26 | T10 | Verified |
 
 **Coverage:** 26 total, 26 mapped to tasks, 0 unmapped.
 

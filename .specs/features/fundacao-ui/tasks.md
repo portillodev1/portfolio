@@ -1,7 +1,7 @@
 # Fundação de UI Tasks
 
 Execute com a skill `tlc-spec-driven` (ative pelo nome; se não ativar, PARE).
-**Design**: `.specs/features/fundacao-ui/design.md` · **Status**: Approved
+**Design**: `.specs/features/fundacao-ui/design.md` · **Status**: Done
 
 ## Test Coverage Matrix
 > Guidelines found: `rules/tests.md`, `rules/implementation.md`, `AGENTS.md`.

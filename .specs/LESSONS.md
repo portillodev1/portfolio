@@ -20,6 +20,24 @@ Seen once or not yet corroborated. Tracked, not trusted.
 - evidence: validation.md M07b/M07c; src/lib/content.ts:48,50; tests/unit/content.test.ts:24-28 (content-schema)
 - last seen: 2026-12-02T18:53:07Z
 
+### L-002 - When an AC applies to every key of a schema block, parametrize the missing-key test over all keys instead of one representative
+- signal: `surviving_mutant` · recurrence: 1 feature(s) · scope: `content-schema` · harmful: 0
+- features: fundacao-ui
+- evidence: M19 tests/unit/content.test.ts:24 (UI-09) (content-schema)
+- last seen: 2026-12-02T20:29:22Z
+
+### L-003 - Pin spec-defined microcopy literals in one test against content.json; tests that read labels from content.json cannot detect copy drift
+- signal: `surviving_mutant` · recurrence: 1 feature(s) · scope: `content-copy` · harmful: 0
+- features: fundacao-ui
+- evidence: M24 tests/e2e/navbar.spec.ts:84 (UI-16) (content-copy)
+- last seen: 2026-12-02T20:29:22Z
+
+### L-004 - Touch-target checks must also run with collapsible panels open, since hidden elements are skipped
+- signal: `spec_precision_gap` · recurrence: 1 feature(s) · scope: `e2e-a11y` · harmful: 0
+- features: fundacao-ui
+- evidence: tests/e2e/a11y.spec.ts:83 (UI-23) (e2e-a11y)
+- last seen: 2026-12-02T20:29:22Z
+
 ## Quarantined (failed when applied - ignore)
 
 A confirmed lesson that recurred alongside failure. Kept for the maintainer to review.

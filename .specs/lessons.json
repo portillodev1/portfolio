@@ -3,7 +3,7 @@
   "promote_threshold": 2,
   "window_days": 45,
   "quarantine_threshold": 2,
-  "next_id": 2,
+  "next_id": 5,
   "lessons": [
     {
       "id": "L-001",
@@ -22,6 +22,60 @@
       ],
       "created": "2026-12-02T18:53:07Z",
       "last_seen": "2026-12-02T18:53:07Z"
+    },
+    {
+      "id": "L-002",
+      "key": "surviving_mutant::when an ac applies to every key of a schema block parametrize the missing key test over all keys instead of one representative",
+      "text": "When an AC applies to every key of a schema block, parametrize the missing-key test over all keys instead of one representative",
+      "signal": "surviving_mutant",
+      "scope": "content-schema",
+      "status": "candidate",
+      "features": [
+        "fundacao-ui"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "M19 tests/unit/content.test.ts:24 (UI-09) (content-schema)"
+      ],
+      "created": "2026-12-02T20:29:22Z",
+      "last_seen": "2026-12-02T20:29:22Z"
+    },
+    {
+      "id": "L-003",
+      "key": "surviving_mutant::pin spec defined microcopy literals in one test against content json tests that read labels from content json cannot detect copy drift",
+      "text": "Pin spec-defined microcopy literals in one test against content.json; tests that read labels from content.json cannot detect copy drift",
+      "signal": "surviving_mutant",
+      "scope": "content-copy",
+      "status": "candidate",
+      "features": [
+        "fundacao-ui"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "M24 tests/e2e/navbar.spec.ts:84 (UI-16) (content-copy)"
+      ],
+      "created": "2026-12-02T20:29:22Z",
+      "last_seen": "2026-12-02T20:29:22Z"
+    },
+    {
+      "id": "L-004",
+      "key": "spec_precision_gap::touch target checks must also run with collapsible panels open since hidden elements are skipped",
+      "text": "Touch-target checks must also run with collapsible panels open, since hidden elements are skipped",
+      "signal": "spec_precision_gap",
+      "scope": "e2e-a11y",
+      "status": "candidate",
+      "features": [
+        "fundacao-ui"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "tests/e2e/a11y.spec.ts:83 (UI-23) (e2e-a11y)"
+      ],
+      "created": "2026-12-02T20:29:22Z",
+      "last_seen": "2026-12-02T20:29:22Z"
     }
   ]
 }

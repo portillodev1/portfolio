@@ -6,7 +6,7 @@ parte em `docs/design/` (abra só o arquivo da feature).
 | # | Feature (slug) | Entrega | Design | Status |
 |---|---|---|---|---|
 | F0 | `bootstrap` | Esqueleto Astro + Node, tokens, schema de conteúdo, health, gates, CI | — | Concluída (validada) |
-| F1 | `fundacao-ui` | Ícones Feather, Button, IconButton, NavLink, Tag, SectionHeader; NavBar com tema e menu mobile; Footer | `components-actions.md`, `components-blocks.md` | Em andamento |
+| F1 | `fundacao-ui` | Ícones Feather, Button, IconButton, NavLink, Tag, SectionHeader; NavBar com tema e menu mobile; Footer | `components-actions.md`, `components-blocks.md` | Concluída (validada) |
 | F2 | `hero` | Selo de disponibilidade, h1, posicionamento, CTAs, 3 métricas, foto (placeholder), entrada em cascata | `sections-theme-motion.md` | Pendente |
 | F3 | `sobre` | Bio, formação, stack em 2 grupos | `sections-theme-motion.md` | Pendente |
 | F4 | `experiencia` | ExperienceEntry e DeliveryItem para N empresas e N entregas | `components-blocks.md` | Pendente |
