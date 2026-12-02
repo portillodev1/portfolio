@@ -59,7 +59,7 @@
   --radius-full: 999px;
 
   /* Famílias */
-  --font-family-display: "Source Serif 4", Georgia, serif;
+  --font-family-display: "Source Serif 4 Variable", "Source Serif 4", Georgia, serif;
   --font-family-body: "Libre Franklin", system-ui, sans-serif;
   --font-family-mono: "IBM Plex Mono", ui-monospace, monospace;
 
