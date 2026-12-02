@@ -41,7 +41,7 @@ T5 → T6 → T7 → T8
 **Done when**: `npm ci` instala; `astro check`, `eslint` e `prettier --check` passam.
 **Tests**: none
 **Gate**: build
-### T2: Gates e hook de commit
+### T2: Gates e hook de commit ✅
 **What**: `scripts/verify.sh quick|full` com `FAIL [sensor]`, `bootstrap.sh`, hook `commit-msg` e teste do hook.
 **Where**: `scripts/verify.sh`
 **Depends on**: T1
