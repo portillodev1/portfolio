@@ -92,7 +92,7 @@ T9 → T10 → T11 → T12
 **Depends on**: T10
 **Tests**: unit
 **Gate**: full
-### T12: Qualidade da Home montada
+### T12: Qualidade da Home montada ✅
 **What**: Ordem de foco, alvos de 44px e axe em 1440/390, dois temas, menu aberto (UI-22, UI-23, UI-24).
 **Where**: `tests/e2e/a11y.spec.ts`
 **Depends on**: T11
