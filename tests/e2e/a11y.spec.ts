@@ -92,3 +92,22 @@ for (const viewport of [MOBILE, DESKTOP]) {
     expect(small).toEqual([]);
   });
 }
+
+test('todo link do menu mobile aberto tem alvo ≥ 44×44px em 390px (UI-23)', async ({ page }) => {
+  await page.setViewportSize(MOBILE);
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Abrir menu' }).click();
+  const panel = page.locator('#menu-mobile');
+  await expect(panel).toBeVisible();
+
+  const targets = await panel.locator('a, button').all();
+  const small: string[] = [];
+  for (const target of targets) {
+    const box = await target.boundingBox();
+    if (!box || box.width < 44 || box.height < 44) {
+      small.push(`${(await target.innerText()).trim()}: ${box?.width ?? 0}×${box?.height ?? 0}`);
+    }
+  }
+  expect(targets).toHaveLength(5);
+  expect(small).toEqual([]);
+});
