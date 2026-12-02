@@ -56,7 +56,7 @@ T9 → T10 → T11 → T12
 **Depends on**: T4
 **Tests**: unit
 **Gate**: quick
-### T6: NavLink
+### T6: NavLink ✅
 **What**: Link de nav com sublinhado e `current` (UI-08).
 **Where**: `src/components/NavLink.astro`
 **Depends on**: T5
