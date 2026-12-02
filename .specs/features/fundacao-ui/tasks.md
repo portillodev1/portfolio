@@ -80,7 +80,7 @@ T9 → T10 → T11 → T12
 **Depends on**: None (fase 1 concluída)
 **Tests**: e2e
 **Gate**: full
-### T10: NavBar e menu mobile
+### T10: NavBar e menu mobile ✅
 **What**: NavBar desktop e mobile, painel, Esc, sticky, sem JS, reduced motion (UI-14..20, UI-26).
 **Where**: `src/components/NavBar.astro`
 **Depends on**: T9

@@ -1,5 +1,5 @@
 ---
-import ThemeToggle from '~/components/ThemeToggle.astro';
+import NavBar from '~/components/NavBar.astro';
 import Base from '~/layouts/Base.astro';
 import { content } from '~/lib/content';
 
@@ -7,8 +7,6 @@ const { pessoa, hero } = content;
 ---
 
 <Base title={`${pessoa.wordmark} · ${pessoa.cargo}`} description={hero.posicionamento}>
-  <header slot="header">
-    <ThemeToggle />
-  </header>
+  <NavBar slot="header" />
   <h1 class="t-display-xl">{hero.h1}</h1>
 </Base>

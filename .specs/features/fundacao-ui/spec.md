@@ -80,19 +80,19 @@ de seção, NavBar com tema e menu, rodapé); sem eles, cada seção reinventari
 | UI-11 | AC 11 | T9 | Done |
 | UI-12 | AC 12 | T9 | Done |
 | UI-13 | AC 13 | T9 | Done |
-| UI-14 | AC 14 | T10 | Pending |
-| UI-15 | AC 15 | T10 | Pending |
-| UI-16 | AC 16 | T10 | Pending |
-| UI-17 | AC 17 | T10 | Pending |
-| UI-18 | AC 18 | T10 | Pending |
-| UI-19 | AC 19 | T10 | Pending |
-| UI-20 | AC 20 | T10 | Pending |
+| UI-14 | AC 14 | T10 | Done |
+| UI-15 | AC 15 | T10 | Done |
+| UI-16 | AC 16 | T10 | Done |
+| UI-17 | AC 17 | T10 | Done |
+| UI-18 | AC 18 | T10 | Done |
+| UI-19 | AC 19 | T10 | Done |
+| UI-20 | AC 20 | T10 | Done |
 | UI-21 | AC 21 | T11 | Pending |
 | UI-22 | AC 22 | T12 | Pending |
 | UI-23 | AC 23 | T12 | Pending |
 | UI-24 | AC 24 | T12 | Pending |
 | UI-25 | AC 25 | T2 | Done |
-| UI-26 | AC 26 | T10 | Pending |
+| UI-26 | AC 26 | T10 | Done |
 
 **Coverage:** 26 total, 26 mapped to tasks, 0 unmapped.
 
