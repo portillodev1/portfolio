@@ -62,7 +62,7 @@ T9 → T10 → T11 → T12
 **Depends on**: T5
 **Tests**: unit
 **Gate**: quick
-### T7: Tag
+### T7: Tag ✅
 **What**: Variantes `stack`, `status`, `availability` (UI-06).
 **Where**: `src/components/Tag.astro`
 **Depends on**: T6
