@@ -22,7 +22,9 @@ async function open(page: Page, viewport: { width: number; height: number }) {
 test.describe('hero: conteúdo', () => {
   test('mostra a Tag de disponibilidade (HERO-01)', async ({ page }) => {
     await open(page, DESKTOP);
-    await expect(hero(page).getByText(content.pessoa.disponibilidade)).toBeVisible();
+    const tag = hero(page).getByText(content.pessoa.disponibilidade);
+    await expect(tag).toBeVisible();
+    await expect(tag).toHaveClass(/\bavailability\b/);
   });
 
   test('tem um único h1 com o texto de hero.h1 (HERO-02)', async ({ page }) => {
@@ -76,6 +78,18 @@ test.describe('hero: conteúdo', () => {
       expect(Math.round((await link.boundingBox())!.width)).toBe(contentWidth);
     }
   });
+});
+
+test('mostra as 3 métricas na ordem valor, descrição e fonte, com −90% em U+2212 (HERO-08, HERO-10)', async ({
+  page,
+}) => {
+  await open(page, DESKTOP);
+  const items = hero(page).getByRole('listitem');
+  await expect(items).toHaveText([
+    /^\s*\+30%\s*na taxa de compras no primeiro mês\s*Blip\s*$/,
+    /^\s*\u221290%\s*no tempo de leitura de dados\s*Bellosoft\s*$/,
+    /^\s*\+70%\s*na taxa de conclusão de tarefas por sprint\s*Motorola Solutions\s*$/,
+  ]);
 });
 
 test.describe('hero: layout', () => {
