@@ -74,7 +74,7 @@ T9 → T10 → T11 → T12
 **Depends on**: T7
 **Tests**: unit
 **Gate**: quick
-### T9: ThemeToggle
+### T9: ThemeToggle ✅
 **What**: Botão de tema com persistência e classe `js` no `<html>` (UI-10..13), montado no header.
 **Where**: `src/components/ThemeToggle.astro`
 **Depends on**: None (fase 1 concluída)

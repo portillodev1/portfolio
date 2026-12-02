@@ -1,0 +1,78 @@
+---
+import IconButton from './IconButton.astro';
+import { content } from '~/lib/content';
+
+const { tema_escuro, tema_claro } = content.ui;
+---
+
+<IconButton
+  class="theme-toggle js-only"
+  label={tema_escuro}
+  icon="moon"
+  iconAlt="sun"
+  aria-pressed="false"
+  data-theme-toggle
+  data-label-dark={tema_escuro}
+  data-label-light={tema_claro}
+/>
+
+<script>
+  const button = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
+
+  if (button) {
+    const root = document.documentElement;
+    const isDark = () =>
+      root.dataset.theme
+        ? root.dataset.theme === 'dark'
+        : matchMedia('(prefers-color-scheme: dark)').matches;
+
+    const sync = () => {
+      const dark = isDark();
+      button.setAttribute('aria-pressed', String(dark));
+      button.setAttribute(
+        'aria-label',
+        (dark ? button.dataset.labelLight : button.dataset.labelDark) ?? '',
+      );
+    };
+
+    sync();
+
+    button.addEventListener('click', () => {
+      const next = isDark() ? 'light' : 'dark';
+      root.dataset.theme = next;
+      try {
+        localStorage.setItem('theme', next);
+      } catch {
+        /* localStorage indisponível: a escolha vale só nesta visita */
+      }
+      // O ícone só anima depois de um clique, não no ajuste inicial.
+      button.dataset.animated = '';
+      sync();
+    });
+  }
+</script>
+
+<style is:global>
+  /* As cores trocam sem transição; só o ícone anima (handoff § Movimento). */
+  .icon-button.theme-toggle[data-animated] .icon {
+    transition:
+      opacity var(--dur-hover) var(--ease-out),
+      transform var(--dur-hover) var(--ease-out);
+  }
+
+  .icon-button.theme-toggle[aria-pressed='false'] .icon.alt,
+  .icon-button.theme-toggle[aria-pressed='true'] .icon:not(.alt) {
+    transform: rotate(-45deg) scale(0.9);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .icon-button.theme-toggle[data-animated] .icon {
+      transition: opacity var(--dur-exit) ease;
+    }
+
+    .icon-button.theme-toggle[aria-pressed='false'] .icon.alt,
+    .icon-button.theme-toggle[aria-pressed='true'] .icon:not(.alt) {
+      transform: none;
+    }
+  }
+</style>

@@ -24,8 +24,9 @@ const { title, description } = Astro.props;
     <meta name="color-scheme" content="light dark" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <!-- Tema salvo aplicado antes da primeira pintura (sem flash). Sem tema salvo, o tokens.css segue o sistema. -->
+    <!-- Classe js (JS progressivo) e tema salvo aplicados antes da primeira pintura (sem flash). Sem tema salvo, o tokens.css segue o sistema. -->
     <script is:inline>
+      document.documentElement.classList.add('js');
       try {
         const theme = localStorage.getItem('theme');
         if (theme === 'dark' || theme === 'light') document.documentElement.dataset.theme = theme;

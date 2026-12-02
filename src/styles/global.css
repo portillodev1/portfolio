@@ -45,6 +45,11 @@ main {
   transform: none;
 }
 
+/* Controles que só funcionam com JS (tema, menu) somem sem ele. */
+html:not(.js) .js-only {
+  display: none;
+}
+
 /* Texto só para leitor de tela (ex.: "(abre em nova aba)"). */
 .visually-hidden {
   position: absolute;
