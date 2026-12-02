@@ -57,7 +57,7 @@ T5 → T6 → T7 → T8
 **Done when**: `tests/unit/tokens.test.ts` cobre ACs 8–9; sensor no `verify.sh quick`.
 **Tests**: unit
 **Gate**: quick
-### T4: Schema de conteúdo
+### T4: Schema de conteúdo ✅
 **What**: Schema Zod estrito do `content.json` e `parseContent`.
 **Where**: `src/lib/content.ts`
 **Depends on**: T3
