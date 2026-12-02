@@ -1,0 +1,12 @@
+# docs/adr/ — Architecture Decision Records
+
+Uma decisão de arquitetura ou de dependência por arquivo (`ADR-NNNN-titulo.md`). ADRs são
+imutáveis: para reverter, crie um novo com status "substitui ADR-NNNN".
+
+| ADR | Decisão |
+|---|---|
+| [ADR-0001](ADR-0001-astro-node-projeto-unico.md) | Astro 7 + `@astrojs/node` num projeto único; TypeScript fixo em 6.0.x |
+| [ADR-0002](ADR-0002-conteudo-tokens-fontes.md) | Conteúdo validado por Zod, tokens gerados do Figma, fontes `@fontsource` |
+
+Gatilho: dependência nova ou decisão de arquitetura (ver BOUNDARIES no `AGENTS.md`).
+Decisões operacionais menores ficam em `.specs/STATE.md` (`AD-NNN`).

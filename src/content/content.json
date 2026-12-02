@@ -1,0 +1,106 @@
+{
+  "_fonte": "Textos aprovados na Fase 1, tirados do career-ops. Nenhum número fora do cv.md.",
+  "pessoa": {
+    "nome": "Gabriel Portillo dos Santos",
+    "wordmark": "Gabriel Portillo",
+    "cargo": "desenvolvedor back-end .NET",
+    "local": "Sorocaba, SP",
+    "disponibilidade": "Disponível · remoto ou híbrido em SP",
+    "email": "gabriel.portillo0706@gmail.com",
+    "linkedin": "https://linkedin.com/in/gabriel-portillo-dos-santos",
+    "github": "https://github.com/portillodev1",
+    "cv_pdf": "/cv-gabriel-portillo.pdf",
+    "foto_alt": "Gabriel Portillo dos Santos"
+  },
+  "hero": {
+    "h1": "Gabriel Portillo, desenvolvedor back-end .NET",
+    "posicionamento": "Pego processos manuais e transformo em sistemas que rodam sozinhos, com testes, monitoramento e documentação. Mais de 4 anos com C#, .NET e Azure, em times e clientes internacionais.",
+    "acoes": [
+      { "label": "Ver experiência", "href": "#experiencia", "estilo": "primary", "icone": "arrow-right" },
+      { "label": "Baixar CV (PDF)", "href": "/cv-gabriel-portillo.pdf", "estilo": "secondary", "icone": "download", "download": true }
+    ],
+    "destaques": [
+      { "valor": "+30%", "descricao": "na taxa de compras no primeiro mês", "fonte": "Blip" },
+      { "valor": "−90%", "descricao": "no tempo de leitura de dados", "fonte": "Bellosoft" },
+      { "valor": "+70%", "descricao": "na taxa de conclusão de tarefas por sprint", "fonte": "Motorola Solutions" }
+    ]
+  },
+  "sobre": {
+    "rotulo": "01 · Sobre",
+    "titulo": "Sobre mim e stack",
+    "bio": "Construo APIs, microsserviços e integrações em C# e Azure, e cuido do que vem depois do deploy: CI/CD, observabilidade e suporte em produção. Já entreguei para a Motorola Solutions, para a operação OnStar na América Latina e para clientes do Reino Unido e da Irlanda. Inglês avançado.",
+    "formacao": [
+      { "curso": "Engenharia de Computação · FACENS", "quando": "Conclusão prevista em jun 2027" },
+      { "curso": "Técnico em Desenvolvimento de Sistemas · ETEC Fernando Prestes", "quando": "2018 – 2020" }
+    ],
+    "stack": {
+      "Uso em produção": ["C#", ".NET", "ASP.NET Core", "APIs REST", "GraphQL", "Microsserviços", "Dapper", "SQL Server", "PostgreSQL", "MongoDB", "Cosmos DB", "Redis", "Hangfire", "Azure Service Bus", "Logic Apps", "Blob Storage", "Azure DevOps", "RabbitMQ", "GitHub Actions", "Grafana", "Prometheus", "xUnit", "Moq"],
+      "Também conheço": ["Entity Framework Core", "gRPC", "Docker", "Kubernetes", "Google Cloud", "Angular", "React", "Vue.js", "Python", "Java", "Clean Architecture", "DDD"]
+    }
+  },
+  "experiencia": {
+    "rotulo": "02 · Experiência",
+    "titulo": "Experiência e entregas",
+    "descricao": "O que entreguei em cada empresa, do problema ao resultado.",
+    "empresas": [
+      {
+        "empresa": "Motorola Solutions", "cargo": "Engenheiro de Software", "periodo": "jan 2026 – out 2026", "modelo": "Remoto",
+        "contexto": "Camada de integração entre clientes e produtos da Motorola Solutions, em .NET e Azure.",
+        "entregas": [
+          { "metrica": "+70%", "titulo": "Levei IA para o ciclo de desenvolvimento do time", "problema": null, "acao": "Liderei o uso de IA generativa em testes, depuração e documentação.", "resultado": "+70% na taxa de conclusão de tarefas por sprint." },
+          { "metrica": null, "titulo": "Migrei um sistema híbrido para 100% cloud no Azure", "problema": "A arquitetura híbrida dificultava integrar e escalar.", "acao": "Projetei e desenvolvi a substituição com Logic Apps, Service Bus, Cosmos DB e Redis.", "resultado": "Serviços genéricos se integram ao sistema, que escala e tem manutenção mais simples." },
+          { "metrica": null, "titulo": "Acabei com as interfaces personalizadas por cliente", "problema": "Cada cliente mandava o payload num formato diferente.", "acao": "Implementei em C# a validação e a conversão para um formato genérico.", "resultado": "Novos clientes entram sem interface própria." }
+        ],
+        "tambem": "Também: dashboards no Grafana e Prometheus que apontaram cerca de 10 pontos de melhoria; investigação de causa raiz de um incidente de webhook; CI/CD com GitHub Actions."
+      },
+      {
+        "empresa": "Blip", "cargo": "Chatbot Developer Pleno", "periodo": "fev 2025 – jan 2026", "modelo": "Remoto",
+        "contexto": "Back-end e chatbots para a operação OnStar na América Latina.",
+        "entregas": [
+          { "metrica": "+30%", "titulo": "Automatizei a venda de planos OnStar pelo WhatsApp", "problema": "A contratação dependia de atendentes.", "acao": "Liderei o fluxo de pagamento completo integrado à Nuvei, com o status de cada transação rastreado.", "resultado": "Jornada 100% automática em toda a América Latina e +30% na taxa de compras no primeiro mês." },
+          { "metrica": null, "titulo": "Acabei com as compras em duplicidade", "problema": "O gateway nem sempre devolvia o resultado, e o cliente comprava de novo.", "acao": "PostgreSQL como fonte da verdade e Redis com TTL de 1 minuto. Quando a chave expira, um worker consulta o gateway, atualiza o banco e avisa o cliente.", "resultado": "O bug acabou, com custo baixo: menos de 15% dos clientes deixavam o link expirar." }
+        ],
+        "tambem": "Também: APIs em C# com PostgreSQL e MongoDB; Hangfire; CI/CD no Azure; scripts JavaScript no Blip Builder para tratar o retorno das APIs e validar mensagens; campanhas de notificação ativa."
+      },
+      {
+        "empresa": "Bellosoft", "cargo": "Desenvolvedor .NET Júnior", "periodo": "jul 2023 – jan 2025", "modelo": "Remoto (Watford, Reino Unido)",
+        "contexto": "Back-end de e-commerce, call center e sites para clientes do Reino Unido e da Irlanda.",
+        "entregas": [
+          { "metrica": "−90%", "titulo": "Cortei mais de 90% do tempo de leitura de dados", "problema": "O software de call center Sentel CA3 fazia queries de alto volume.", "acao": "Otimizei as queries no MongoDB, além de persistência em SQL Server, correções e testes unitários.", "resultado": "Mais de 90% de redução no tempo de leitura e um sistema mais estável." },
+          { "metrica": null, "titulo": "Módulos de e-commerce B2C da Jeld-Wen", "problema": null, "acao": "Carrinho, orçamentos, descontos e listagem de produtos com ASP.NET, Razor e EpiServer.", "resultado": "Módulos críticos para a expansão das vendas digitais." }
+        ],
+        "tambem": "Também: APIs GraphQL entre Vue.js e C#; plataforma interna de compras de mercado com RabbitMQ; site em Umbraco para a Greyhound Racing Ireland."
+      },
+      {
+        "empresa": "BDS DataSolution", "cargo": "Estagiário em Desenvolvimento de Sistemas", "periodo": "fev 2022 – jul 2023", "modelo": "Sorocaba, SP",
+        "contexto": null,
+        "entregas": [
+          { "metrica": null, "titulo": "Monolito para microsserviços (SmartApi)", "problema": "O SmartApi era um sistema monolítico.", "acao": "Desenvolvi APIs REST em ASP.NET Core com Dapper e SQL Server na migração.", "resultado": "Apoio à migração para uma arquitetura de microsserviços." },
+          { "metrica": null, "titulo": "Carga de dados financeiros (Funds Portfolio)", "problema": "Arquivos com grandes volumes de dados financeiros.", "acao": "Processamento com Python e Azure Blob Storage.", "resultado": "Grandes volumes carregados com Bulk Insert e processamento em lote no SQL Server." }
+        ],
+        "tambem": "Também: testes de unidade e de integração; testes automatizados no Postman."
+      }
+    ]
+  },
+  "projetos": {
+    "rotulo": "03 · Projetos",
+    "titulo": "Projetos",
+    "descricao": "O que construo fora do trabalho, com o código aberto no GitHub.",
+    "itens": [
+      {
+        "nome": "payments",
+        "status": "Em desenvolvimento",
+        "descricao": "Gateway de pagamentos orientado a eventos em .NET, organizado como monolito modular, com os módulos Payments e Processing e um adquirente simulado.",
+        "stack": ["C#", ".NET 10", "ASP.NET Core", "PostgreSQL", "Kafka", "Docker Compose", "xUnit"],
+        "github": "https://github.com/portillodev1/payments",
+        "demo": null
+      }
+    ]
+  },
+  "contato": {
+    "rotulo": "04 · Contato",
+    "titulo": "Contato",
+    "descricao": "Procuro vagas de desenvolvedor back-end .NET pleno, remoto ou híbrido em São Paulo. Me escreva por e-mail ou pelo LinkedIn."
+  },
+  "rodape": { "assinatura": "Gabriel Portillo dos Santos · Sorocaba, SP" }
+}
