@@ -41,7 +41,7 @@
 - **Durante a tarefa:** `scripts/verify.sh quick` (segundos).
 - **Tarefa com e2e / fim de feature:** `scripts/verify.sh full`.
 - **Commit:** hook `commit-msg` (`scripts/install-hooks.sh`).
-- **Push e PR para `main`:** GitHub Actions roda `scripts/verify.sh full`.
+- **Push e PR para `main`:** GitHub Actions roda `scripts/verify.sh full` (também dá para rodar à mão: aba Actions → verify → Run workflow, ou `gh workflow run verify.yml`).
 
 ## 4. Loop de autocorreção
 - Todo sensor sai ≠ 0 com uma linha `FAIL [sensor] o que fazer`.
