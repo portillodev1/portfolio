@@ -1,0 +1,79 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import Icon, { type IconName } from './Icon.astro';
+
+interface Props extends Omit<HTMLAttributes<'button'>, 'type' | 'aria-label'> {
+  label: string;
+  icon: IconName;
+  /** Segundo ícone, visível quando o botão está com aria-pressed ou aria-expanded "true". */
+  iconAlt?: IconName;
+}
+
+const { label, icon, iconAlt, class: className, ...attrs } = Astro.props;
+---
+
+<button type="button" class:list={['icon-button', className]} aria-label={label} {...attrs}>
+  <span class="icon">
+    <Icon name={icon} />
+  </span>
+  {iconAlt && (
+    <span class="icon alt">
+      <Icon name={iconAlt} />
+    </span>
+  )}
+</button>
+
+<style>
+  .icon-button {
+    display: inline-grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-md);
+    background: transparent;
+    color: var(--color-text-primary);
+    cursor: pointer;
+    transition:
+      background-color var(--dur-hover) ease,
+      transform var(--dur-press) var(--ease-out);
+  }
+
+  .icon-button:active {
+    transform: scale(0.97);
+  }
+
+  .icon {
+    display: flex;
+    grid-area: 1 / 1;
+    transition: opacity var(--dur-exit) ease;
+  }
+
+  .alt,
+  [aria-pressed='true'] > .icon:not(.alt),
+  [aria-expanded='true'] > .icon:not(.alt) {
+    opacity: 0;
+  }
+
+  [aria-pressed='true'] > .alt,
+  [aria-expanded='true'] > .alt {
+    opacity: 1;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .icon-button:hover {
+      background: var(--color-bg-surface);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .icon-button {
+      transition: background-color var(--dur-exit) ease;
+    }
+
+    .icon-button:active {
+      transform: none;
+    }
+  }
+</style>

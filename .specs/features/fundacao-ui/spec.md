@@ -71,7 +71,7 @@ de seção, NavBar com tema e menu, rodapé); sem eles, cada seção reinventari
 | UI-02 | AC 2 | T4 | Done |
 | UI-03 | AC 3 | T4 | Done |
 | UI-04 | AC 4 | T4 | Done |
-| UI-05 | AC 5 | T5 | Pending |
+| UI-05 | AC 5 | T5 | Done |
 | UI-06 | AC 6 | T7 | Pending |
 | UI-07 | AC 7 | T8 | Pending |
 | UI-08 | AC 8 | T6 | Pending |

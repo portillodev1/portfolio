@@ -50,7 +50,7 @@ T9 → T10 → T11 → T12
 **Depends on**: T3
 **Tests**: unit
 **Gate**: quick
-### T5: IconButton
+### T5: IconButton ✅
 **What**: Botão 44×44 com nome acessível e ícone alternativo (UI-05).
 **Where**: `src/components/IconButton.astro`
 **Depends on**: T4
