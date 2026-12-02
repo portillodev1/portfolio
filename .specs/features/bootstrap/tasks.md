@@ -81,7 +81,7 @@ T5 → T6 → T7 → T8
 **Done when**: `tests/e2e/api.spec.ts` cobre ACs 2–3.
 **Tests**: e2e
 **Gate**: full
-### T7: Sensor de acessibilidade
+### T7: Sensor de acessibilidade ✅
 **What**: axe (`wcag2a`, `wcag2aa`) nos temas claro e escuro.
 **Where**: `tests/e2e/a11y.spec.ts`
 **Depends on**: T6
