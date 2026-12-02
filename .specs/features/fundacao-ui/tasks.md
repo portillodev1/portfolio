@@ -38,7 +38,7 @@ T9 → T10 → T11 → T12
 **Depends on**: T1
 **Tests**: unit
 **Gate**: quick
-### T3: Icon
+### T3: Icon ✅
 **What**: 8 ícones Feather (UI-01). Pronto: cada nome sai 20×20, stroke 1.75, `currentColor`, `aria-hidden`.
 **Where**: `src/components/Icon.astro`
 **Depends on**: T2

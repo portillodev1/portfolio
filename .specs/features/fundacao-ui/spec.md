@@ -67,7 +67,7 @@ de seção, NavBar com tema e menu, rodapé); sem eles, cada seção reinventari
 ## Requirement Traceability
 | Requirement ID | Story | Task | Status |
 |---|---|---|---|
-| UI-01 | AC 1 | T3 | Pending |
+| UI-01 | AC 1 | T3 | Done |
 | UI-02 | AC 2 | T4 | Pending |
 | UI-03 | AC 3 | T4 | Pending |
 | UI-04 | AC 4 | T4 | Pending |
