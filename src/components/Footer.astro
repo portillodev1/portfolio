@@ -1,0 +1,78 @@
+---
+import Button from './Button.astro';
+import { content } from '~/lib/content';
+
+const { pessoa, rodape, ui } = content;
+---
+
+<footer class="footer">
+  <p class="signature t-body-s">{rodape.assinatura}</p>
+  <ul class="links">
+    <li>
+      <Button
+        variant="ghost"
+        icon="arrow-up-right"
+        external
+        label={ui.rodape.github}
+        href={pessoa.github}
+      />
+    </li>
+    <li>
+      <Button
+        variant="ghost"
+        icon="arrow-up-right"
+        external
+        label={ui.rodape.linkedin}
+        href={pessoa.linkedin}
+      />
+    </li>
+    <li>
+      <Button
+        variant="ghost"
+        icon="arrow-up-right"
+        label={ui.rodape.email}
+        href={`mailto:${pessoa.email}`}
+      />
+    </li>
+  </ul>
+</footer>
+
+<style>
+  .footer {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    padding: var(--space-8) var(--layout-page-margin);
+    border-top: 1px solid var(--color-border-default);
+  }
+
+  .signature {
+    margin: 0;
+    color: var(--color-text-secondary);
+  }
+
+  .links {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  @media (min-width: 64rem) {
+    .footer {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      padding-block: var(--space-10);
+    }
+
+    .links {
+      flex-direction: row;
+      align-items: center;
+      gap: var(--space-6);
+    }
+  }
+</style>

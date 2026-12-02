@@ -87,7 +87,7 @@ de seção, NavBar com tema e menu, rodapé); sem eles, cada seção reinventari
 | UI-18 | AC 18 | T10 | Done |
 | UI-19 | AC 19 | T10 | Done |
 | UI-20 | AC 20 | T10 | Done |
-| UI-21 | AC 21 | T11 | Pending |
+| UI-21 | AC 21 | T11 | Done |
 | UI-22 | AC 22 | T12 | Pending |
 | UI-23 | AC 23 | T12 | Pending |
 | UI-24 | AC 24 | T12 | Pending |

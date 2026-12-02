@@ -86,7 +86,7 @@ T9 → T10 → T11 → T12
 **Depends on**: T9
 **Tests**: e2e
 **Gate**: full
-### T11: Footer
+### T11: Footer ✅
 **What**: Assinatura e links GitHub, LinkedIn, E-mail (UI-21), montado na Home.
 **Where**: `src/components/Footer.astro`
 **Depends on**: T10
