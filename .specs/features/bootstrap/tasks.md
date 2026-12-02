@@ -49,7 +49,7 @@ T5 → T6 → T7 → T8
 **Done when**: `tests/unit/commit-msg.test.ts` cobre ACs 17–18; `verify.sh quick` sai 0.
 **Tests**: unit
 **Gate**: quick
-### T3: Gerador de tokens com modo check
+### T3: Gerador de tokens com modo check ✅
 **What**: `gen-tokens.mjs` como módulo + CLI `--write|--check`; `src/styles/tokens.css` gerado.
 **Where**: `scripts/tokens/gen-tokens.mjs`
 **Depends on**: T2

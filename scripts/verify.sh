@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Sensores computacionais do repo (eval gates). Uso: scripts/verify.sh [quick|full]
-#   quick: tipos, lint, formatação e testes unitários
+#   quick: tipos, lint, formatação, drift de tokens e testes unitários
 #   full:  quick + build de produção + e2e (Playwright)
 # Sai 0 só se tudo passar. A primeira falha para e diz o que fazer.
 set -euo pipefail
@@ -18,6 +18,7 @@ fi
 run_step types "corrija os erros de tipo acima (arquivo:linha)." npx astro check --minimumSeverity warning
 run_step lint "corrija as regras acima ou rode 'scripts/lint.sh --fix'." npx eslint . --max-warnings 0
 run_step format "rode 'scripts/lint.sh --fix' e confira o diff." npx prettier --check .
+run_step tokens "rode 'scripts/tokens.sh' (tokens.css é gerado do Figma; não edite à mão)." scripts/tokens.sh --check
 run_step unit "um teste falhou; corrija o código, não o teste (rules/tests.md)." npx vitest run
 
 if [[ "$mode" == "full" ]]; then

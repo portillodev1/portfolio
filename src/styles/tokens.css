@@ -1,0 +1,227 @@
+/* GERADO por scripts/tokens/gen-tokens.mjs a partir do Figma "Portfólio". Não edite à mão. */
+
+:root {
+  /* Primitivas */
+  --primitive-paper-0: #FFFFFF;
+  --primitive-paper-50: #F7F9F8;
+  --primitive-paper-100: #EBF0EE;
+  --primitive-paper-200: #D5DEDB;
+  --primitive-ink-600: #4E5C5B;
+  --primitive-ink-900: #14201F;
+  --primitive-teal-50: #DCEBEC;
+  --primitive-teal-700: #06525C;
+  --primitive-teal-800: #043F47;
+  --primitive-night-950: #0D1716;
+  --primitive-night-900: #132120;
+  --primitive-night-800: #223533;
+  --primitive-night-700: #12343A;
+  --primitive-mist-400: #93A3A1;
+  --primitive-mist-50: #E6EEEC;
+  --primitive-aqua-300: #86D6DA;
+  --primitive-aqua-400: #5FC4C9;
+
+  /* Cor semântica: tema claro (padrão) */
+  --color-bg-page: var(--primitive-paper-50);
+  --color-bg-surface: var(--primitive-paper-100);
+  --color-bg-accent-subtle: var(--primitive-teal-50);
+  --color-bg-inverse: var(--primitive-ink-900);
+  --color-text-primary: var(--primitive-ink-900);
+  --color-text-secondary: var(--primitive-ink-600);
+  --color-text-accent: var(--primitive-teal-700);
+  --color-text-on-accent: var(--primitive-paper-0);
+  --color-text-on-inverse: var(--primitive-paper-50);
+  --color-border-default: var(--primitive-paper-200);
+  --color-border-strong: var(--primitive-ink-900);
+  --color-border-accent: var(--primitive-teal-700);
+  --color-action-primary: var(--primitive-teal-700);
+  --color-action-primary-hover: var(--primitive-teal-800);
+  --color-focus-ring: var(--primitive-ink-900);
+
+  /* Espaçamento (base 4px) */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
+  --space-32: 8rem;
+
+  /* Raios */
+  --radius-none: 0rem;
+  --radius-sm: 0.125rem;
+  --radius-md: 0.25rem;
+  --radius-full: 999px;
+
+  /* Famílias */
+  --font-family-display: "Source Serif 4", Georgia, serif;
+  --font-family-body: "Libre Franklin", system-ui, sans-serif;
+  --font-family-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  /* Tamanhos por breakpoint (nomes iguais ao code syntax do Figma) */
+  --font-size-desktop-display-xl: 4rem;
+  --font-line-height-desktop-display-xl: 4.25rem;
+  --font-size-desktop-display-l: 3rem;
+  --font-line-height-desktop-display-l: 3.375rem;
+  --font-size-desktop-display-m: 2rem;
+  --font-line-height-desktop-display-m: 2.375rem;
+  --font-size-desktop-metric: 3rem;
+  --font-line-height-desktop-metric: 3.25rem;
+  --font-size-desktop-heading: 1.25rem;
+  --font-line-height-desktop-heading: 1.75rem;
+  --font-size-desktop-body-l: 1.25rem;
+  --font-line-height-desktop-body-l: 2rem;
+  --font-size-mobile-display-xl: 2.75rem;
+  --font-line-height-mobile-display-xl: 3rem;
+  --font-size-mobile-display-l: 2.125rem;
+  --font-line-height-mobile-display-l: 2.5rem;
+  --font-size-mobile-display-m: 1.625rem;
+  --font-line-height-mobile-display-m: 2rem;
+  --font-size-mobile-metric: 2.25rem;
+  --font-line-height-mobile-metric: 2.5rem;
+  --font-size-mobile-heading: 1.125rem;
+  --font-line-height-mobile-heading: 1.625rem;
+  --font-size-mobile-body-l: 1.125rem;
+  --font-line-height-mobile-body-l: 1.75rem;
+  --font-size-body-m: 1rem;
+  --font-line-height-body-m: 1.625rem;
+  --font-size-body-s: 0.875rem;
+  --font-line-height-body-s: 1.375rem;
+  --font-size-label: 0.8125rem;
+  --font-line-height-label: 1.125rem;
+  --font-size-caption: 0.75rem;
+  --font-line-height-caption: 1rem;
+  --font-size-button: 0.9375rem;
+  --font-line-height-button: 1.25rem;
+  --font-size-wordmark: 1.375rem;
+  --font-line-height-wordmark: 1.75rem;
+
+  /* Tamanhos responsivos: mobile por padrão */
+  --font-size-display-xl: var(--font-size-mobile-display-xl);
+  --font-line-height-display-xl: var(--font-line-height-mobile-display-xl);
+  --font-size-display-l: var(--font-size-mobile-display-l);
+  --font-line-height-display-l: var(--font-line-height-mobile-display-l);
+  --font-size-display-m: var(--font-size-mobile-display-m);
+  --font-line-height-display-m: var(--font-line-height-mobile-display-m);
+  --font-size-metric: var(--font-size-mobile-metric);
+  --font-line-height-metric: var(--font-line-height-mobile-metric);
+  --font-size-heading: var(--font-size-mobile-heading);
+  --font-line-height-heading: var(--font-line-height-mobile-heading);
+  --font-size-body-l: var(--font-size-mobile-body-l);
+  --font-line-height-body-l: var(--font-line-height-mobile-body-l);
+
+  /* Layout por breakpoint */
+  --layout-desktop-page-margin: 7.5rem;
+  --layout-desktop-section-padding: 8rem;
+  --layout-desktop-section-gap: 4rem;
+  --layout-desktop-column-gap: 2rem;
+  --layout-mobile-page-margin: 1.25rem;
+  --layout-mobile-section-padding: 5rem;
+  --layout-mobile-section-gap: 2.5rem;
+  --layout-mobile-column-gap: 1rem;
+  --layout-page-margin: var(--layout-mobile-page-margin);
+  --layout-section-padding: var(--layout-mobile-section-padding);
+  --layout-section-gap: var(--layout-mobile-section-gap);
+  --layout-column-gap: var(--layout-mobile-column-gap);
+  --layout-content-max: 75rem; /* 1200px */
+
+  /* Movimento */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --dur-press: 160ms;
+  --dur-hover: 200ms;
+  --dur-exit: 150ms;
+  --dur-enter: 300ms;
+  --dur-hero: 400ms;
+  --dur-menu-open: 240ms;
+  --dur-menu-close: 180ms;
+}
+
+/* Tablet (768–1023px): só a margem cresce; tipografia e layout continuam os do mobile */
+@media (min-width: 768px) {
+  :root { --layout-page-margin: 2.5rem; } /* 40px: recomendação, não desenhado no Figma */
+}
+
+/* Desktop (≥1024px) */
+@media (min-width: 1024px) {
+  :root {
+    --font-size-display-xl: var(--font-size-desktop-display-xl);
+    --font-line-height-display-xl: var(--font-line-height-desktop-display-xl);
+    --font-size-display-l: var(--font-size-desktop-display-l);
+    --font-line-height-display-l: var(--font-line-height-desktop-display-l);
+    --font-size-display-m: var(--font-size-desktop-display-m);
+    --font-line-height-display-m: var(--font-line-height-desktop-display-m);
+    --font-size-metric: var(--font-size-desktop-metric);
+    --font-line-height-metric: var(--font-line-height-desktop-metric);
+    --font-size-heading: var(--font-size-desktop-heading);
+    --font-line-height-heading: var(--font-line-height-desktop-heading);
+    --font-size-body-l: var(--font-size-desktop-body-l);
+    --font-line-height-body-l: var(--font-line-height-desktop-body-l);
+    --layout-page-margin: var(--layout-desktop-page-margin);
+    --layout-section-padding: var(--layout-desktop-section-padding);
+    --layout-section-gap: var(--layout-desktop-section-gap);
+    --layout-column-gap: var(--layout-desktop-column-gap);
+  }
+}
+
+/* Tema escuro: escolha explícita do usuário */
+[data-theme="dark"] {
+  --color-bg-page: var(--primitive-night-950);
+  --color-bg-surface: var(--primitive-night-900);
+  --color-bg-accent-subtle: var(--primitive-night-700);
+  --color-bg-inverse: var(--primitive-mist-50);
+  --color-text-primary: var(--primitive-mist-50);
+  --color-text-secondary: var(--primitive-mist-400);
+  --color-text-accent: var(--primitive-aqua-400);
+  --color-text-on-accent: var(--primitive-night-950);
+  --color-text-on-inverse: var(--primitive-night-950);
+  --color-border-default: var(--primitive-night-800);
+  --color-border-strong: var(--primitive-mist-50);
+  --color-border-accent: var(--primitive-aqua-400);
+  --color-action-primary: var(--primitive-aqua-400);
+  --color-action-primary-hover: var(--primitive-aqua-300);
+  --color-focus-ring: var(--primitive-mist-50);
+  color-scheme: dark;
+}
+
+/* Tema escuro: preferência do sistema, quando o usuário não escolheu */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --color-bg-page: var(--primitive-night-950);
+    --color-bg-surface: var(--primitive-night-900);
+    --color-bg-accent-subtle: var(--primitive-night-700);
+    --color-bg-inverse: var(--primitive-mist-50);
+    --color-text-primary: var(--primitive-mist-50);
+    --color-text-secondary: var(--primitive-mist-400);
+    --color-text-accent: var(--primitive-aqua-400);
+    --color-text-on-accent: var(--primitive-night-950);
+    --color-text-on-inverse: var(--primitive-night-950);
+    --color-border-default: var(--primitive-night-800);
+    --color-border-strong: var(--primitive-mist-50);
+    --color-border-accent: var(--primitive-aqua-400);
+    --color-action-primary: var(--primitive-aqua-400);
+    --color-action-primary-hover: var(--primitive-aqua-300);
+    --color-focus-ring: var(--primitive-mist-50);
+    color-scheme: dark;
+  }
+}
+
+/* Estilos de texto (um por estilo do Figma; Desktop/Mobile viram um só, responsivo) */
+.t-button { font-family: var(--font-family-body); font-weight: 500; font-size: var(--font-size-button); line-height: var(--font-line-height-button); letter-spacing: 0em; }
+.t-wordmark { font-family: var(--font-family-display); font-weight: 400; font-size: var(--font-size-wordmark); line-height: var(--font-line-height-wordmark); letter-spacing: -0.01em; }
+.t-display-xl { font-family: var(--font-family-display); font-weight: 400; font-size: var(--font-size-display-xl); line-height: var(--font-line-height-display-xl); letter-spacing: -0.02em; }
+.t-display-l { font-family: var(--font-family-display); font-weight: 400; font-size: var(--font-size-display-l); line-height: var(--font-line-height-display-l); letter-spacing: -0.015em; }
+.t-display-m { font-family: var(--font-family-display); font-weight: 400; font-size: var(--font-size-display-m); line-height: var(--font-line-height-display-m); letter-spacing: -0.01em; }
+.t-metric { font-family: var(--font-family-display); font-weight: 400; font-size: var(--font-size-metric); line-height: var(--font-line-height-metric); letter-spacing: -0.02em; }
+.t-heading { font-family: var(--font-family-body); font-weight: 500; font-size: var(--font-size-heading); line-height: var(--font-line-height-heading); letter-spacing: -0.005em; }
+.t-body-l { font-family: var(--font-family-body); font-weight: 400; font-size: var(--font-size-body-l); line-height: var(--font-line-height-body-l); letter-spacing: 0em; }
+.t-body-m { font-family: var(--font-family-body); font-weight: 400; font-size: var(--font-size-body-m); line-height: var(--font-line-height-body-m); letter-spacing: 0em; }
+.t-body-s { font-family: var(--font-family-body); font-weight: 400; font-size: var(--font-size-body-s); line-height: var(--font-line-height-body-s); letter-spacing: 0em; }
+.t-label { font-family: var(--font-family-mono); font-weight: 500; font-size: var(--font-size-label); line-height: var(--font-line-height-label); letter-spacing: 0.06em; text-transform: uppercase; }
+.t-caption { font-family: var(--font-family-mono); font-weight: 400; font-size: var(--font-size-caption); line-height: var(--font-line-height-caption); letter-spacing: 0.02em; }
