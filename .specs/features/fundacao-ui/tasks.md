@@ -68,7 +68,7 @@ T9 → T10 → T11 → T12
 **Depends on**: T6
 **Tests**: unit
 **Gate**: quick
-### T8: SectionHeader
+### T8: SectionHeader ✅
 **What**: Rótulo, `h2` e descrição opcional (UI-07).
 **Where**: `src/components/SectionHeader.astro`
 **Depends on**: T7

@@ -1,0 +1,40 @@
+---
+interface Props {
+  label: string;
+  title: string;
+  description?: string;
+  /** Vai no h2, para o aria-labelledby da seção. */
+  id?: string;
+}
+
+const { label, title, description, id } = Astro.props;
+---
+
+<div class="section-header">
+  <p class="label t-label">{label}</p>
+  <h2 class="t-display-l" id={id}>
+    {title}
+  </h2>
+  {description && <p class="description t-body-l">{description}</p>}
+</div>
+
+<style>
+  .section-header {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  .section-header > * {
+    margin: 0;
+  }
+
+  .label {
+    color: var(--color-text-secondary);
+  }
+
+  .description {
+    max-width: 720px;
+    color: var(--color-text-secondary);
+  }
+</style>
