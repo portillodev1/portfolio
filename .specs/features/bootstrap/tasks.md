@@ -65,7 +65,7 @@ T5 → T6 → T7 → T8
 **Done when**: `tests/unit/content.test.ts` cobre ACs 5–7 com o caminho do campo na mensagem.
 **Tests**: unit
 **Gate**: quick
-### T5: Layout base e home mínima
+### T5: Layout base e home mínima ✅
 **What**: `Base.astro` (lang, tema inline, link de pular, `main#conteudo`), fontes, `index.astro` com o h1.
 **Where**: `src/layouts/Base.astro`
 **Depends on**: None (fase 1 concluída)

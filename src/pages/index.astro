@@ -1,11 +1,10 @@
 ---
-// Placeholder do T1; o layout e o h1 entram no T5.
+import Base from '~/layouts/Base.astro';
+import { content } from '~/lib/content';
+
+const { pessoa, hero } = content;
 ---
 
-<html lang="pt-BR">
-  <head>
-    <meta charset="utf-8" />
-    <title>Gabriel Portillo</title>
-  </head>
-  <body></body>
-</html>
+<Base title={`${pessoa.wordmark} · ${pessoa.cargo}`} description={hero.posicionamento}>
+  <h1 class="t-display-xl">{hero.h1}</h1>
+</Base>

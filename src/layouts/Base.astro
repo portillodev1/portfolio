@@ -1,0 +1,46 @@
+---
+import '@fontsource/source-serif-4/400.css';
+import '@fontsource/libre-franklin/400.css';
+import '@fontsource/libre-franklin/500.css';
+import '@fontsource/ibm-plex-mono/400.css';
+import '@fontsource/ibm-plex-mono/500.css';
+import '~/styles/tokens.css';
+import '~/styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <!-- Tema salvo aplicado antes da primeira pintura (sem flash). Sem tema salvo, o tokens.css segue o sistema. -->
+    <script is:inline>
+      try {
+        const theme = localStorage.getItem('theme');
+        if (theme === 'dark' || theme === 'light') document.documentElement.dataset.theme = theme;
+      } catch {
+        /* localStorage indisponível: segue o tema do sistema */
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip-link t-button" href="#conteudo">
+      Pular para o conteúdo
+    </a>
+    <slot name="header" />
+    <main id="conteudo" tabindex="-1">
+      <slot />
+    </main>
+    <slot name="footer" />
+  </body>
+</html>

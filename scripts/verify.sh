@@ -23,6 +23,7 @@ run_step unit "um teste falhou; corrija o código, não o teste (rules/tests.md)
 
 if [[ "$mode" == "full" ]]; then
   run_step build "o build falhou; leia o erro acima (conteúdo inválido aparece com o caminho do campo)." npx astro build
+  run_step e2e "um e2e falhou; veja o trace em test-results/ (npx playwright show-trace)." npx playwright test
 fi
 
 printf '\nPASS verify %s\n' "$mode"

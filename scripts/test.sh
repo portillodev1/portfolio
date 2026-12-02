@@ -13,6 +13,7 @@ while [[ $# -gt 0 ]]; do case "$1" in
 esac; shift; done
 
 if [[ $E2E -eq 1 ]]; then
+  npx astro build >/dev/null
   exec npx playwright test ${FILTER:+-g "$FILTER"}
 fi
 if [[ $WATCH -eq 1 ]]; then
