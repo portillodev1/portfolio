@@ -58,25 +58,25 @@ Hoje a Home só mostra o h1 solto, com ".NET" sozinho na segunda linha em 1440px
 ## Requirement Traceability
 | Requirement ID | Story | Task | Status |
 |---|---|---|---|
-| HERO-01 | AC 1 | T3 | Done |
-| HERO-02 | AC 2 | T3 | Done |
-| HERO-03 | AC 3 | T3 | Done |
-| HERO-04 | AC 4 | T3 | Done |
-| HERO-05 | AC 5 | T3 | Done |
-| HERO-06 | AC 6 | T3 | Done |
-| HERO-07 | AC 7 | T3 | Done |
-| HERO-08 | AC 8 | T2 | Done |
-| HERO-09 | AC 9 | T3 | Done |
-| HERO-10 | AC 10 | T2 | Done |
-| HERO-11 | AC 11 | T5 | Done |
-| HERO-12 | AC 12 | T1 | Done |
-| HERO-13 | AC 13 | T1 | Done |
-| HERO-14 | AC 14 | T3 | Done |
-| HERO-15 | AC 15 | T4 | Done |
-| HERO-16 | AC 16 | T4 | Done |
-| HERO-17 | AC 17 | T4 | Done |
-| HERO-18 | AC 18 | T4 | Done |
-| HERO-19 | AC 19 | T5 | Done |
+| HERO-01 | AC 1 | T3 | Verified |
+| HERO-02 | AC 2 | T3 | Verified |
+| HERO-03 | AC 3 | T3 | Verified |
+| HERO-04 | AC 4 | T3 | Verified |
+| HERO-05 | AC 5 | T3 | Verified |
+| HERO-06 | AC 6 | T3 | Verified |
+| HERO-07 | AC 7 | T3 | Verified |
+| HERO-08 | AC 8 | T2 | Verified |
+| HERO-09 | AC 9 | T3 | Verified |
+| HERO-10 | AC 10 | T2 | Verified |
+| HERO-11 | AC 11 | T5 | Verified |
+| HERO-12 | AC 12 | T1 | Verified |
+| HERO-13 | AC 13 | T1 | Verified |
+| HERO-14 | AC 14 | T3 | Verified |
+| HERO-15 | AC 15 | T4 | Verified |
+| HERO-16 | AC 16 | T4 | Verified |
+| HERO-17 | AC 17 | T4 | Verified |
+| HERO-18 | AC 18 | T4 | Verified |
+| HERO-19 | AC 19 | T5 | Verified |
 
 **Coverage:** 19 total, 19 mapped to tasks, 0 unmapped.
 

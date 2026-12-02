@@ -38,6 +38,30 @@ Seen once or not yet corroborated. Tracked, not trusted.
 - evidence: tests/e2e/a11y.spec.ts:83 (UI-23) (e2e-a11y)
 - last seen: 2026-12-02T20:29:22Z
 
+### L-005 - Assert child-component content on the assembled page too, since unit tests of the child cannot catch wrong prop wiring or transformation in the parent
+- signal: `surviving_mutant` · recurrence: 1 feature(s) · scope: `composition` · harmful: 0
+- features: hero
+- evidence: validation.md M11/M21; src/components/Hero.astro:48; tests/e2e/hero.spec.ts (HERO-08, HERO-10) (composition)
+- last seen: 2026-12-02T21:10:32Z
+
+### L-006 - Cover each conditional rendering branch at the component layer, not only in the helper that feeds it
+- signal: `surviving_mutant` · recurrence: 1 feature(s) · scope: `composition` · harmful: 0
+- features: hero
+- evidence: validation.md M04; src/components/Hero.astro:24-27 (HERO-04) (composition)
+- last seen: 2026-12-02T21:10:32Z
+
+### L-007 - When the spec says first occurrence, test with input that has more than one occurrence
+- signal: `surviving_mutant` · recurrence: 1 feature(s) · scope: `pure-functions` · harmful: 0
+- features: hero
+- evidence: validation.md M01; tests/unit/heading.test.ts:5-20 (HERO-04) (pure-functions)
+- last seen: 2026-12-02T21:10:32Z
+
+### L-008 - Assert the spec-named variant of a child component, not only its visible text
+- signal: `surviving_mutant` · recurrence: 1 feature(s) · scope: `composition` · harmful: 0
+- features: hero
+- evidence: validation.md M22; tests/e2e/hero.spec.ts:25 (HERO-01) (composition)
+- last seen: 2026-12-02T21:10:32Z
+
 ## Quarantined (failed when applied - ignore)
 
 A confirmed lesson that recurred alongside failure. Kept for the maintainer to review.

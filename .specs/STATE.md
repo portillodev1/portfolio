@@ -16,7 +16,7 @@
 
 ## Handoff
 
-- **Feature:** hero (F2) — spec, design e tasks escritos; execução inline (5 tarefas)
-- **Branch:** `main`
-- **Próximo passo:** T1 (Photo)
+- **Feature:** hero (F2) — concluída; T1–T5 + troca de fonte (ADR-0003) + 3 commits de correção; Verifier PASS na iteração 2 (19/19 ACs, 109 unit + 52 e2e, 9/9 mutantes). Relatório: `.specs/features/hero/validation.md`
+- **Branch:** `main` (commits da F2 ainda sem push)
+- **Próximo passo:** aprovação do dono → apagar `tasks.md` da F2 → F3 (`sobre`)
 - **Bloqueios:** nenhum

@@ -1,7 +1,7 @@
 # Hero Tasks
 
 Execute com a skill `tlc-spec-driven` (ative pelo nome; se não ativar, PARE).
-**Design**: `.specs/features/hero/design.md` · **Status**: Approved
+**Design**: `.specs/features/hero/design.md` · **Status**: Done
 
 ## Test Coverage Matrix
 > Guidelines found: `rules/tests.md`, `rules/implementation.md`, `AGENTS.md`.
