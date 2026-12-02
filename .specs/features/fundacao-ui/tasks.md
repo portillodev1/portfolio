@@ -44,7 +44,7 @@ T9 → T10 → T11 → T12
 **Depends on**: T2
 **Tests**: unit
 **Gate**: quick
-### T4: Button
+### T4: Button ✅
 **What**: Primary, Secondary, Ghost com estados do handoff (UI-02, UI-03, UI-04).
 **Where**: `src/components/Button.astro`
 **Depends on**: T3

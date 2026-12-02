@@ -1,0 +1,161 @@
+---
+import Icon, { type IconName } from './Icon.astro';
+import { content } from '~/lib/content';
+
+interface Props {
+  variant: 'primary' | 'secondary' | 'ghost';
+  label: string;
+  href: string;
+  icon?: IconName;
+  external?: boolean;
+  download?: boolean;
+  /** Largura total abaixo de 1024px. */
+  full?: boolean;
+}
+
+const {
+  variant,
+  label,
+  href,
+  icon,
+  external = false,
+  download = false,
+  full = false,
+} = Astro.props;
+---
+
+<a
+  class:list={['button', 't-button', variant, { full }]}
+  href={href}
+  target={external ? '_blank' : undefined}
+  rel={external ? 'noopener' : undefined}
+  download={download || undefined}
+>
+  <span>{label}</span>
+  {external && <span class="visually-hidden"> {content.ui.nova_aba}</span>}
+  {icon && <Icon name={icon} />}
+</a>
+
+<style>
+  .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    min-height: 44px;
+    padding: var(--space-3) var(--space-5);
+    border: 1px solid transparent;
+    border-radius: var(--radius-md);
+    text-decoration: none;
+    transition:
+      background-color var(--dur-hover) ease,
+      border-color var(--dur-hover) ease,
+      color var(--dur-hover) ease,
+      transform var(--dur-press) var(--ease-out);
+  }
+
+  .button:active {
+    transform: scale(0.97);
+  }
+
+  .primary {
+    background: var(--color-action-primary);
+    color: var(--color-text-on-accent);
+  }
+
+  .secondary {
+    border-color: var(--color-border-accent);
+    color: var(--color-text-accent);
+  }
+
+  .ghost {
+    position: relative;
+    padding-inline: var(--space-1);
+    color: var(--color-text-primary);
+  }
+
+  .ghost::after {
+    content: '';
+    position: absolute;
+    right: var(--space-1);
+    bottom: var(--space-2);
+    left: var(--space-1);
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--dur-exit) var(--ease-out);
+  }
+
+  .primary:active {
+    background: var(--color-action-primary-hover);
+  }
+
+  .secondary:active {
+    background: var(--color-bg-accent-subtle);
+  }
+
+  .ghost:active {
+    color: var(--color-text-accent);
+  }
+
+  .ghost:active::after {
+    transform: scaleX(1);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .primary:hover {
+      background: var(--color-action-primary-hover);
+    }
+
+    .secondary:hover {
+      background: var(--color-bg-accent-subtle);
+    }
+
+    .ghost:hover {
+      color: var(--color-text-accent);
+    }
+
+    .ghost:hover::after {
+      transform: scaleX(1);
+      transition-duration: var(--dur-hover);
+    }
+  }
+
+  @media (max-width: 1023px) {
+    .full {
+      width: 100%;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .button {
+      transition:
+        background-color var(--dur-exit) ease,
+        border-color var(--dur-exit) ease,
+        color var(--dur-exit) ease;
+    }
+
+    .button:active {
+      transform: none;
+    }
+
+    .ghost::after,
+    .ghost:active::after,
+    .ghost:hover::after {
+      transform: none;
+      opacity: 0;
+      transition: opacity var(--dur-exit) ease;
+    }
+
+    .ghost:active::after {
+      opacity: 1;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .ghost:hover::after {
+        opacity: 1;
+      }
+    }
+  }
+</style>
