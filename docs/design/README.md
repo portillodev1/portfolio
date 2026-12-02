@@ -24,7 +24,7 @@ abra só o que a tarefa pede.
 
 | Arquivo | O que é |
 |---|---|
-| `figma-export.json` | Retrato das variáveis e estilos do Figma. Fonte única dos tokens. |
+| `figma-export.json` | Retrato das variáveis e estilos do Figma. Fonte única dos tokens; como reexportar: `tools/figma/README.md`. |
 | `tokens.json` | Tokens no formato W3C DTCG. Gerado. |
 | `../../src/styles/tokens.css` | Variáveis CSS usadas pelo site. Gerado por `scripts/tokens.sh`; não edite à mão. |
 | `../../src/content/content.json` | Todos os textos da página. Validado por schema no build. |

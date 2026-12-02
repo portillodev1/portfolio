@@ -1,0 +1,23 @@
+{
+  "name": "Portfólio — concluir Fase 3",
+  "id": "portfolio-fase3-local",
+  "api": "1.0.0",
+  "main": "code.js",
+  "editorType": ["figma"],
+  "documentAccess": "dynamic-page",
+  "networkAccess": { "allowedDomains": ["none"] },
+  "menu": [
+    { "name": "Rodar tudo (1 → 4)", "command": "all" },
+    { "separator": true },
+    { "name": "1. Corrigir o H1 do desktop", "command": "h1" },
+    { "name": "2. Montar a Home mobile (390)", "command": "mobile" },
+    { "name": "3. Gerar as telas Dark", "command": "dark" },
+    { "name": "4. Criar as notas de microinterações", "command": "notes" },
+    { "name": "5. Corrigir cores dos ícones e posição das notas", "command": "fix" },
+    { "separator": true },
+    { "name": "Diagnóstico do tema escuro", "command": "debug" },
+    { "name": "Auditoria de acessibilidade", "command": "audit" },
+    { "name": "Correções da Fase 4", "command": "phase4" },
+    { "name": "Exportar tokens", "command": "tokens" }
+  ]
+}

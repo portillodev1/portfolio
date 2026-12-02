@@ -8,3 +8,5 @@ src/styles/tokens.css
 docs/design/tokens.json
 docs/design/figma-export.json
 *.md
+tools/figma/
+.specs/lessons.json
