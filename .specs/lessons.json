@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "promote_threshold": 2,
+  "window_days": 45,
+  "quarantine_threshold": 2,
+  "next_id": 2,
+  "lessons": [
+    {
+      "id": "L-001",
+      "key": "surviving_mutant::assert strict schema rejection of unknown keys at the root and at each nested object level not at a single sample path",
+      "text": "Assert strict-schema rejection of unknown keys at the root and at each nested object level, not at a single sample path",
+      "signal": "surviving_mutant",
+      "scope": "content-schema",
+      "status": "candidate",
+      "features": [
+        "bootstrap"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "validation.md M07b/M07c; src/lib/content.ts:48,50; tests/unit/content.test.ts:24-28 (content-schema)"
+      ],
+      "created": "2026-12-02T18:53:07Z",
+      "last_seen": "2026-12-02T18:53:07Z"
+    }
+  ]
+}

@@ -67,25 +67,25 @@ acessibilidade sem perceber.
 
 | Requirement ID | Story | Task | Status |
 |---|---|---|---|
-| BOOT-01 | P1: Esqueleto (AC 1) | T5 | Pending |
-| BOOT-02 | P1: Esqueleto (AC 2) | T6 | Pending |
-| BOOT-03 | P1: Esqueleto (AC 3) | T6 | Pending |
-| BOOT-04 | P1: Esqueleto (AC 4) | T5 | Pending |
-| BOOT-05 | P1: Conteúdo (AC 5) | T4 | Pending |
-| BOOT-06 | P1: Conteúdo (AC 6) | T4 | Pending |
-| BOOT-07 | P1: Conteúdo (AC 7) | T4 | Pending |
-| BOOT-08 | P1: Tokens (AC 8) | T3 | Pending |
-| BOOT-09 | P1: Tokens (AC 9) | T3 | Pending |
-| BOOT-10 | P1: Tema e a11y (AC 10) | T5 | Pending |
-| BOOT-11 | P1: Tema e a11y (AC 11) | T5 | Pending |
-| BOOT-12 | P1: Tema e a11y (AC 12) | T5 | Pending |
-| BOOT-13 | P1: Tema e a11y (AC 13) | T5 | Pending |
-| BOOT-14 | P1: Tema e a11y (AC 14) | T7 | Pending |
-| BOOT-15 | P1: Harness (AC 15) | T2 | Pending |
-| BOOT-16 | P1: Harness (AC 16) | T2 | Pending |
-| BOOT-17 | P1: Harness (AC 17) | T2 | Pending |
-| BOOT-18 | P1: Harness (AC 18) | T2 | Pending |
-| BOOT-19 | P1: Harness (AC 19) | T8 | Pending |
+| BOOT-01 | P1: Esqueleto (AC 1) | T5 | Verified |
+| BOOT-02 | P1: Esqueleto (AC 2) | T6 | Verified |
+| BOOT-03 | P1: Esqueleto (AC 3) | T6 | Verified |
+| BOOT-04 | P1: Esqueleto (AC 4) | T5 | Verified |
+| BOOT-05 | P1: Conteúdo (AC 5) | T4 | Verified |
+| BOOT-06 | P1: Conteúdo (AC 6) | T4 | Verified |
+| BOOT-07 | P1: Conteúdo (AC 7) | T4 | Verified |
+| BOOT-08 | P1: Tokens (AC 8) | T3 | Verified |
+| BOOT-09 | P1: Tokens (AC 9) | T3 | Verified |
+| BOOT-10 | P1: Tema e a11y (AC 10) | T5 | Verified |
+| BOOT-11 | P1: Tema e a11y (AC 11) | T5 | Verified |
+| BOOT-12 | P1: Tema e a11y (AC 12) | T5 | Verified |
+| BOOT-13 | P1: Tema e a11y (AC 13) | T5 | Verified |
+| BOOT-14 | P1: Tema e a11y (AC 14) | T7 | Verified |
+| BOOT-15 | P1: Harness (AC 15) | T2 | Verified |
+| BOOT-16 | P1: Harness (AC 16) | T2 | Verified |
+| BOOT-17 | P1: Harness (AC 17) | T2 | Verified |
+| BOOT-18 | P1: Harness (AC 18) | T2 | Verified |
+| BOOT-19 | P1: Harness (AC 19) | T8 | Verified |
 
 **Coverage:** 19 total, 19 mapped to tasks, 0 unmapped.
 

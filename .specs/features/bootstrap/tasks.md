@@ -1,7 +1,7 @@
 # Bootstrap Tasks
 
 Execute com a skill `tlc-spec-driven` (ative pelo nome; se não ativar, PARE).
-**Design**: `.specs/features/bootstrap/design.md` · **Status**: In Progress
+**Design**: `.specs/features/bootstrap/design.md` · **Status**: Done
 
 ## Test Coverage Matrix
 
