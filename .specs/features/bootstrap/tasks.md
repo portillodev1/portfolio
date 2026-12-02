@@ -89,7 +89,7 @@ T5 → T6 → T7 → T8
 **Done when**: zero violações nos dois temas.
 **Tests**: e2e
 **Gate**: full
-### T8: CI
+### T8: CI ✅
 **What**: GitHub Actions rodando `scripts/verify.sh full` em push e PR para `main`.
 **Where**: `.github/workflows/verify.yml`
 **Depends on**: T7
