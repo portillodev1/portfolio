@@ -7,7 +7,7 @@ parte em `docs/design/` (abra só o arquivo da feature).
 |---|---|---|---|---|
 | F0 | `bootstrap` | Esqueleto Astro + Node, tokens, schema de conteúdo, health, gates, CI | — | Concluída (validada) |
 | F1 | `fundacao-ui` | Ícones Feather, Button, IconButton, NavLink, Tag, SectionHeader; NavBar com tema e menu mobile; Footer | `components-actions.md`, `components-blocks.md` | Concluída (validada) |
-| F2 | `hero` | Selo de disponibilidade, h1, posicionamento, CTAs, 3 métricas, foto (placeholder), entrada em cascata | `sections-theme-motion.md` | Pendente |
+| F2 | `hero` | Selo de disponibilidade, h1, posicionamento, CTAs, 3 métricas, foto (placeholder), entrada em cascata | `sections-theme-motion.md` | Em andamento |
 | F3 | `sobre` | Bio, formação, stack em 2 grupos | `sections-theme-motion.md` | Pendente |
 | F4 | `experiencia` | ExperienceEntry e DeliveryItem para N empresas e N entregas | `components-blocks.md` | Pendente |
 | F5 | `projetos` | ProjectCard e grade para 0..N projetos | `components-blocks.md` | Pendente |
