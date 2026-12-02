@@ -14,5 +14,5 @@
 
 - **Feature:** bootstrap — concluída; T1–T8 + 3 commits de correção; Verifier PASS na iteração 2 (19/19 ACs, 42 testes, 15/15 mutantes mortos). Relatório: `.specs/features/bootstrap/validation.md`
 - **Branch:** `main` (remote `origin` = github.com/portillodev1/portfolio, ainda sem push)
-- **Próximo passo:** push da `main` com aprovação do dono e conferir o primeiro run do CI (BOOT-19); depois, apagar `tasks.md` e começar a F1 (`fundacao-ui`) pelo `ROADMAP.md`
+- **Próximo passo:** push da `main` com aprovação do dono e conferir o primeiro run do CI (BOOT-19); F0 aprovada pelo dono, `tasks.md` removido; próxima: F1 (`fundacao-ui`)
 - **Bloqueios:** nenhum
