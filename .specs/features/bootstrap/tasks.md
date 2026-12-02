@@ -73,7 +73,7 @@ T5 → T6 → T7 → T8
 **Done when**: `tests/e2e/home.spec.ts` cobre ACs 1, 4, 10–13.
 **Tests**: e2e
 **Gate**: full
-### T6: Health e 404
+### T6: Health e 404 ✅
 **What**: `GET /api/health` on-demand e 404 para rota inexistente.
 **Where**: `src/pages/api/health.ts`
 **Depends on**: T5
