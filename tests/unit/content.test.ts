@@ -21,10 +21,53 @@ describe('parseContent', () => {
     expect(() => parseContent(input)).toThrow(/pessoa\.email/);
   });
 
-  it('cita o caminho ui.<chave> quando falta um texto do bloco ui (UI-09)', () => {
+  // Toda folha do bloco ui é obrigatória (UI-09).
+  const uiLeaves = [
+    'pular',
+    'nav_rotulo',
+    'nav',
+    'nav.0.label',
+    'nav.0.href',
+    'cv_curto',
+    'cv_longo',
+    'tema_escuro',
+    'tema_claro',
+    'menu_abrir',
+    'menu_fechar',
+    'nova_aba',
+    'rodape',
+    'rodape.github',
+    'rodape.linkedin',
+    'rodape.email',
+  ];
+
+  it.each(uiLeaves)('cita o caminho ui.%s quando esse texto falta (UI-09)', (leaf) => {
     const input = clone();
-    delete input.ui.menu_abrir;
-    expect(() => parseContent(input)).toThrow(/ui\.menu_abrir/);
+    const keys = leaf.split('.');
+    const parent = keys.slice(0, -1).reduce((obj, key) => obj[key], input.ui);
+    delete parent[keys.at(-1)!];
+    expect(() => parseContent(input)).toThrow(new RegExp(`ui\\.${leaf.replaceAll('.', '\\.')}:`));
+  });
+
+  it('guarda exatamente a microcopy aprovada pelo dono (spec F1, Assumptions)', () => {
+    expect(parseContent(clone()).ui).toEqual({
+      pular: 'Pular para o conteúdo',
+      nav_rotulo: 'Principal',
+      nav: [
+        { label: 'Sobre', href: '#sobre' },
+        { label: 'Experiência', href: '#experiencia' },
+        { label: 'Projetos', href: '#projetos' },
+        { label: 'Contato', href: '#contato' },
+      ],
+      cv_curto: 'Baixar CV',
+      cv_longo: 'Baixar CV (PDF)',
+      tema_escuro: 'Ativar modo escuro',
+      tema_claro: 'Ativar modo claro',
+      menu_abrir: 'Abrir menu',
+      menu_fechar: 'Fechar menu',
+      nova_aba: '(abre em nova aba)',
+      rodape: { github: 'GitHub', linkedin: 'LinkedIn', email: 'E-mail' },
+    });
   });
 
   // Todo objeto do schema é estrito: campo inventado em qualquer nível derruba o build.
