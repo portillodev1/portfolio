@@ -52,7 +52,7 @@ T3 → T4 → T5
 **Depends on**: T3
 **Tests**: e2e
 **Gate**: full
-### T5: A11y do hero
+### T5: A11y do hero ✅
 **What**: Ordem de foco até os CTAs do hero e alvos ≥ 44px em `main` (HERO-11, HERO-19).
 **Where**: `tests/e2e/a11y.spec.ts`
 **Depends on**: T4

@@ -115,3 +115,41 @@ test('todo link do menu mobile aberto tem alvo ≥ 44×44px em 390px (UI-23)', a
   expect(targets).toHaveLength(5);
   expect(small).toEqual([]);
 });
+
+test('depois de "Baixar CV" da nav, o foco vai para "Ver experiência" e "Baixar CV (PDF)" do hero (HERO-11)', async ({
+  page,
+}) => {
+  await page.setViewportSize(DESKTOP);
+  await page.goto('/');
+  await page.getByRole('banner').getByRole('link', { name: 'Baixar CV', exact: true }).focus();
+
+  for (const name of ['Ver experiência', 'Baixar CV (PDF)']) {
+    await page.keyboard.press('Tab');
+    const focused = page.locator(':focus');
+    await expect(focused).toHaveAccessibleName(name);
+    await expect(page.locator('section.hero').locator(':focus')).toHaveCount(1);
+  }
+});
+
+for (const viewport of [MOBILE, DESKTOP]) {
+  test(`todo link e botão do hero tem alvo ≥ 44×44px em ${viewport.width}px (HERO-19)`, async ({
+    page,
+  }) => {
+    await page.setViewportSize(viewport);
+    await page.goto('/');
+    await page.evaluate(() =>
+      Promise.all(document.getAnimations().map((a) => a.finished.catch(() => undefined))),
+    );
+
+    const targets = await page.locator('section.hero').locator('a, button').all();
+    const small: string[] = [];
+    for (const target of targets) {
+      const box = await target.boundingBox();
+      if (!box || box.width < 44 || box.height < 44) {
+        small.push(`${(await target.innerText()).trim()}: ${box?.width ?? 0}×${box?.height ?? 0}`);
+      }
+    }
+    expect(targets).toHaveLength(2);
+    expect(small).toEqual([]);
+  });
+}
