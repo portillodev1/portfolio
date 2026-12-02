@@ -33,7 +33,7 @@ T5 → T6 → T7 → T8
 ```
 
 ## Task Breakdown
-### T1: Scaffold do toolchain
+### T1: Scaffold do toolchain ✅
 **What**: `package.json` com Astro, adaptador Node, TS 6.0.x, ESLint, Prettier, Vitest e Playwright, mais as configs.
 **Where**: `package.json`
 **Depends on**: None
