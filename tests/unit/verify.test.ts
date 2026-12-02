@@ -1,5 +1,5 @@
 import { spawnSync } from 'node:child_process';
-import { chmodSync, mkdtempSync, writeFileSync } from 'node:fs';
+import { chmodSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
@@ -15,10 +15,14 @@ function runVerify(mode: 'quick' | 'full', failWhenFirstArgIs = '') {
     `#!/usr/bin/env bash\n[[ "$1" == "${failWhenFirstArgIs}" ]] && exit 1\nexit 0\n`,
   );
   chmodSync(stub, 0o755);
-  return spawnSync('bash', [verify, mode], {
-    encoding: 'utf8',
-    env: { ...process.env, PATH: `${bin}:${process.env.PATH}` },
-  });
+  try {
+    return spawnSync('bash', [verify, mode], {
+      encoding: 'utf8',
+      env: { ...process.env, PATH: `${bin}:${process.env.PATH}` },
+    });
+  } finally {
+    rmSync(bin, { recursive: true, force: true });
+  }
 }
 
 const stepsIn = (stdout: string) => [...stdout.matchAll(/^==> (\S+)/gm)].map((m) => m[1]);
