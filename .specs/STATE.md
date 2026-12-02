@@ -16,5 +16,5 @@
 
 - **Feature:** fundacao-ui (F1) — concluída; T1–T12 por sub-agents (AD-006) + 2 commits de teste; Verifier PASS na iteração 2 (26/26 ACs, 99 unit + 34 e2e, 11/11 mutantes). Relatório: `.specs/features/fundacao-ui/validation.md`
 - **Branch:** `main` (commits da F1 ainda sem push)
-- **Próximo passo:** aprovação do dono → apagar `tasks.md` da F1 → F2 (`hero`); na F2, quebrar o h1 depois de "Gabriel Portillo," como no Figma (hoje ".NET" fica sozinho na 2ª linha em 1440px)
+- **Próximo passo:** F1 aprovada, `tasks.md` removido → F2 (`hero`); na F2, quebrar o h1 depois de "Gabriel Portillo," como no Figma (hoje ".NET" fica sozinho na 2ª linha em 1440px)
 - **Bloqueios:** nenhum
