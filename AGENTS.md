@@ -61,7 +61,7 @@ Node), TypeScript, conteúdo em `src/content/content.json`, tokens gerados do Fi
 - Conventional Commits (`feat(hero): ...`), um commit por tarefa, autor = dono do repo.
   O hook `scripts/hooks/commit-msg` valida o formato e barra atribuição a IA.
 - Uma branch por feature (`feat/<slug>`, criada da `main` atualizada); PR para a `main`.
-  O dono revisa e faz o merge; o agente nunca faz merge.
+  O dono revisa e faz o merge; o agente nunca faz merge (ADR-0004).
 - Commit só com aprovação do dono; push e PR só com pedido explícito.
 - Feature aprovada (PR mergeado): apague `tasks.md`; preserve `spec.md`, `design.md`, `validation.md`,
   `STATE.md`, `ROADMAP.md`, `rules/`, `docs/`, `HARNESS.md`.
