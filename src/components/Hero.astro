@@ -17,15 +17,19 @@ const titulo = splitHeading(hero.h1);
       <Photo alt={pessoa.foto_alt} width={320} height={400} />
     </div>
     <div class="text">
-      <Tag variant="availability" label={pessoa.disponibilidade} />
-      <h1 id="hero-titulo" class="t-display-xl">
+      <div data-enter class="enter" style="--delay: 0ms">
+        <Tag variant="availability" label={pessoa.disponibilidade} />
+      </div>
+      <h1 id="hero-titulo" class="t-display-xl enter" data-enter style="--delay: 40ms">
         {titulo[0]}
         {titulo[1] && ' '}
         {titulo[1] && <br />}
         {titulo[1]}
       </h1>
-      <p class="posicionamento t-body-l">{hero.posicionamento}</p>
-      <div class="acoes">
+      <p class="posicionamento t-body-l enter" data-enter style="--delay: 90ms">
+        {hero.posicionamento}
+      </p>
+      <div class="acoes enter" data-enter style="--delay: 130ms">
         {hero.acoes.map((acao) => (
           <Button
             variant={acao.estilo}
@@ -39,7 +43,7 @@ const titulo = splitHeading(hero.h1);
       </div>
     </div>
   </div>
-  <ul class="metrics">
+  <ul class="metrics enter" data-enter style="--delay: 180ms">
     {hero.destaques.map((d) => (
       <Metric valor={d.valor} descricao={d.descricao} fonte={d.fonte} />
     ))}
@@ -96,6 +100,32 @@ const titulo = splitHeading(hero.h1);
     margin: var(--space-16) 0 0;
     padding: 0;
     list-style: none;
+  }
+
+  /* Entrada (handoff › Movimento › Hero): só com JS, uma vez, sem esconder nada sem JS. */
+  @keyframes hero-in {
+    from {
+      opacity: 0;
+      transform: translateY(0.5rem);
+    }
+  }
+
+  @keyframes hero-fade {
+    from {
+      opacity: 0;
+    }
+  }
+
+  :global(html.js) .enter {
+    animation: hero-in var(--dur-hero) var(--ease-out) both;
+    animation-delay: var(--delay, 0ms);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :global(html.js) .enter {
+      animation-name: hero-fade;
+      animation-duration: var(--dur-exit);
+    }
   }
 
   @media (min-width: 64rem) {

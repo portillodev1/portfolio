@@ -121,3 +121,73 @@ test.describe('hero: layout', () => {
     expect(photo.y + photo.height).toBeLessThanOrEqual(tag.y);
   });
 });
+
+// Ordem e atrasos do handoff (Movimento › Hero): selo, h1, texto, botões, métricas.
+const ENTER_DELAYS = [0, 40, 90, 130, 180];
+
+type EnterInfo = { delay: number; duration: number; keyframes: Keyframe[]; opacity: string };
+
+async function enterInfo(page: Page): Promise<EnterInfo[]> {
+  return page.locator('section.hero [data-enter]').evaluateAll((els) =>
+    els.map((el) => {
+      const [anim] = el.getAnimations();
+      const timing = anim?.effect?.getTiming();
+      return {
+        delay: Number(timing?.delay ?? -1),
+        duration: Number(timing?.duration ?? -1),
+        keyframes: (anim?.effect as KeyframeEffect | undefined)?.getKeyframes() ?? [],
+        opacity: getComputedStyle(el).opacity,
+      };
+    }),
+  );
+}
+
+test.describe('hero: entrada', () => {
+  test('com JS anima opacity e translateY(8px) em 400ms, em cascata (HERO-15)', async ({
+    page,
+  }) => {
+    await page.goto('/');
+    const info = await enterInfo(page);
+    expect(info.map((i) => i.delay)).toEqual(ENTER_DELAYS);
+    for (const { duration, keyframes } of info) {
+      expect(duration).toBe(400);
+      expect(keyframes[0]).toMatchObject({ opacity: '0' });
+      expect(String(keyframes[0]?.transform)).toMatch(/translateY\((8px|0\.5rem)\)/);
+    }
+  });
+
+  test('com reduced motion anima só opacity, sem transform (HERO-16)', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/');
+    const info = await enterInfo(page);
+    expect(info).toHaveLength(ENTER_DELAYS.length);
+    for (const { keyframes } of info) {
+      expect(keyframes.length).toBeGreaterThan(0);
+      expect(keyframes.every((k) => !('transform' in k))).toBe(true);
+      expect(keyframes[0]).toMatchObject({ opacity: '0' });
+    }
+  });
+
+  test('ao terminar a entrada, todos os elementos ficam com opacity 1 (HERO-18)', async ({
+    page,
+  }) => {
+    await page.goto('/');
+    await page.evaluate(() => Promise.all(document.getAnimations().map((a) => a.finished)));
+    const info = await enterInfo(page);
+    expect(info.map((i) => i.opacity)).toEqual(ENTER_DELAYS.map(() => '1'));
+  });
+
+  test.describe('sem JavaScript', () => {
+    test.use({ javaScriptEnabled: false });
+
+    test('não anima e mostra tudo com opacity 1 (HERO-17)', async ({ page }) => {
+      await page.goto('/');
+      const info = await enterInfo(page);
+      expect(info).toHaveLength(ENTER_DELAYS.length);
+      for (const { duration, opacity } of info) {
+        expect(duration).toBe(-1);
+        expect(opacity).toBe('1');
+      }
+    });
+  });
+});

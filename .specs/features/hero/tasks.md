@@ -46,7 +46,7 @@ T3 → T4 → T5
 **Depends on**: None (fase 1 concluída)
 **Tests**: e2e
 **Gate**: full
-### T4: Entrada em cascata
+### T4: Entrada em cascata ✅
 **What**: Animação de entrada, reduced motion e sem JS (HERO-15..18).
 **Where**: `src/components/Hero.astro`
 **Depends on**: T3

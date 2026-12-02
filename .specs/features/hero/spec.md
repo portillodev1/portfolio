@@ -72,10 +72,10 @@ Hoje a Home só mostra o h1 solto, com ".NET" sozinho na segunda linha em 1440px
 | HERO-12 | AC 12 | T1 | Done |
 | HERO-13 | AC 13 | T1 | Done |
 | HERO-14 | AC 14 | T3 | Done |
-| HERO-15 | AC 15 | T4 | Pending |
-| HERO-16 | AC 16 | T4 | Pending |
-| HERO-17 | AC 17 | T4 | Pending |
-| HERO-18 | AC 18 | T4 | Pending |
+| HERO-15 | AC 15 | T4 | Done |
+| HERO-16 | AC 16 | T4 | Done |
+| HERO-17 | AC 17 | T4 | Done |
+| HERO-18 | AC 18 | T4 | Done |
 | HERO-19 | AC 19 | T5 | Pending |
 
 **Coverage:** 19 total, 19 mapped to tasks, 0 unmapped.
