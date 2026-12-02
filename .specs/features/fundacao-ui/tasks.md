@@ -26,7 +26,7 @@ T9 → T10 → T11 → T12
 ```
 
 ## Task Breakdown
-### T1: Bloco `ui` no conteúdo
+### T1: Bloco `ui` no conteúdo ✅
 **What**: Bloco `ui` no `content.json` e no schema; `Base.astro` lê `ui.pular` (UI-09). Pronto: chave faltando cita `ui.<chave>`; strict cobre `ui` e `ui.rodape`.
 **Where**: `src/lib/content.ts`
 **Depends on**: None

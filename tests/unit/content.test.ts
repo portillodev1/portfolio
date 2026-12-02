@@ -21,6 +21,12 @@ describe('parseContent', () => {
     expect(() => parseContent(input)).toThrow(/pessoa\.email/);
   });
 
+  it('cita o caminho ui.<chave> quando falta um texto do bloco ui (UI-09)', () => {
+    const input = clone();
+    delete input.ui.menu_abrir;
+    expect(() => parseContent(input)).toThrow(/ui\.menu_abrir/);
+  });
+
   // Todo objeto do schema é estrito: campo inventado em qualquer nível derruba o build.
   const objectPaths = [
     '',
@@ -37,6 +43,9 @@ describe('parseContent', () => {
     'projetos.itens.0',
     'contato',
     'rodape',
+    'ui',
+    'ui.nav.0',
+    'ui.rodape',
   ];
 
   it.each(objectPaths)('recusa campo desconhecido em "%s" (BOOT-07)', (path) => {

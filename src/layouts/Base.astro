@@ -6,6 +6,7 @@ import '@fontsource/ibm-plex-mono/400.css';
 import '@fontsource/ibm-plex-mono/500.css';
 import '~/styles/tokens.css';
 import '~/styles/global.css';
+import { content } from '~/lib/content';
 
 interface Props {
   title: string;
@@ -35,7 +36,7 @@ const { title, description } = Astro.props;
   </head>
   <body>
     <a class="skip-link t-button" href="#conteudo">
-      Pular para o conteúdo
+      {content.ui.pular}
     </a>
     <slot name="header" />
     <main id="conteudo" tabindex="-1">

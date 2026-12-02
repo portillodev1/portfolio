@@ -231,5 +231,23 @@
     "titulo": "Contato",
     "descricao": "Procuro vagas de desenvolvedor back-end .NET pleno, remoto ou híbrido em São Paulo. Me escreva por e-mail ou pelo LinkedIn."
   },
-  "rodape": { "assinatura": "Gabriel Portillo dos Santos · Sorocaba, SP" }
+  "rodape": { "assinatura": "Gabriel Portillo dos Santos · Sorocaba, SP" },
+  "ui": {
+    "pular": "Pular para o conteúdo",
+    "nav_rotulo": "Principal",
+    "nav": [
+      { "label": "Sobre", "href": "#sobre" },
+      { "label": "Experiência", "href": "#experiencia" },
+      { "label": "Projetos", "href": "#projetos" },
+      { "label": "Contato", "href": "#contato" }
+    ],
+    "cv_curto": "Baixar CV",
+    "cv_longo": "Baixar CV (PDF)",
+    "tema_escuro": "Ativar modo escuro",
+    "tema_claro": "Ativar modo claro",
+    "menu_abrir": "Abrir menu",
+    "menu_fechar": "Fechar menu",
+    "nova_aba": "(abre em nova aba)",
+    "rodape": { "github": "GitHub", "linkedin": "LinkedIn", "email": "E-mail" }
+  }
 }

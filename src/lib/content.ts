@@ -79,6 +79,19 @@ export const contentSchema = z.strictObject({
   projetos: z.strictObject({ ...section, descricao: text, itens: z.array(project) }),
   contato: z.strictObject({ ...section, descricao: text }),
   rodape: z.strictObject({ assinatura: text }),
+  ui: z.strictObject({
+    pular: text,
+    nav_rotulo: text,
+    nav: z.array(z.strictObject({ label: text, href: text })).min(1),
+    cv_curto: text,
+    cv_longo: text,
+    tema_escuro: text,
+    tema_claro: text,
+    menu_abrir: text,
+    menu_fechar: text,
+    nova_aba: text,
+    rodape: z.strictObject({ github: text, linkedin: text, email: text }),
+  }),
 });
 
 export type Content = z.infer<typeof contentSchema>;
