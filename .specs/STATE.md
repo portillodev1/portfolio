@@ -9,10 +9,12 @@
 | AD-003 | `content.json` validado por Zod estrito; `tokens.css` gerado de `figma-export.json` com check de drift; fontes `@fontsource` (ADR-0002) | Conteúdo e tokens viram sensores; sem request a terceiros | 2026-12-02 |
 | AD-004 | Gates: `scripts/verify.sh quick` (tipos, lint, format, tokens, unit) e `full` (+ build e e2e/axe no Chromium) | Sensores baratos primeiro; e2e só onde precisa do servidor | 2026-12-02 |
 | AD-005 | Bootstrap direto na `main`, um commit por tarefa, autor Gabriel, sem atribuição a IA; push só com pedido explícito | Pedido do dono | 2026-12-02 |
+| AD-006 | F1 executada por sub-agents em 2 lotes (fase 1: T1–T8; fase 2: T9–T12), direto na `main`, um commit por tarefa | Escolha do dono | 2026-12-02 |
+| AD-007 | Microcopy da interface no bloco `ui` do `content.json` (aprovado pelo dono) | Texto visível só vem do `content.json` | 2026-12-02 |
 
 ## Handoff
 
-- **Feature:** bootstrap — concluída; T1–T8 + 3 commits de correção; Verifier PASS na iteração 2 (19/19 ACs, 42 testes, 15/15 mutantes mortos). Relatório: `.specs/features/bootstrap/validation.md`
-- **Branch:** `main` (remote `origin` = github.com/portillodev1/portfolio, ainda sem push)
-- **Próximo passo:** push da `main` com aprovação do dono e conferir o primeiro run do CI (BOOT-19); F0 aprovada pelo dono, `tasks.md` removido; próxima: F1 (`fundacao-ui`)
+- **Feature:** fundacao-ui (F1) — spec, design e tasks aprovados; execução por sub-agents (AD-006)
+- **Branch:** `main`
+- **Próximo passo:** lote 1 (T1–T8), depois lote 2 (T9–T12), depois Verifier
 - **Bloqueios:** nenhum
