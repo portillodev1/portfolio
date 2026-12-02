@@ -1,0 +1,38 @@
+---
+// Métrica do hero: valor, descrição e fonte (handoff › Metric). Sem contagem animada.
+interface Props {
+  valor: string;
+  descricao: string;
+  fonte: string;
+}
+
+const { valor, descricao, fonte } = Astro.props;
+---
+
+<li class="metric">
+  <span class="valor t-metric">{valor}</span>
+  <span class="descricao t-body-s">{descricao}</span>
+  <span class="fonte t-caption">{fonte}</span>
+</li>
+
+<style>
+  .metric {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--color-border-strong);
+  }
+
+  .valor {
+    color: var(--color-text-accent);
+  }
+
+  .descricao {
+    color: var(--color-text-primary);
+  }
+
+  .fonte {
+    color: var(--color-text-secondary);
+  }
+</style>

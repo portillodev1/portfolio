@@ -34,7 +34,7 @@ T3 → T4 → T5
 **Depends on**: None
 **Tests**: unit
 **Gate**: quick
-### T2: Metric
+### T2: Metric ✅
 **What**: Item de métrica com valor, descrição e fonte (HERO-08, HERO-10).
 **Where**: `src/components/Metric.astro`
 **Depends on**: T1
