@@ -9,7 +9,7 @@ describe('splitHeading', () => {
     ]);
   });
 
-  it('com mais de uma vírgula quebra só na primeira', () => {
+  it('com mais de uma vírgula quebra só na primeira (HERO-04)', () => {
     expect(splitHeading('A, B, C')).toEqual(['A,', 'B, C']);
   });
 
