@@ -1,0 +1,129 @@
+---
+// Hero da Home (handoff › Seções › Hero). Todo texto vem de content.pessoa e content.hero.
+import Button from './Button.astro';
+import Metric from './Metric.astro';
+import Photo from './Photo.astro';
+import Tag from './Tag.astro';
+import { content } from '~/lib/content';
+import { splitHeading } from '~/lib/heading';
+
+const { pessoa, hero } = content;
+const titulo = splitHeading(hero.h1);
+---
+
+<section class="hero" aria-labelledby="hero-titulo">
+  <div class="top">
+    <div class="photo-slot">
+      <Photo alt={pessoa.foto_alt} width={320} height={400} />
+    </div>
+    <div class="text">
+      <Tag variant="availability" label={pessoa.disponibilidade} />
+      <h1 id="hero-titulo" class="t-display-xl">
+        {titulo[0]}
+        {titulo[1] && ' '}
+        {titulo[1] && <br />}
+        {titulo[1]}
+      </h1>
+      <p class="posicionamento t-body-l">{hero.posicionamento}</p>
+      <div class="acoes">
+        {hero.acoes.map((acao) => (
+          <Button
+            variant={acao.estilo}
+            label={acao.label}
+            href={acao.href}
+            icon={acao.icone}
+            download={acao.download}
+            full
+          />
+        ))}
+      </div>
+    </div>
+  </div>
+  <ul class="metrics">
+    {hero.destaques.map((d) => (
+      <Metric valor={d.valor} descricao={d.descricao} fonte={d.fonte} />
+    ))}
+  </ul>
+</section>
+
+<style>
+  .hero {
+    max-width: var(--layout-content-max);
+    margin-inline: auto;
+    padding-block: var(--space-10) var(--space-16);
+  }
+
+  .top {
+    display: grid;
+    grid-template-areas: 'photo' 'text';
+    gap: var(--space-6);
+  }
+
+  .photo-slot {
+    grid-area: photo;
+    width: 6rem;
+  }
+
+  .text {
+    grid-area: text;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-6);
+  }
+
+  h1 {
+    margin: 0;
+    text-wrap: balance;
+  }
+
+  .posicionamento {
+    margin: 0;
+    max-width: 40rem;
+    color: var(--color-text-primary);
+  }
+
+  .acoes {
+    display: flex;
+    flex-direction: column;
+    align-self: stretch;
+    gap: var(--space-3);
+  }
+
+  .metrics {
+    display: grid;
+    gap: var(--space-6);
+    margin: var(--space-16) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  @media (min-width: 64rem) {
+    .hero {
+      padding-block: var(--space-24) var(--space-20);
+    }
+
+    .top {
+      grid-template-areas: 'text photo';
+      grid-template-columns: 1fr auto;
+      align-items: end;
+      gap: var(--space-16);
+    }
+
+    .photo-slot {
+      width: 20rem;
+    }
+
+    .acoes {
+      flex-direction: row;
+      flex-wrap: wrap;
+      align-self: flex-start;
+    }
+
+    .metrics {
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-8);
+      margin-top: var(--space-20);
+    }
+  }
+</style>

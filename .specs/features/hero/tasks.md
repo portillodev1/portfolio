@@ -40,7 +40,7 @@ T3 → T4 → T5
 **Depends on**: T1
 **Tests**: unit
 **Gate**: quick
-### T3: Hero montado
+### T3: Hero montado ✅
 **What**: `splitHeading` + `Hero.astro` na Home: Tag, h1 em 2 linhas, texto, CTAs, foto, métricas, layout desktop e mobile (HERO-01..07, HERO-09, HERO-14).
 **Where**: `src/components/Hero.astro`
 **Depends on**: None (fase 1 concluída)

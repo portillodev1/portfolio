@@ -1,5 +1,6 @@
 ---
 import Footer from '~/components/Footer.astro';
+import Hero from '~/components/Hero.astro';
 import NavBar from '~/components/NavBar.astro';
 import Base from '~/layouts/Base.astro';
 import { content } from '~/lib/content';
@@ -9,6 +10,6 @@ const { pessoa, hero } = content;
 
 <Base title={`${pessoa.wordmark} · ${pessoa.cargo}`} description={hero.posicionamento}>
   <NavBar slot="header" />
-  <h1 class="t-display-xl">{hero.h1}</h1>
+  <Hero />
   <Footer slot="footer" />
 </Base>
