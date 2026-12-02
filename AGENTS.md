@@ -36,7 +36,7 @@ Node), TypeScript, conteúdo em `src/content/content.json`, tokens gerados do Fi
 |---|---|
 | Instalar | `npm ci` e `scripts/install-hooks.sh` (uma vez por clone) |
 | Rodar em dev | `npm run dev` |
-| Gate rápido (tipos, lint, format, tokens, unit) | `scripts/verify.sh quick` |
+| Gate rápido (tipos, lint, format, tokens, design, unit) | `scripts/verify.sh quick` |
 | Gate completo (+ build, e2e e axe) | `scripts/verify.sh full` |
 | Testes | `scripts/test.sh [--e2e] [--filter <padrão>]` |
 | Corrigir lint e formatação | `scripts/lint.sh --fix` |

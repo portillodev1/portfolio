@@ -26,6 +26,7 @@
 |---|---|---|---|---|
 | Schema Zod estrito do `content.json` | sensor | computacional | build e `verify.sh quick` | sim (caminho do campo) |
 | Drift de tokens (`scripts/tokens.sh --check`) | sensor | computacional | `verify.sh quick` | sim (`FAIL [tokens]` + comando) |
+| Sensor de design: cor ou `cubic-bezier` literal em `<style>` (`scripts/design/check-design.mjs`) | sensor | computacional | `verify.sh quick` | sim (`arquivo:linha` + `FAIL [design]`) |
 | Regras de token/conteúdo em `rules/implementation.md` | guia | inferencial | antes da geração | — |
 
 ### Comportamento
@@ -58,3 +59,4 @@
 | Data | Problema recorrente | Controle criado/ajustado |
 |---|---|---|
 | 2026-12-02 | Preferência do dono (herdada do `payments`): commits nunca atribuídos a IA | Hook `commit-msg` + BOUNDARIES do `AGENTS.md` |
+| 2026-12-02 | Regra "só tokens em componente" era só guia | Sensor `design` no gate quick (F1/T2) |
