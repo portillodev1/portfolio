@@ -32,7 +32,7 @@ T9 → T10 → T11 → T12
 **Depends on**: None
 **Tests**: unit
 **Gate**: quick
-### T2: Sensor de design
+### T2: Sensor de design ✅
 **What**: `check-design.mjs` + passo `design` no `verify.sh quick` (UI-25). Pronto: hex, `rgb(`, `hsl(` e `cubic-bezier(` num `<style>` falham; repo real passa.
 **Where**: `scripts/design/check-design.mjs`
 **Depends on**: T1

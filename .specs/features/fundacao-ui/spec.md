@@ -91,7 +91,7 @@ de seção, NavBar com tema e menu, rodapé); sem eles, cada seção reinventari
 | UI-22 | AC 22 | T12 | Pending |
 | UI-23 | AC 23 | T12 | Pending |
 | UI-24 | AC 24 | T12 | Pending |
-| UI-25 | AC 25 | T2 | Pending |
+| UI-25 | AC 25 | T2 | Done |
 | UI-26 | AC 26 | T10 | Pending |
 
 **Coverage:** 26 total, 26 mapped to tasks, 0 unmapped.
