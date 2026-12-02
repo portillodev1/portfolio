@@ -4,11 +4,10 @@ import Button from './Button.astro';
 import Metric from './Metric.astro';
 import Photo from './Photo.astro';
 import Tag from './Tag.astro';
+import TitleLines from './TitleLines.astro';
 import { content } from '~/lib/content';
-import { splitHeading } from '~/lib/heading';
 
 const { pessoa, hero } = content;
-const titulo = splitHeading(hero.h1);
 ---
 
 <section class="hero" aria-labelledby="hero-titulo">
@@ -21,10 +20,7 @@ const titulo = splitHeading(hero.h1);
         <Tag variant="availability" label={pessoa.disponibilidade} />
       </div>
       <h1 id="hero-titulo" class="t-display-xl enter" data-enter style="--delay: 40ms">
-        {titulo[0]}
-        {titulo[1] && ' '}
-        {titulo[1] && <br />}
-        {titulo[1]}
+        <TitleLines text={hero.h1} />
       </h1>
       <p class="posicionamento t-body-l enter" data-enter style="--delay: 90ms">
         {hero.posicionamento}

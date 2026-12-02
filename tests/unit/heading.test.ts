@@ -9,6 +9,10 @@ describe('splitHeading', () => {
     ]);
   });
 
+  it('com mais de uma vírgula quebra só na primeira', () => {
+    expect(splitHeading('A, B, C')).toEqual(['A,', 'B, C']);
+  });
+
   it('sem vírgula devolve o texto inteiro, sem quebra (HERO-04)', () => {
     expect(splitHeading('Gabriel Portillo desenvolvedor back-end .NET')).toEqual([
       'Gabriel Portillo desenvolvedor back-end .NET',
