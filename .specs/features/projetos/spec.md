@@ -16,13 +16,13 @@ da nav aponta para `#projetos`, que não existe, e o projeto `payments` não apa
 | Nav sem projetos | Com `itens` vazio, a nav omite o item `#projetos` (desktop e menu mobile) | Sem a seção, o link quebraria | y |
 | Tablet (768–1023px) | 1 coluna, card com largura total; corte em 1024px | Não desenhado; mesmo corte da F4 | y |
 | Hover e press | Entram na F5, com `prefers-reduced-motion` | Escolha do dono | y |
-| Ícone dos links | `arrow-up-right` nos dois | Tabela de movimento cita a seta do card; links externos | n |
-| Links no card | Em linha com 24px de gap e quebra; no fim do card (`margin-top: auto`) | Alinha os links numa linha da grade; o handoff não fixa o gap | n |
-| Gap entre cards < 1024px | 24px | Mesmo gap da grade desktop | n |
-| Stack | `ul` com um `li` por tag; sem `ul` quando `stack` é vazio | Lista lida como lista pelo leitor de tela | n |
-| Nome dos links | `aria-describedby` aponta para o `h3` do card; ids por posição (`projeto-1`) | Com N cards, N links "Ver código no GitHub" iguais | n |
-| Grade com N cards | Testada com conteúdo de teste de 4 projetos | O `content.json` tem 1 projeto | n |
-| Seção | Sem borda; padding `--layout-section-padding`; cabeçalho→grade `--layout-section-gap` | Padrão da F3 e F4 | n |
+| Ícone dos links | `arrow-up-right` nos dois | Tabela de movimento cita a seta do card; links externos | y |
+| Links no card | Em linha com 24px de gap e quebra; no fim do card (`margin-top: auto`) | Alinha os links numa linha da grade; o handoff não fixa o gap | y |
+| Gap entre cards < 1024px | 24px | Mesmo gap da grade desktop | y |
+| Stack | `ul` com um `li` por tag; sem `ul` quando `stack` é vazio | Lista lida como lista pelo leitor de tela | y |
+| Nome dos links | `aria-describedby` aponta para o `h3` do card; ids por posição (`projeto-1`) | Com N cards, N links "Ver código no GitHub" iguais | y |
+| Grade com N cards | Testada com conteúdo de teste de 4 projetos | O `content.json` tem 1 projeto | y |
+| Seção | Sem borda; padding `--layout-section-padding`; cabeçalho→grade `--layout-section-gap` | Padrão da F3 e F4 | y |
 **Open questions:** none - all resolved or logged above.
 
 ## User Stories
@@ -66,35 +66,35 @@ da nav aponta para `#projetos`, que não existe, e o projeto `payments` não apa
 ## Requirement Traceability
 | Requirement ID | Story | Task | Status |
 |---|---|---|---|
-| PROJ-01 | AC 1 | — | Pending |
-| PROJ-02 | AC 2 | — | Pending |
-| PROJ-03 | AC 3 | — | Pending |
-| PROJ-04 | AC 4 | — | Pending |
-| PROJ-05 | AC 5 | — | Pending |
-| PROJ-06 | AC 6 | — | Pending |
-| PROJ-07 | AC 7 | — | Pending |
-| PROJ-08 | AC 8 | — | Pending |
-| PROJ-09 | AC 9 | — | Pending |
-| PROJ-10 | AC 10 | — | Pending |
-| PROJ-11 | AC 11 | — | Pending |
-| PROJ-12 | AC 12 | — | Pending |
-| PROJ-13 | AC 13 | — | Pending |
-| PROJ-14 | AC 14 | — | Pending |
-| PROJ-15 | AC 15 | — | Pending |
-| PROJ-16 | AC 16 | — | Pending |
-| PROJ-17 | AC 17 | — | Pending |
-| PROJ-18 | AC 18 | — | Pending |
-| PROJ-19 | AC 19 | — | Pending |
-| PROJ-20 | AC 20 | — | Pending |
-| PROJ-21 | AC 21 | — | Pending |
-| PROJ-22 | AC 22 | — | Pending |
-| PROJ-23 | AC 23 | — | Pending |
-| PROJ-24 | AC 24 | — | Pending |
-| PROJ-25 | AC 25 | — | Pending |
-| PROJ-26 | AC 26 | — | Pending |
-| PROJ-27 | AC 27 | — | Pending |
-| PROJ-28 | AC 28 | — | Pending |
-| PROJ-29 | AC 29 | — | Pending |
-| PROJ-30 | AC 30 | — | Pending |
+| PROJ-01 | AC 1 | T5 | In Tasks |
+| PROJ-02 | AC 2 | T5 | In Tasks |
+| PROJ-03 | AC 3 | T3 | In Tasks |
+| PROJ-04 | AC 4 | T3 | In Tasks |
+| PROJ-05 | AC 5 | T3 | In Tasks |
+| PROJ-06 | AC 6 | T3 | In Tasks |
+| PROJ-07 | AC 7 | T3 | In Tasks |
+| PROJ-08 | AC 8 | T3 | In Tasks |
+| PROJ-09 | AC 9 | T3 | In Tasks |
+| PROJ-10 | AC 10 | T3 | In Tasks |
+| PROJ-11 | AC 11 | T3 | In Tasks |
+| PROJ-12 | AC 12 | T3 | In Tasks |
+| PROJ-13 | AC 13 | T5 | In Tasks |
+| PROJ-14 | AC 14 | T4 | In Tasks |
+| PROJ-15 | AC 15 | T1 | In Tasks |
+| PROJ-16 | AC 16 | T7 | In Tasks |
+| PROJ-17 | AC 17 | T7 | In Tasks |
+| PROJ-18 | AC 18 | T6 | In Tasks |
+| PROJ-19 | AC 19 | T6 | In Tasks |
+| PROJ-20 | AC 20 | T6 | In Tasks |
+| PROJ-21 | AC 21 | T6 | In Tasks |
+| PROJ-22 | AC 22 | T6 | In Tasks |
+| PROJ-23 | AC 23 | T6 | In Tasks |
+| PROJ-24 | AC 24 | T6 | In Tasks |
+| PROJ-25 | AC 25 | T5 | In Tasks |
+| PROJ-26 | AC 26 | T5 | In Tasks |
+| PROJ-27 | AC 27 | T8 | In Tasks |
+| PROJ-28 | AC 28 | T8 | In Tasks |
+| PROJ-29 | AC 29 | T8 | In Tasks |
+| PROJ-30 | AC 30 | T8 | In Tasks |
 
-**Coverage:** 30 total, 0 mapped to tasks, 30 unmapped (Tasks pendente).
+**Coverage:** 30 total, 30 mapped to tasks, 0 unmapped.

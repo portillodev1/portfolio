@@ -17,8 +17,7 @@
 
 ## Handoff
 
-- **Feature:** projetos (F5) — Specify pronto: `.specs/features/projetos/spec.md`, 30 ACs (`PROJ-01`–`PROJ-30`), `validate_spec` 0 erros. 4 decisões do dono já na spec (`ui.projeto`, nav sem projetos, tablet em 1 coluna, hover na F5); 7 padrões do agente aguardam OK.
-- **F4:** PR #3 mergeado na `main`; `tasks.md` da F4 apagado.
-- **Branch:** `feat/projetos`, criada da `main` atualizada (AD-010)
-- **Próximo passo:** dono aprova a spec → Tasks (`tasks.md`) → Execute → Verifier
+- **Feature:** projetos (F5) — spec aprovada pelo dono (30 ACs, todas as premissas confirmadas); `tasks.md` com T1–T8 em 2 fases, `validate_tasks` 0 erros (3 avisos de vários arquivos, justificados). Cabe num lote só: execução inline, sem sub-agents.
+- **Branch:** `feat/projetos` (AD-010)
+- **Próximo passo:** dono aprova as tarefas → Execute T1–T8 (um commit por tarefa) → Verifier
 - **Bloqueios:** nenhum
