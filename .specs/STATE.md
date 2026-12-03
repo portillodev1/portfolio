@@ -17,7 +17,7 @@
 
 ## Handoff
 
-- **Feature:** sobre (F3) — concluída; T1–T4 (T4 = correção do Verifier); Verifier PASS na iteração 2 (20/20 ACs, 111 unit + 78 e2e, 8/8 mutantes). Relatório: `.specs/features/sobre/validation.md`
-- **Branch:** `feat/sobre` → PR para a `main` (AD-010)
-- **Próximo passo:** push e PR quando o dono pedir → revisão e merge → apagar `tasks.md` da F3 → F4 (`experiencia`) em `feat/experiencia`
+- **Feature:** experiencia (F4) — concluída; T1–T6 + correções T7–T9; Verifier PASS na iteração 4 (a 4ª aprovada pelo dono após o limite de 3): 29/29 ACs, 153 unit + 125 e2e, 8/8 mutantes no escopo (V9, faixa de breakpoint inventada, fora do placar). Relatório: `.specs/features/experiencia/validation.md`
+- **Branch:** `feat/experiencia` → PR para a `main` (AD-010)
+- **Próximo passo:** push e PR quando o dono pedir → revisão e merge → apagar `tasks.md` da F4 → F5 (`projetos`) em `feat/projetos`
 - **Bloqueios:** nenhum

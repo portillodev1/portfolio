@@ -41,6 +41,23 @@ describe('parseContent', () => {
     'rodape.email',
   ];
 
+  // Rótulos do dl das entregas (EXP-27).
+  const entregaLeaves = ['entrega', 'entrega.problema', 'entrega.acao', 'entrega.resultado'];
+
+  it.each(entregaLeaves)('cita o caminho ui.%s quando esse texto falta (EXP-27)', (leaf) => {
+    const input = clone();
+    const keys = leaf.split('.');
+    const parent = keys.slice(0, -1).reduce((obj, key) => obj[key], input.ui);
+    delete parent[keys.at(-1)!];
+    expect(() => parseContent(input)).toThrow(new RegExp(`ui\\.${leaf.replaceAll('.', '\\.')}:`));
+  });
+
+  it('recusa rótulo de entrega vazio (EXP-27)', () => {
+    const input = clone();
+    input.ui.entrega.acao = '';
+    expect(() => parseContent(input)).toThrow(/ui\.entrega\.acao/);
+  });
+
   it.each(uiLeaves)('cita o caminho ui.%s quando esse texto falta (UI-09)', (leaf) => {
     const input = clone();
     const keys = leaf.split('.');
@@ -67,6 +84,7 @@ describe('parseContent', () => {
       menu_fechar: 'Fechar menu',
       nova_aba: '(abre em nova aba)',
       rodape: { github: 'GitHub', linkedin: 'LinkedIn', email: 'E-mail' },
+      entrega: { problema: 'Problema', acao: 'O que fiz', resultado: 'Resultado' },
     });
   });
 
@@ -89,6 +107,7 @@ describe('parseContent', () => {
     'ui',
     'ui.nav.0',
     'ui.rodape',
+    'ui.entrega',
   ];
 
   it.each(objectPaths)('recusa campo desconhecido em "%s" (BOOT-07)', (path) => {

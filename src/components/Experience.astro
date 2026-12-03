@@ -1,0 +1,38 @@
+---
+import ExperienceEntry from '~/components/ExperienceEntry.astro';
+import SectionHeader from '~/components/SectionHeader.astro';
+import { content } from '~/lib/content';
+
+const { experiencia } = content;
+---
+
+<section class="experience" id="experiencia" aria-labelledby="experiencia-titulo">
+  <SectionHeader
+    label={experiencia.rotulo}
+    title={experiencia.titulo}
+    description={experiencia.descricao}
+    id="experiencia-titulo"
+  />
+  <div class="entries">
+    {experiencia.empresas.map((empresa) => (
+      <ExperienceEntry empresa={empresa} />
+    ))}
+  </div>
+</section>
+
+<style>
+  .experience {
+    display: flex;
+    flex-direction: column;
+    gap: var(--layout-section-gap);
+    max-width: var(--layout-content-max);
+    margin-inline: auto;
+    padding-block: var(--layout-section-padding);
+  }
+
+  .entries {
+    display: flex;
+    flex-direction: column;
+    gap: var(--layout-section-gap);
+  }
+</style>
