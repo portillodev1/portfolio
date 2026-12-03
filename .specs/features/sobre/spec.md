@@ -66,23 +66,23 @@ bio, formação e stack do `content.json` não aparecem na página.
 ## Requirement Traceability
 | Requirement ID | Story | Task | Status |
 |---|---|---|---|
-| SOBRE-01 | AC 1 | - | Pending |
-| SOBRE-02 | AC 2 | - | Pending |
-| SOBRE-03 | AC 3 | - | Pending |
-| SOBRE-04 | AC 4 | - | Pending |
-| SOBRE-05 | AC 5 | - | Pending |
-| SOBRE-06 | AC 6 | - | Pending |
+| SOBRE-01 | AC 1 | T2 | Implementing |
+| SOBRE-02 | AC 2 | T2 | Implementing |
+| SOBRE-03 | AC 3 | T2 | Implementing |
+| SOBRE-04 | AC 4 | T2 | Implementing |
+| SOBRE-05 | AC 5 | T2 | Implementing |
+| SOBRE-06 | AC 6 | T2 | Implementing |
 | SOBRE-07 | AC 7 | T1 | Implementing |
-| SOBRE-08 | AC 8 | - | Pending |
+| SOBRE-08 | AC 8 | T2 | Implementing |
 | SOBRE-09 | AC 9 | - | Pending |
 | SOBRE-10 | AC 10 | - | Pending |
 | SOBRE-11 | AC 11 | - | Pending |
 | SOBRE-12 | AC 12 | - | Pending |
 | SOBRE-13 | AC 13 | - | Pending |
 | SOBRE-14 | AC 14 | - | Pending |
-| SOBRE-15 | AC 15 | - | Pending |
-| SOBRE-16 | AC 16 | - | Pending |
-| SOBRE-17 | AC 17 | - | Pending |
+| SOBRE-15 | AC 15 | T2 | Implementing |
+| SOBRE-16 | AC 16 | T2 | Implementing |
+| SOBRE-17 | AC 17 | T2 | Implementing |
 
 **Coverage:** 17 total, 0 mapped to tasks, 17 unmapped (Tasks ainda não rodou).
 

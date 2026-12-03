@@ -40,7 +40,7 @@ T1 → T2 → T3
 **Tests**: unit
 **Gate**: quick
 
-### T2: Seção Sobre na Home
+### T2: Seção Sobre na Home ✅
 **What**: `About.astro` logo depois do hero, com SectionHeader, bio, formação, grupos de tags e âncora da nav (SOBRE-01..06, SOBRE-08, SOBRE-15..17).
 **Where**: `src/components/About.astro`, `src/pages/index.astro`, `tests/e2e/sobre.spec.ts`, `tests/e2e/a11y.spec.ts`
 **Depends on**: T1
