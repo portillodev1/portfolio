@@ -39,7 +39,7 @@ T5 → T6
 ```
 
 ## Task Breakdown
-### T1: Rótulos das entregas no conteúdo
+### T1: Rótulos das entregas no conteúdo ✅
 **What**: Bloco `ui.entrega` (`problema`, `acao`, `resultado`) no `content.json` e no schema (EXP-27).
 **Where**: `src/content/content.json`, `src/lib/content.ts`
 **Depends on**: None

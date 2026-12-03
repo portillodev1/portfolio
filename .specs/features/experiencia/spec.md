@@ -92,7 +92,7 @@ O recrutador quer ver o que o Gabriel entregou em cada empresa, com número quan
 | EXP-24 | AC 24 | - | Pending |
 | EXP-25 | AC 25 | - | Pending |
 | EXP-26 | AC 26 | - | Pending |
-| EXP-27 | AC 27 | - | Pending |
+| EXP-27 | AC 27 | T1 | Implementing |
 
 **Coverage:** 27 total, 0 mapped to tasks, 27 unmapped (Tasks ainda não rodou).
 
