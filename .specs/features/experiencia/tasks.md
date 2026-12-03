@@ -53,7 +53,7 @@ T5 → T6
 **Tests**: unit
 **Gate**: quick
 
-### T3: DeliveryItem
+### T3: DeliveryItem ✅
 **What**: Entrega com métrica ou número, `h4` e `dl`, sem o par Problema quando `null` (EXP-13..17).
 **Where**: `src/components/DeliveryItem.astro`
 **Depends on**: T2

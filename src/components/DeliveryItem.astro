@@ -1,0 +1,57 @@
+---
+import { content, type Content } from '~/lib/content';
+import { orderNumber } from '~/lib/experience';
+
+type Delivery = Content['experiencia']['empresas'][number]['entregas'][number];
+
+interface Props {
+  entrega: Delivery;
+  /** Posição na lista já ordenada (0 = primeira). */
+  index: number;
+}
+
+const { entrega, index } = Astro.props;
+const rotulos = content.ui.entrega;
+const linhas = [
+  { rotulo: rotulos.problema, texto: entrega.problema },
+  { rotulo: rotulos.acao, texto: entrega.acao },
+  { rotulo: rotulos.resultado, texto: entrega.resultado },
+].filter((linha) => linha.texto !== null);
+---
+
+<li class="delivery">
+  {entrega.metrica ? (
+    <p class="number metric t-metric">{entrega.metrica}</p>
+  ) : (
+    <p class="number order t-label">{orderNumber(index)}</p>
+  )}
+  <div class="body">
+    <h4 class="t-heading">{entrega.titulo}</h4>
+    <dl>
+      {linhas.map((linha) => (
+        <div class="row">
+          <dt class="t-label">{linha.rotulo}</dt>
+          <dd class="t-body-m">{linha.texto}</dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+</li>
+
+<style>
+  p,
+  h4,
+  dl,
+  dd {
+    margin: 0;
+  }
+
+  .metric {
+    color: var(--color-text-accent);
+  }
+
+  .order,
+  dt {
+    color: var(--color-text-secondary);
+  }
+</style>
