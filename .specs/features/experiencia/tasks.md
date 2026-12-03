@@ -60,7 +60,7 @@ T5 → T6
 **Tests**: unit
 **Gate**: quick
 
-### T4: ExperienceEntry
+### T4: ExperienceEntry ✅
 **What**: Empresa com `h3`, cargo, período · modelo com `<time>`, contexto e "Também" opcionais e lista ordenada de entregas (EXP-03..12).
 **Where**: `src/components/ExperienceEntry.astro`
 **Depends on**: T3

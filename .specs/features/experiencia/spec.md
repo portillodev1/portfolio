@@ -68,15 +68,15 @@ O recrutador quer ver o que o Gabriel entregou em cada empresa, com número quan
 |---|---|---|---|
 | EXP-01 | AC 1 | - | Pending |
 | EXP-02 | AC 2 | - | Pending |
-| EXP-03 | AC 3 | - | Pending |
-| EXP-04 | AC 4 | - | Pending |
-| EXP-05 | AC 5 | - | Pending |
+| EXP-03 | AC 3 | T4 | Implementing |
+| EXP-04 | AC 4 | T4 | Implementing |
+| EXP-05 | AC 5 | T4 | Implementing |
 | EXP-06 | AC 6 | T2 | Implementing |
 | EXP-07 | AC 7 | T2 | Implementing |
-| EXP-08 | AC 8 | - | Pending |
-| EXP-09 | AC 9 | - | Pending |
-| EXP-10 | AC 10 | - | Pending |
-| EXP-11 | AC 11 | - | Pending |
+| EXP-08 | AC 8 | T4 | Implementing |
+| EXP-09 | AC 9 | T4 | Implementing |
+| EXP-10 | AC 10 | T4 | Implementing |
+| EXP-11 | AC 11 | T4 | Implementing |
 | EXP-12 | AC 12 | T2 | Implementing |
 | EXP-13 | AC 13 | T3 | Implementing |
 | EXP-14 | AC 14 | T2 | Implementing |
