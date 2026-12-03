@@ -69,26 +69,26 @@ bio, formação e stack do `content.json` não aparecem na página.
 ## Requirement Traceability
 | Requirement ID | Story | Task | Status |
 |---|---|---|---|
-| SOBRE-01 | AC 1 | T2 | Implementing |
-| SOBRE-02 | AC 2 | T2 | Implementing |
-| SOBRE-03 | AC 3 | T2 | Implementing |
-| SOBRE-04 | AC 4 | T2 | Implementing |
-| SOBRE-05 | AC 5 | T2 | Implementing |
-| SOBRE-06 | AC 6 | T2 | Implementing |
-| SOBRE-07 | AC 7 | T1 | Implementing |
-| SOBRE-08 | AC 8 | T2 | Implementing |
-| SOBRE-09 | AC 9 | T3 | Implementing |
-| SOBRE-10 | AC 10 | T3 | Implementing |
-| SOBRE-11 | AC 11 | T3 | Implementing |
-| SOBRE-12 | AC 12 | T3 | Implementing |
-| SOBRE-13 | AC 13 | T3 | Implementing |
-| SOBRE-14 | AC 14 | T3 | Implementing |
-| SOBRE-15 | AC 15 | T2 | Implementing |
-| SOBRE-16 | AC 16 | T2 | Implementing |
-| SOBRE-17 | AC 17 | T2 | Implementing |
-| SOBRE-18 | AC 18 | T4 | Implementing |
-| SOBRE-19 | AC 19 | T4 | Implementing |
-| SOBRE-20 | AC 20 | T4 | Implementing |
+| SOBRE-01 | AC 1 | T2 | Verified |
+| SOBRE-02 | AC 2 | T2 | Verified |
+| SOBRE-03 | AC 3 | T2 | Verified |
+| SOBRE-04 | AC 4 | T2 | Verified |
+| SOBRE-05 | AC 5 | T2 | Verified |
+| SOBRE-06 | AC 6 | T2 | Verified |
+| SOBRE-07 | AC 7 | T1 | Verified |
+| SOBRE-08 | AC 8 | T2 | Verified |
+| SOBRE-09 | AC 9 | T3 | Verified |
+| SOBRE-10 | AC 10 | T3 | Verified |
+| SOBRE-11 | AC 11 | T3 | Verified |
+| SOBRE-12 | AC 12 | T3 | Verified |
+| SOBRE-13 | AC 13 | T3 | Verified |
+| SOBRE-14 | AC 14 | T3 | Verified |
+| SOBRE-15 | AC 15 | T2 | Verified |
+| SOBRE-16 | AC 16 | T2 | Verified |
+| SOBRE-17 | AC 17 | T2 | Verified |
+| SOBRE-18 | AC 18 | T4 | Verified |
+| SOBRE-19 | AC 19 | T4 | Verified |
+| SOBRE-20 | AC 20 | T4 | Verified |
 
 **Coverage:** 20 total, 20 mapped to tasks, 0 unmapped.
 

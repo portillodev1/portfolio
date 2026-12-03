@@ -62,6 +62,18 @@ Seen once or not yet corroborated. Tracked, not trusted.
 - evidence: validation.md M22; tests/e2e/hero.spec.ts:25 (HERO-01) (composition)
 - last seen: 2026-12-02T21:10:32Z
 
+### L-009 - Turn every confirmed Assumptions-table decision (size, spacing, typography) into an AC with an assertion; an assumption without an AC is never tested
+- signal: `surviving_mutant` · recurrence: 1 feature(s) · scope: `spec-assumptions` · harmful: 0
+- features: sobre
+- evidence: M6 src/components/About.astro:52 (padding-block) (spec-assumptions) (+1 more)
+- last seen: 2026-12-03T02:59:47Z
+
+### L-010 - When the design fixes an exact size, write the AC as an exact value and assert equality, not an upper bound
+- signal: `spec_precision_gap` · recurrence: 1 feature(s) · scope: `e2e-layout` · harmful: 0
+- features: sobre
+- evidence: SOBRE-03 tests/e2e/sobre.spec.ts:51 (M9) (e2e-layout)
+- last seen: 2026-12-03T02:59:47Z
+
 ## Quarantined (failed when applied - ignore)
 
 A confirmed lesson that recurred alongside failure. Kept for the maintainer to review.
