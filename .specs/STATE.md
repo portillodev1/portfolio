@@ -17,7 +17,7 @@
 
 ## Handoff
 
-- **Feature:** experiencia (F4) — a iniciar (Specify). F3 (`sobre`) mergeada via PR #2; `tasks.md` da F3 apagado
+- **Feature:** experiencia (F4) — concluída; T1–T6 + correções T7–T9; Verifier PASS na iteração 4 (a 4ª aprovada pelo dono após o limite de 3): 29/29 ACs, 153 unit + 125 e2e, 8/8 mutantes no escopo (V9, faixa de breakpoint inventada, fora do placar). Relatório: `.specs/features/experiencia/validation.md`
 - **Branch:** `feat/experiencia` → PR para a `main` (AD-010)
-- **Próximo passo:** spec da F4 em `.specs/features/experiencia/spec.md` (design: `docs/design/components-blocks.md`)
+- **Próximo passo:** push e PR quando o dono pedir → revisão e merge → apagar `tasks.md` da F4 → F5 (`projetos`) em `feat/projetos`
 - **Bloqueios:** nenhum

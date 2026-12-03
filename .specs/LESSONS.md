@@ -8,7 +8,11 @@
 
 Corroborated across multiple features. Safe to apply as guidance.
 
-_none_
+### L-009 - Turn every confirmed Assumptions-table decision (size, spacing, typography) into an AC with an assertion; an assumption without an AC is never tested
+- signal: `surviving_mutant` · recurrence: 2 feature(s) · scope: `spec-assumptions` · harmful: 0
+- features: sobre, experiencia
+- evidence: M6 src/components/About.astro:52 (padding-block) (spec-assumptions) (+2 more)
+- last seen: 2026-12-03T03:38:08Z
 
 ## Candidates (under observation - do NOT load as guidance yet)
 
@@ -62,17 +66,29 @@ Seen once or not yet corroborated. Tracked, not trusted.
 - evidence: validation.md M22; tests/e2e/hero.spec.ts:25 (HERO-01) (composition)
 - last seen: 2026-12-02T21:10:32Z
 
-### L-009 - Turn every confirmed Assumptions-table decision (size, spacing, typography) into an AC with an assertion; an assumption without an AC is never tested
-- signal: `surviving_mutant` · recurrence: 1 feature(s) · scope: `spec-assumptions` · harmful: 0
-- features: sobre
-- evidence: M6 src/components/About.astro:52 (padding-block) (spec-assumptions) (+1 more)
-- last seen: 2026-12-03T02:59:47Z
-
 ### L-010 - When the design fixes an exact size, write the AC as an exact value and assert equality, not an upper bound
 - signal: `spec_precision_gap` · recurrence: 1 feature(s) · scope: `e2e-layout` · harmful: 0
 - features: sobre
 - evidence: SOBRE-03 tests/e2e/sobre.spec.ts:51 (M9) (e2e-layout)
 - last seen: 2026-12-03T02:59:47Z
+
+### L-011 - When specifying a component, turn every size and gap its design handoff section fixes into an AC; a handoff value left out of the spec is never tested
+- signal: `spec_precision_gap` · recurrence: 1 feature(s) · scope: `spec-design-handoff` · harmful: 0
+- features: experiencia
+- evidence: M16 src/components/ExperienceEntry.astro:63 (header gap 8px from docs/design/components-blocks.md) (spec-design-handoff)
+- last seen: 2026-12-03T03:38:08Z
+
+### L-012 - When an AC holds at every width, assert it at both the mobile and desktop viewports, not only the default one
+- signal: `surviving_mutant` · recurrence: 1 feature(s) · scope: `e2e-layout` · harmful: 0
+- features: experiencia
+- evidence: M17b tests/e2e/experiencia.spec.ts:406 (EXP-29 only at 1440px; mobile-only border survived) (e2e-layout)
+- last seen: 2026-12-03T03:45:48Z
+
+### L-013 - When an AC shows several elements, assert toBeVisible on every one of them, not on a subset; text and class asserts pass on hidden elements
+- signal: `surviving_mutant` · recurrence: 1 feature(s) · scope: `e2e-visibility` · harmful: 0
+- features: experiencia
+- evidence: V6 tests/e2e/experiencia.spec.ts:194 (EXP-16 dt without toBeVisible; dt hidden on mobile survived) (e2e-visibility)
+- last seen: 2026-12-03T03:58:04Z
 
 ## Quarantined (failed when applied - ignore)
 

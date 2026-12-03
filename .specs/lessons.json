@@ -3,7 +3,7 @@
   "promote_threshold": 2,
   "window_days": 45,
   "quarantine_threshold": 2,
-  "next_id": 11,
+  "next_id": 14,
   "lessons": [
     {
       "id": "L-001",
@@ -155,18 +155,20 @@
       "text": "Turn every confirmed Assumptions-table decision (size, spacing, typography) into an AC with an assertion; an assumption without an AC is never tested",
       "signal": "surviving_mutant",
       "scope": "spec-assumptions",
-      "status": "candidate",
+      "status": "confirmed",
       "features": [
-        "sobre"
+        "sobre",
+        "experiencia"
       ],
-      "recurrence": 1,
+      "recurrence": 2,
       "harmful": 0,
       "evidence": [
         "M6 src/components/About.astro:52 (padding-block) (spec-assumptions)",
-        "M14 src/components/About.astro:92 (.quando color) (spec-assumptions)"
+        "M14 src/components/About.astro:92 (.quando color) (spec-assumptions)",
+        "M17 src/components/Experience.astro:30 (section border-top; Assumptions 'Sem borda propria') (spec-assumptions)"
       ],
       "created": "2026-12-03T02:59:47Z",
-      "last_seen": "2026-12-03T02:59:47Z"
+      "last_seen": "2026-12-03T03:38:08Z"
     },
     {
       "id": "L-010",
@@ -185,6 +187,60 @@
       ],
       "created": "2026-12-03T02:59:47Z",
       "last_seen": "2026-12-03T02:59:47Z"
+    },
+    {
+      "id": "L-011",
+      "key": "spec_precision_gap::when specifying a component turn every size and gap its design handoff section fixes into an ac a handoff value left out of the spec is never tested",
+      "text": "When specifying a component, turn every size and gap its design handoff section fixes into an AC; a handoff value left out of the spec is never tested",
+      "signal": "spec_precision_gap",
+      "scope": "spec-design-handoff",
+      "status": "candidate",
+      "features": [
+        "experiencia"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "M16 src/components/ExperienceEntry.astro:63 (header gap 8px from docs/design/components-blocks.md) (spec-design-handoff)"
+      ],
+      "created": "2026-12-03T03:38:08Z",
+      "last_seen": "2026-12-03T03:38:08Z"
+    },
+    {
+      "id": "L-012",
+      "key": "surviving_mutant::when an ac holds at every width assert it at both the mobile and desktop viewports not only the default one",
+      "text": "When an AC holds at every width, assert it at both the mobile and desktop viewports, not only the default one",
+      "signal": "surviving_mutant",
+      "scope": "e2e-layout",
+      "status": "candidate",
+      "features": [
+        "experiencia"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "M17b tests/e2e/experiencia.spec.ts:406 (EXP-29 only at 1440px; mobile-only border survived) (e2e-layout)"
+      ],
+      "created": "2026-12-03T03:45:48Z",
+      "last_seen": "2026-12-03T03:45:48Z"
+    },
+    {
+      "id": "L-013",
+      "key": "surviving_mutant::when an ac shows several elements assert tobevisible on every one of them not on a subset text and class asserts pass on hidden elements",
+      "text": "When an AC shows several elements, assert toBeVisible on every one of them, not on a subset; text and class asserts pass on hidden elements",
+      "signal": "surviving_mutant",
+      "scope": "e2e-visibility",
+      "status": "candidate",
+      "features": [
+        "experiencia"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "V6 tests/e2e/experiencia.spec.ts:194 (EXP-16 dt without toBeVisible; dt hidden on mobile survived) (e2e-visibility)"
+      ],
+      "created": "2026-12-03T03:58:04Z",
+      "last_seen": "2026-12-03T03:58:04Z"
     }
   ]
 }
