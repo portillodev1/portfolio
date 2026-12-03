@@ -212,3 +212,173 @@ test.describe('experiência: qualidade', () => {
     }
   });
 });
+
+const MOBILE = { width: 390, height: 844 };
+const TABLET = { width: 1023, height: 900 };
+const SMALL_DESKTOP = { width: 1024, height: 900 };
+
+type Box = { x: number; y: number; width: number; height: number };
+const box = async (locator: Locator): Promise<Box> => (await locator.boundingBox())!;
+const bottom = (b: Box) => b.y + b.height;
+const right = (b: Box) => b.x + b.width;
+
+function border(locator: Locator) {
+  return locator.evaluate((el) => {
+    const style = getComputedStyle(el);
+    return {
+      width: style.borderTopWidth,
+      style: style.borderTopStyle,
+      color: style.borderTopColor,
+    };
+  });
+}
+
+function padding(locator: Locator) {
+  return locator.evaluate((el) => {
+    const style = getComputedStyle(el);
+    return { top: style.paddingTop, bottom: style.paddingBottom };
+  });
+}
+
+const firstArticle = (page: Page) => articles(page).first();
+const firstItem = (page: Page) => firstArticle(page).getByRole('listitem').first();
+
+test.describe('experiência: layout', () => {
+  for (const viewport of [SMALL_DESKTOP, DESKTOP]) {
+    test(`em ${viewport.width}px o cabeçalho tem 320px e as entregas ficam a 64px, lado a lado (EXP-18)`, async ({
+      page,
+    }) => {
+      await open(page, viewport);
+      for (const entry of await articles(page).all()) {
+        const head = await box(entry.locator('header'));
+        const list = await box(entry.getByRole('list'));
+        expect(head.width).toBe(320);
+        expect(list.x - right(head)).toBe(64);
+        expect(list.y).toBe(head.y);
+      }
+    });
+
+    test(`em ${viewport.width}px o número ocupa 176px a 32px do conteúdo (EXP-21)`, async ({
+      page,
+    }) => {
+      await open(page, viewport);
+      for (const item of await section(page).getByRole('listitem').all()) {
+        const number = await box(item.locator('.number'));
+        const content = await box(item.getByRole('heading', { level: 4 }).locator('xpath=..'));
+        expect(number.width).toBe(176);
+        expect(content.x - right(number)).toBe(32);
+        expect(content.y).toBe(number.y);
+      }
+    });
+
+    test(`em ${viewport.width}px cada dt mede 112px com o dd ao lado a 16px (EXP-22)`, async ({
+      page,
+    }) => {
+      await open(page, viewport);
+      const dts = await section(page).locator('dt').all();
+      expect(dts.length).toBeGreaterThan(0);
+      for (const dt of dts) {
+        const term = await box(dt);
+        const desc = await box(dt.locator('xpath=following-sibling::dd[1]'));
+        expect(term.width).toBe(112);
+        expect(desc.x - right(term)).toBe(16);
+        expect(desc.y).toBe(term.y);
+      }
+    });
+  }
+
+  for (const viewport of [MOBILE, TABLET]) {
+    test(`em ${viewport.width}px cabeçalho e entregas ficam numa coluna, a 24px (EXP-18)`, async ({
+      page,
+    }) => {
+      await open(page, viewport);
+      for (const entry of await articles(page).all()) {
+        const head = await box(entry.locator('header'));
+        const list = await box(entry.getByRole('list'));
+        expect(list.x).toBe(head.x);
+        expect(list.y - bottom(head)).toBe(24);
+      }
+    });
+
+    test(`em ${viewport.width}px número e conteúdo ficam empilhados a 16px (EXP-21)`, async ({
+      page,
+    }) => {
+      await open(page, viewport);
+      const item = firstItem(page);
+      const number = await box(item.locator('.number'));
+      const content = await box(item.getByRole('heading', { level: 4 }).locator('xpath=..'));
+      expect(content.x).toBe(number.x);
+      expect(content.y - bottom(number)).toBe(16);
+    });
+
+    test(`em ${viewport.width}px o dd fica abaixo do dt a 4px (EXP-22)`, async ({ page }) => {
+      await open(page, viewport);
+      const dt = firstItem(page).locator('dt').first();
+      const term = await box(dt);
+      const desc = await box(dt.locator('xpath=following-sibling::dd[1]'));
+      expect(desc.x).toBe(term.x);
+      expect(desc.y - bottom(term)).toBe(4);
+    });
+  }
+
+  for (const [viewport, top, gap] of [
+    [DESKTOP, '40px', 64],
+    [MOBILE, '32px', 40],
+  ] as const) {
+    test(`em ${viewport.width}px o article tem borda border-strong, padding-top ${top} e fica a ${gap}px do próximo (EXP-19)`, async ({
+      page,
+    }) => {
+      await open(page, viewport);
+      const strong = await tokenColor(page, '--color-border-strong');
+      const all = await articles(page).all();
+      for (const entry of all) {
+        expect(await border(entry)).toEqual({ width: '1px', style: 'solid', color: strong });
+        expect((await padding(entry)).top).toBe(top);
+      }
+      for (let i = 1; i < all.length; i += 1) {
+        expect((await box(all[i]!)).y - bottom(await box(all[i - 1]!))).toBe(gap);
+      }
+    });
+  }
+
+  for (const [viewport, pad] of [
+    [DESKTOP, '32px'],
+    [MOBILE, '24px'],
+  ] as const) {
+    test(`em ${viewport.width}px a entrega tem borda border-default e padding vertical de ${pad} (EXP-20)`, async ({
+      page,
+    }) => {
+      await open(page, viewport);
+      const color = await tokenColor(page, '--color-border-default');
+      for (const item of await section(page).getByRole('listitem').all()) {
+        expect(await border(item)).toEqual({ width: '1px', style: 'solid', color });
+        expect(await padding(item)).toEqual({ top: pad, bottom: pad });
+      }
+    });
+  }
+
+  for (const [viewport, pad, gap] of [
+    [DESKTOP, '128px', 64],
+    [MOBILE, '80px', 40],
+  ] as const) {
+    test(`em ${viewport.width}px a seção tem padding de ${pad} e o cabeçalho fica a ${gap}px das empresas (EXP-23)`, async ({
+      page,
+    }) => {
+      await open(page, viewport);
+      expect(await padding(section(page))).toEqual({ top: pad, bottom: pad });
+      const header = await box(
+        section(page).getByRole('heading', { level: 2 }).locator('xpath=..'),
+      );
+      expect((await box(firstArticle(page))).y - bottom(header)).toBe(gap);
+    });
+  }
+
+  test('em 390px a página não tem rolagem horizontal (EXP-24)', async ({ page }) => {
+    await open(page, MOBILE);
+    const { scrollWidth, clientWidth } = await page.evaluate(() => ({
+      scrollWidth: document.documentElement.scrollWidth,
+      clientWidth: document.documentElement.clientWidth,
+    }));
+    expect(scrollWidth).toBe(clientWidth);
+  });
+});

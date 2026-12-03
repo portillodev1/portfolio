@@ -83,18 +83,18 @@ O recrutador quer ver o que o Gabriel entregou em cada empresa, com número quan
 | EXP-15 | AC 15 | T3 | Implementing |
 | EXP-16 | AC 16 | T3 | Implementing |
 | EXP-17 | AC 17 | T3 | Implementing |
-| EXP-18 | AC 18 | - | Pending |
-| EXP-19 | AC 19 | - | Pending |
-| EXP-20 | AC 20 | - | Pending |
-| EXP-21 | AC 21 | - | Pending |
-| EXP-22 | AC 22 | - | Pending |
-| EXP-23 | AC 23 | - | Pending |
-| EXP-24 | AC 24 | - | Pending |
+| EXP-18 | AC 18 | T6 | Implementing |
+| EXP-19 | AC 19 | T6 | Implementing |
+| EXP-20 | AC 20 | T6 | Implementing |
+| EXP-21 | AC 21 | T6 | Implementing |
+| EXP-22 | AC 22 | T6 | Implementing |
+| EXP-23 | AC 23 | T6 | Implementing |
+| EXP-24 | AC 24 | T6 | Implementing |
 | EXP-25 | AC 25 | T5 | Implementing |
 | EXP-26 | AC 26 | T5 | Implementing |
 | EXP-27 | AC 27 | T1 | Implementing |
 
-**Coverage:** 27 total, 0 mapped to tasks, 27 unmapped (Tasks ainda não rodou).
+**Coverage:** 27 total, 27 mapped to tasks, 0 unmapped.
 
 ## Success Criteria
 - [ ] Em 1440px e 390px, as 4 empresas e as 9 entregas aparecem com métrica ou número de ordem; `verify.sh full` sai 0.

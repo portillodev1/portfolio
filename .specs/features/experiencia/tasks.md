@@ -1,7 +1,7 @@
 # Experiência Tasks
 
 Execute com a skill `tlc-spec-driven` (ative pelo nome; se não ativar, PARE).
-**Spec**: `.specs/features/experiencia/spec.md` · **Design**: inline (sem `design.md`) · **Status**: In progress
+**Spec**: `.specs/features/experiencia/spec.md` · **Design**: inline (sem `design.md`) · **Status**: Done
 
 ## Test Coverage Matrix
 > Guidelines found: `rules/tests.md`, `rules/implementation.md`, `AGENTS.md`.
@@ -74,7 +74,7 @@ T5 → T6
 **Tests**: e2e
 **Gate**: full
 
-### T6: Layout da seção
+### T6: Layout da seção ✅
 **What**: Colunas, bordas, paddings e espaços de desktop e mobile; sem rolagem horizontal (EXP-18..24).
 **Where**: `src/components/Experience.astro`, `src/components/ExperienceEntry.astro`, `src/components/DeliveryItem.astro`
 **Depends on**: T5
