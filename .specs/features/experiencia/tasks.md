@@ -46,7 +46,7 @@ T5 → T6
 **Tests**: unit
 **Gate**: quick
 
-### T2: Ordem, número e período
+### T2: Ordem, número e período ✅
 **What**: Funções puras de ordem das entregas, número de ordem e datas do período (EXP-06, EXP-07, EXP-12, EXP-14).
 **Where**: `src/lib/experience.ts`
 **Depends on**: T1
