@@ -64,7 +64,7 @@ T5 → T6 → T7 → T8
 **Tests**: unit
 **Gate**: quick
 
-### T4: Nav sem projetos
+### T4: Nav sem projetos ✅
 **What**: Com `projetos.itens` vazio, a nav desktop e a do menu mobile não têm `href="#projetos"`; com itens, têm (PROJ-14).
 **Where**: `src/components/NavBar.astro`
 **Depends on**: T3
