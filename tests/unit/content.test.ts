@@ -58,6 +58,23 @@ describe('parseContent', () => {
     expect(() => parseContent(input)).toThrow(/ui\.entrega\.acao/);
   });
 
+  // Textos dos links do ProjectCard (PROJ-15).
+  const projetoLeaves = ['projeto', 'projeto.github', 'projeto.demo'];
+
+  it.each(projetoLeaves)('cita o caminho ui.%s quando esse texto falta (PROJ-15)', (leaf) => {
+    const input = clone();
+    const keys = leaf.split('.');
+    const parent = keys.slice(0, -1).reduce((obj, key) => obj[key], input.ui);
+    delete parent[keys.at(-1)!];
+    expect(() => parseContent(input)).toThrow(new RegExp(`ui\\.${leaf.replaceAll('.', '\\.')}:`));
+  });
+
+  it('recusa texto de link de projeto vazio (PROJ-15)', () => {
+    const input = clone();
+    input.ui.projeto.demo = '';
+    expect(() => parseContent(input)).toThrow(/ui\.projeto\.demo/);
+  });
+
   it.each(uiLeaves)('cita o caminho ui.%s quando esse texto falta (UI-09)', (leaf) => {
     const input = clone();
     const keys = leaf.split('.');
@@ -85,6 +102,7 @@ describe('parseContent', () => {
       nova_aba: '(abre em nova aba)',
       rodape: { github: 'GitHub', linkedin: 'LinkedIn', email: 'E-mail' },
       entrega: { problema: 'Problema', acao: 'O que fiz', resultado: 'Resultado' },
+      projeto: { github: 'Ver código no GitHub', demo: 'Ver demo' },
     });
   });
 
@@ -108,6 +126,7 @@ describe('parseContent', () => {
     'ui.nav.0',
     'ui.rodape',
     'ui.entrega',
+    'ui.projeto',
   ];
 
   it.each(objectPaths)('recusa campo desconhecido em "%s" (BOOT-07)', (path) => {

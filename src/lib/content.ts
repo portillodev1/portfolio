@@ -94,6 +94,7 @@ export const contentSchema = z.strictObject({
     nova_aba: text,
     rodape: z.strictObject({ github: text, linkedin: text, email: text }),
     entrega: z.strictObject({ problema: text, acao: text, resultado: text }),
+    projeto: z.strictObject({ github: text, demo: text }),
   }),
 });
 

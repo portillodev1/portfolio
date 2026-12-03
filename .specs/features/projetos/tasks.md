@@ -43,7 +43,7 @@ T5 → T6 → T7 → T8
 ```
 
 ## Task Breakdown
-### T1: Textos dos links no conteúdo
+### T1: Textos dos links no conteúdo ✅
 **What**: Bloco `ui.projeto` (`github`, `demo`) no `content.json` e no schema (PROJ-15).
 **Where**: `src/content/content.json`, `src/lib/content.ts`
 **Depends on**: None
