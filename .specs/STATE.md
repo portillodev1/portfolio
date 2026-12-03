@@ -17,7 +17,7 @@
 
 ## Handoff
 
-- **Feature:** hero (F2) — concluída; T1–T5 + troca de fonte (ADR-0003) + 3 commits de correção; Verifier PASS na iteração 2 (19/19 ACs, 109 unit + 52 e2e, 9/9 mutantes). Relatório: `.specs/features/hero/validation.md`
-- **Branch:** `feat/hero` → PR para a `main` (AD-010)
-- **Próximo passo:** revisão e merge do PR pelo dono → apagar `tasks.md` da F2 → F3 (`sobre`) em `feat/sobre`
+- **Feature:** sobre (F3) — a iniciar (Specify). F2 (`hero`) mergeada via PR #1; `tasks.md` da F2 apagado
+- **Branch:** `feat/sobre` → PR para a `main` (AD-010)
+- **Próximo passo:** spec da F3 em `.specs/features/sobre/spec.md` (design: `docs/design/sections-theme-motion.md`)
 - **Bloqueios:** nenhum
