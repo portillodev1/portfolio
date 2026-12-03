@@ -1,0 +1,53 @@
+---
+import ProjectCard from '~/components/ProjectCard.astro';
+import SectionHeader from '~/components/SectionHeader.astro';
+import { content } from '~/lib/content';
+import type { Content } from '~/lib/content';
+
+interface Props {
+  /** Sem itens, a seção não é renderizada. */
+  projetos?: Content['projetos'];
+}
+
+const { projetos = content.projetos } = Astro.props;
+---
+
+{projetos.itens.length > 0 && (
+  <section class="projects" id="projetos" aria-labelledby="projetos-titulo">
+    <SectionHeader
+      label={projetos.rotulo}
+      title={projetos.titulo}
+      description={projetos.descricao}
+      id="projetos-titulo"
+    />
+    <div class="cards">
+      {projetos.itens.map((projeto, index) => (
+        <ProjectCard projeto={projeto} index={index} />
+      ))}
+    </div>
+  </section>
+)}
+
+<style>
+  .projects {
+    display: flex;
+    flex-direction: column;
+    gap: var(--layout-section-gap);
+    max-width: var(--layout-content-max);
+    margin-inline: auto;
+    padding-block: var(--layout-section-padding);
+  }
+
+  .cards {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-6);
+  }
+
+  /* 3 colunas iguais: 384px cada em 1440px (1200px de conteúdo). */
+  @media (min-width: 1024px) {
+    .cards {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+</style>

@@ -1,0 +1,163 @@
+---
+import Button from '~/components/Button.astro';
+import Tag from '~/components/Tag.astro';
+import { content } from '~/lib/content';
+import type { Content } from '~/lib/content';
+
+type Project = Content['projetos']['itens'][number];
+
+interface Props {
+  projeto: Project;
+  /** Posição do projeto na lista; dá o id do h3 (`projeto-1`, `projeto-2`...). */
+  index: number;
+}
+
+const { projeto, index } = Astro.props;
+const { ui } = content;
+const titleId = `projeto-${index + 1}`;
+---
+
+<article class="card">
+  {projeto.status && <Tag variant="status" label={projeto.status} />}
+  <h3 class="t-display-m" id={titleId}>
+    {projeto.nome}
+  </h3>
+  <p class="descricao t-body-m">{projeto.descricao}</p>
+  {projeto.stack.length > 0 && (
+    <ul class="stack">
+      {projeto.stack.map((item) => (
+        <li>
+          <Tag variant="stack" label={item} />
+        </li>
+      ))}
+    </ul>
+  )}
+  <div class="links">
+    <Button
+      variant="ghost"
+      label={ui.projeto.github}
+      href={projeto.github}
+      icon="arrow-up-right"
+      external
+      describedBy={titleId}
+    />
+    {projeto.demo && (
+      <Button
+        variant="ghost"
+        label={ui.projeto.demo}
+        href={projeto.demo}
+        icon="arrow-up-right"
+        external
+        describedBy={titleId}
+      />
+    )}
+  </div>
+</article>
+
+<style>
+  h3,
+  p,
+  ul {
+    margin: 0;
+  }
+
+  .card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-5);
+    padding: var(--space-8);
+    border: 1px solid var(--color-border-default);
+    border-radius: var(--radius-md);
+    background: var(--color-bg-page);
+    /* Recorta a área estendida do link do GitHub na borda do card. */
+    overflow: clip;
+    transition:
+      border-color var(--dur-hover) var(--ease-out),
+      transform var(--dur-hover) var(--ease-out);
+  }
+
+  h3 {
+    transition: color var(--dur-hover) var(--ease-out);
+  }
+
+  .links :global(svg) {
+    transition: transform var(--dur-hover) var(--ease-out);
+  }
+
+  .descricao {
+    color: var(--color-text-secondary);
+  }
+
+  .stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    padding: 0;
+    list-style: none;
+  }
+
+  /* No fim do card: alinha os links quando outro card da linha é mais alto. */
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-6);
+    margin-top: auto;
+  }
+
+  /*
+   * Card clicável: o link do GitHub ganha uma área que cobre o card todo.
+   * SPEC_DEVIATION: a área usa `::before`, não `::after` (PROJ-16).
+   * Reason: o `::after` do Ghost é o sublinhado, ancorado no próprio link; por isso a área
+   * sai do link para todos os lados e o `overflow: clip` do card corta no contorno dele.
+   */
+  .links > :global(a:first-child)::before {
+    content: '';
+    position: absolute;
+    inset: -100vmax;
+  }
+
+  /* O link de demo fica acima da área do GitHub (PROJ-17). */
+  .links > :global(a + a) {
+    z-index: 1;
+  }
+
+  /* Hover só com mouse ou trackpad: no toque o card não reage (PROJ-27, PROJ-28). */
+  @media (hover: hover) and (pointer: fine) {
+    .card:hover {
+      border-color: var(--color-border-accent);
+      transform: translateY(-2px);
+    }
+
+    .card:hover h3 {
+      color: var(--color-text-accent);
+    }
+
+    .card:hover .links :global(svg) {
+      transform: translate(2px, -2px);
+    }
+  }
+
+  /* Press (PROJ-30). Não há token de 120ms; o valor vem da tabela de movimento. */
+  .card:active {
+    transform: translateY(0) scale(0.99);
+    transition-duration: 120ms;
+  }
+
+  /* Movimento reduzido: só as cores mudam, em 150ms (PROJ-29). */
+  @media (prefers-reduced-motion: reduce) {
+    .card {
+      transition: border-color var(--dur-exit) ease;
+    }
+
+    h3 {
+      transition: color var(--dur-exit) ease;
+    }
+
+    .card:hover,
+    .card:active,
+    .card:hover .links :global(svg) {
+      transform: none;
+    }
+  }
+</style>

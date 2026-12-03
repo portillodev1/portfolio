@@ -76,4 +76,13 @@ describe('Button', () => {
   it('não tem o atributo download quando download não está ativo (UI-04)', async () => {
     expect(openTag(await render(base))).not.toMatch(/\sdownload/);
   });
+
+  it('aponta aria-describedby para o id recebido em describedBy (base do PROJ-12)', async () => {
+    const html = await render({ ...base, variant: 'ghost', describedBy: 'projeto-1' });
+    expect(openTag(html)).toContain('aria-describedby="projeto-1"');
+  });
+
+  it('não tem aria-describedby quando não há describedBy (base do PROJ-12)', async () => {
+    expect(openTag(await render(base))).not.toContain('aria-describedby');
+  });
 });

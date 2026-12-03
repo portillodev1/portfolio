@@ -17,7 +17,9 @@
 
 ## Handoff
 
-- **Feature:** experiencia (F4) — concluída; T1–T6 + correções T7–T9; Verifier PASS na iteração 4 (a 4ª aprovada pelo dono após o limite de 3): 29/29 ACs, 153 unit + 125 e2e, 8/8 mutantes no escopo (V9, faixa de breakpoint inventada, fora do placar). Relatório: `.specs/features/experiencia/validation.md`
-- **Branch:** `feat/experiencia` → PR para a `main` (AD-010)
-- **Próximo passo:** push e PR quando o dono pedir → revisão e merge → apagar `tasks.md` da F4 → F5 (`projetos`) em `feat/projetos`
+- **Feature:** projetos (F5) — T1–T8 concluídas (fases 1 e 2), um commit por tarefa; fix do gap de teste em `aac1f0f`.
+- **Validação:** Verifier independente PASS na iteração 1 de 3 (`validation.md`): 30/30 ACs com evidência, sensor 14/14 mutantes mortos, `validate_state` 0 erros, `verify.sh full` verde.
+- **Branch:** `feat/projetos` (AD-010), sem push.
+- **Pendências do dono:** decidir se o AC 16 passa a citar `::before` (a área clicável usa `::before` porque o `::after` do Ghost é o sublinhado; `SPEC_DEVIATION` em `ProjectCard.astro`) e se o "Design inline" do `tasks.md` troca `repeat(auto-fill, 24rem)` pelo `repeat(3, minmax(0, 1fr))` do código.
+- **Próximo passo:** dono revisa → push e PR para a `main` → após o merge, apagar `tasks.md`.
 - **Bloqueios:** nenhum

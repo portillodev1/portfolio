@@ -4,6 +4,7 @@ import Experience from '~/components/Experience.astro';
 import Footer from '~/components/Footer.astro';
 import Hero from '~/components/Hero.astro';
 import NavBar from '~/components/NavBar.astro';
+import Projects from '~/components/Projects.astro';
 import Base from '~/layouts/Base.astro';
 import { content } from '~/lib/content';
 
@@ -15,5 +16,6 @@ const { pessoa, hero } = content;
   <Hero />
   <About />
   <Experience />
+  <Projects />
   <Footer slot="footer" />
 </Base>

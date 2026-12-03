@@ -11,6 +11,8 @@ interface Props {
   download?: boolean;
   /** Largura total abaixo de 1024px. */
   full?: boolean;
+  /** Id do elemento que descreve o link (vira aria-describedby). */
+  describedBy?: string;
 }
 
 const {
@@ -21,6 +23,7 @@ const {
   external = false,
   download = false,
   full = false,
+  describedBy,
 } = Astro.props;
 ---
 
@@ -30,6 +33,7 @@ const {
   target={external ? '_blank' : undefined}
   rel={external ? 'noopener' : undefined}
   download={download || undefined}
+  aria-describedby={describedBy}
 >
   <span>{label}</span>
   {external && <span class="visually-hidden"> {content.ui.nova_aba}</span>}

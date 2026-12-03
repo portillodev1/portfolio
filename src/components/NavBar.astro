@@ -4,8 +4,16 @@ import IconButton from './IconButton.astro';
 import NavLink from './NavLink.astro';
 import ThemeToggle from './ThemeToggle.astro';
 import { content } from '~/lib/content';
+import type { Content } from '~/lib/content';
 
+interface Props {
+  /** Sem itens, o link para #projetos sai das duas navs (a seção não é renderizada). */
+  projetos?: Content['projetos'];
+}
+
+const { projetos = content.projetos } = Astro.props;
 const { ui, pessoa } = content;
+const nav = projetos.itens.length > 0 ? ui.nav : ui.nav.filter(({ href }) => href !== '#projetos');
 ---
 
 <header class="navbar">
@@ -16,7 +24,7 @@ const { ui, pessoa } = content;
     <div class="actions">
       <nav class="nav-desktop" aria-label={ui.nav_rotulo}>
         <ul class="links">
-          {ui.nav.map(({ label, href }) => (
+          {nav.map(({ label, href }) => (
             <li>
               <NavLink label={label} href={href} />
             </li>
@@ -49,14 +57,14 @@ const { ui, pessoa } = content;
   <div id="menu-mobile" class="panel" data-menu-panel>
     <nav aria-label={ui.nav_rotulo}>
       <ul class="panel-links">
-        {ui.nav.map(({ label, href }, i) => (
+        {nav.map(({ label, href }, i) => (
           <li class="panel-item" style={`--i: ${i}`}>
             <NavLink label={label} href={href} />
           </li>
         ))}
       </ul>
     </nav>
-    <div class="panel-item" style={`--i: ${ui.nav.length}`}>
+    <div class="panel-item" style={`--i: ${nav.length}`}>
       <Button
         variant="primary"
         full

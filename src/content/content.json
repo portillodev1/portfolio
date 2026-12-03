@@ -249,6 +249,7 @@
     "menu_fechar": "Fechar menu",
     "nova_aba": "(abre em nova aba)",
     "rodape": { "github": "GitHub", "linkedin": "LinkedIn", "email": "E-mail" },
-    "entrega": { "problema": "Problema", "acao": "O que fiz", "resultado": "Resultado" }
+    "entrega": { "problema": "Problema", "acao": "O que fiz", "resultado": "Resultado" },
+    "projeto": { "github": "Ver código no GitHub", "demo": "Ver demo" }
   }
 }
