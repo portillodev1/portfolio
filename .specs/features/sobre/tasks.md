@@ -33,7 +33,7 @@ T1 → T2 → T3
 ```
 
 ## Task Breakdown
-### T1: Stack exige ao menos 1 grupo
+### T1: Stack exige ao menos 1 grupo ✅
 **What**: `sobre.stack` sem grupos falha na validação, com o caminho do campo (SOBRE-07).
 **Where**: `src/lib/content.ts`, `tests/unit/content.test.ts`
 **Depends on**: None

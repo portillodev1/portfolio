@@ -98,4 +98,16 @@ describe('parseContent', () => {
     const where = path === '' ? '\\(raiz\\)' : path.replaceAll('.', '\\.');
     expect(() => parseContent(input)).toThrow(new RegExp(`${where}: .*campo_inventado`));
   });
+
+  it('recusa sobre.stack sem nenhum grupo e cita o caminho (SOBRE-07)', () => {
+    const input = clone();
+    input.sobre.stack = {};
+    expect(() => parseContent(input)).toThrow(/sobre\.stack/);
+  });
+
+  it('aceita sobre.stack com um único grupo (SOBRE-07)', () => {
+    const input = clone();
+    input.sobre.stack = { 'Uso em produção': ['C#'] };
+    expect(parseContent(input).sobre.stack).toEqual({ 'Uso em produção': ['C#'] });
+  });
 });

@@ -72,7 +72,7 @@ bio, formação e stack do `content.json` não aparecem na página.
 | SOBRE-04 | AC 4 | - | Pending |
 | SOBRE-05 | AC 5 | - | Pending |
 | SOBRE-06 | AC 6 | - | Pending |
-| SOBRE-07 | AC 7 | - | Pending |
+| SOBRE-07 | AC 7 | T1 | Implementing |
 | SOBRE-08 | AC 8 | - | Pending |
 | SOBRE-09 | AC 9 | - | Pending |
 | SOBRE-10 | AC 10 | - | Pending |

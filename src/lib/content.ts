@@ -69,7 +69,9 @@ export const contentSchema = z.strictObject({
     ...section,
     bio: text,
     formacao: z.array(z.strictObject({ curso: text, quando: text })).min(1),
-    stack: z.record(text, z.array(text).min(1)),
+    stack: z
+      .record(text, z.array(text).min(1))
+      .refine((grupos) => Object.keys(grupos).length > 0, 'precisa de ao menos 1 grupo'),
   }),
   experiencia: z.strictObject({
     ...section,
