@@ -92,7 +92,7 @@ T5 → T6 → T7 → T8
 **Tests**: e2e
 **Gate**: full
 
-### T8: Hover e press do card
+### T8: Hover e press do card ✅
 **What**: Hover com borda e `h3` accent, `translateY(-2px)` e seta `translate(2px, -2px)`; só cores com movimento reduzido; sem hover em toque; press `translateY(0) scale(0.99)` (PROJ-27..30).
 **Where**: `src/components/ProjectCard.astro`
 **Depends on**: T7

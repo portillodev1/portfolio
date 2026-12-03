@@ -6,6 +6,8 @@ import type { Content } from '../../src/lib/content';
 const { projetos, ui } = content as unknown as Content;
 const DESKTOP = { width: 1440, height: 900 };
 const MOBILE = { width: 390, height: 844 };
+/** Celular com toque: a mídia `(hover: hover) and (pointer: fine)` não casa. */
+const MOBILE_TOUCH = { viewport: MOBILE, hasTouch: true, isMobile: true };
 
 const section = (page: Page) => page.locator('section#projetos');
 const cards = (page: Page) => section(page).getByRole('article');
@@ -420,4 +422,125 @@ test.describe('projetos: card clicável', () => {
       expect(await demo.evaluate((el, target) => el.contains(target), hit)).toBe(true);
     });
   }
+});
+
+/** Espera as transições em curso terminarem (estado final, rules/tests.md). */
+const settle = (page: Page) =>
+  page.evaluate(() =>
+    Promise.all(document.getAnimations().map((a) => a.finished.catch(() => undefined))),
+  );
+
+/** Duração e curva da transição de `property` no elemento. */
+function transitionOf(locator: Locator, property: string) {
+  return locator.evaluate((el, prop) => {
+    const s = getComputedStyle(el);
+    const props = s.transitionProperty.split(', ');
+    const pick = (list: string) => {
+      const values = list.split(/,\s*(?![^(]*\))/);
+      return values[props.indexOf(prop) % values.length];
+    };
+    return { duration: pick(s.transitionDuration), easing: pick(s.transitionTimingFunction) };
+  }, property);
+}
+
+const transformOf = (locator: Locator) => locator.evaluate((el) => getComputedStyle(el).transform);
+const borderOf = (locator: Locator) =>
+  locator.evaluate((el) => getComputedStyle(el).borderTopColor);
+const icons = (item: Locator) => item.getByRole('link').locator('svg');
+
+test.describe('projetos: hover e press do card', () => {
+  test('em hover o card tem borda e h3 accent e sobe 2px, em 200ms ease-out (PROJ-27)', async ({
+    page,
+  }) => {
+    await open(page, DESKTOP);
+    const item = cards(page).first();
+    const h3 = item.getByRole('heading', { level: 3 });
+    const easeOut = await page.evaluate(() => {
+      const probe = document.createElement('div');
+      probe.style.transitionTimingFunction = 'var(--ease-out)';
+      document.body.append(probe);
+      const value = getComputedStyle(probe).transitionTimingFunction;
+      probe.remove();
+      return value;
+    });
+    for (const property of ['transform', 'border-color']) {
+      expect(await transitionOf(item, property)).toEqual({ duration: '0.2s', easing: easeOut });
+    }
+    expect(await transitionOf(h3, 'color')).toEqual({ duration: '0.2s', easing: easeOut });
+
+    await item.hover();
+    await settle(page);
+    expect(await borderOf(item)).toBe(await tokenColor(page, '--color-border-accent'));
+    expect(await color(h3)).toBe(await tokenColor(page, '--color-text-accent'));
+    expect(await transformOf(item)).toBe('matrix(1, 0, 0, 1, 0, -2)');
+  });
+
+  test('em hover a seta dos links vai 2px para a direita e 2px para cima (PROJ-28)', async ({
+    page,
+  }) => {
+    await open(page, DESKTOP);
+    await addDemo(page);
+    const item = cards(page).first();
+    await expect(icons(item)).toHaveCount(2);
+    for (const icon of await icons(item).all()) expect(await transformOf(icon)).toBe('none');
+    await item.hover();
+    await settle(page);
+    for (const icon of await icons(item).all()) {
+      expect(await transformOf(icon)).toBe('matrix(1, 0, 0, 1, 2, -2)');
+    }
+  });
+
+  test('sem hover fino (toque), passar o ponteiro não muda o card (PROJ-27)', async ({
+    browser,
+  }) => {
+    const context = await browser.newContext({ ...MOBILE_TOUCH });
+    const page = await context.newPage();
+    await open(page, MOBILE);
+    expect(
+      await page.evaluate(() => matchMedia('(hover: hover) and (pointer: fine)').matches),
+    ).toBe(false);
+    const item = cards(page).first();
+    const h3 = item.getByRole('heading', { level: 3 });
+    await item.hover();
+    await settle(page);
+    expect(await borderOf(item)).toBe(await tokenColor(page, '--color-border-default'));
+    expect(await color(h3)).toBe(await tokenColor(page, '--color-text-primary'));
+    expect(await transformOf(item)).toBe('none');
+    for (const icon of await icons(item).all()) expect(await transformOf(icon)).toBe('none');
+    await context.close();
+  });
+
+  test('com movimento reduzido o hover muda só as cores, sem transform (PROJ-29)', async ({
+    page,
+  }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await open(page, DESKTOP);
+    const item = cards(page).first();
+    const h3 = item.getByRole('heading', { level: 3 });
+    await item.hover();
+    await settle(page);
+    expect(await borderOf(item)).toBe(await tokenColor(page, '--color-border-accent'));
+    expect(await color(h3)).toBe(await tokenColor(page, '--color-text-accent'));
+    expect(await transformOf(item)).toBe('none');
+    for (const icon of await icons(item).all()) expect(await transformOf(icon)).toBe('none');
+  });
+
+  test('pressionado, o card fica em translateY(0) scale(0.99), em 120ms ease-out (PROJ-30)', async ({
+    page,
+  }) => {
+    await open(page, DESKTOP);
+    const item = cards(page).first();
+    await item.hover();
+    await settle(page);
+    await page.mouse.down();
+    const press = await transitionOf(item, 'transform');
+    await settle(page);
+    const transform = await transformOf(item);
+    // Solta fora do card: o clique não abre o GitHub (sem rede externa).
+    await page.mouse.move(1, 1);
+    await page.mouse.up();
+    const easeOut = await transitionOf(item, 'border-color');
+    expect(press).toEqual({ duration: '0.12s', easing: easeOut.easing });
+    expect(transform).toBe('matrix(0.99, 0, 0, 0.99, 0, 0)');
+  });
 });

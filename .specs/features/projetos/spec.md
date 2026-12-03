@@ -92,9 +92,9 @@ da nav aponta para `#projetos`, que não existe, e o projeto `payments` não apa
 | PROJ-24 | AC 24 | T6 | Implementing |
 | PROJ-25 | AC 25 | T5 | Implementing |
 | PROJ-26 | AC 26 | T5 | Implementing |
-| PROJ-27 | AC 27 | T8 | In Tasks |
-| PROJ-28 | AC 28 | T8 | In Tasks |
-| PROJ-29 | AC 29 | T8 | In Tasks |
-| PROJ-30 | AC 30 | T8 | In Tasks |
+| PROJ-27 | AC 27 | T8 | Implementing |
+| PROJ-28 | AC 28 | T8 | Implementing |
+| PROJ-29 | AC 29 | T8 | Implementing |
+| PROJ-30 | AC 30 | T8 | Implementing |
 
 **Coverage:** 30 total, 30 mapped to tasks, 0 unmapped.
