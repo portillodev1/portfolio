@@ -50,7 +50,7 @@ T5 → T6 → T7 → T8
 **Tests**: unit
 **Gate**: quick
 
-### T2: Button com descrição acessível
+### T2: Button com descrição acessível ✅
 **What**: Prop `describedBy` vira `aria-describedby` no `a`; sem a prop, o atributo não existe (base do PROJ-12).
 **Where**: `src/components/Button.astro`
 **Depends on**: T1
