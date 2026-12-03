@@ -14,7 +14,7 @@ da nav aponta para `#projetos`, que não existe, e o projeto `payments` não apa
 |---|---|---|---|
 | Textos dos links | Novo bloco `ui.projeto`: `github` "Ver código no GitHub", `demo` "Ver demo" | Textos do handoff; microcopy fica em `ui` (AD-007) | y |
 | Nav sem projetos | Com `itens` vazio, a nav omite o item `#projetos` (desktop e menu mobile) | Sem a seção, o link quebraria | y |
-| Tablet (768–1023px) | 1 coluna, card com largura total; corte em 1024px | Não desenhado; mesmo corte da F4 | y |
+| Grade fora de 1440px | < 1024px: 1 coluna, largura total; ≥ 1024px: 3 colunas iguais (384px em 1440px) | 3×384px só cabe a partir de 1440px; decisões do dono | y |
 | Hover e press | Entram na F5, com `prefers-reduced-motion` | Escolha do dono | y |
 | Ícone dos links | `arrow-up-right` nos dois | Tabela de movimento cita a seta do card; links externos | y |
 | Links no card | Em linha com 24px de gap e quebra; no fim do card (`margin-top: auto`) | Alinha os links numa linha da grade; o handoff não fixa o gap | y |
@@ -47,11 +47,11 @@ da nav aponta para `#projetos`, que não existe, e o projeto `payments` não apa
 **User Story**: Como recrutador, quero abrir o código clicando no card, no desktop e no celular.
 16. WHEN o ponto clicado é o centro da descrição THEN o elemento sob o ponteiro SHALL ser o link do GitHub (área estendida com `::after`).
 17. WHEN o ponto clicado é o centro do link de demo THEN o elemento sob o ponteiro SHALL ser o link de demo.
-18. WHILE a largura é ≥ 1024px os cards SHALL medir 384px, em 3 colunas com 24px de gap entre colunas e entre linhas; o 1º card SHALL começar na borda esquerda do conteúdo.
+18. WHILE a largura é ≥ 1024px os cards SHALL ficar em 3 colunas iguais com 24px de gap entre colunas e entre linhas, medindo 384px em 1440px; o 1º card SHALL começar na borda esquerda do conteúdo.
 19. WHEN há 4 projetos e a largura é 1440px THEN o 4º card SHALL começar a 2ª linha, na 1ª coluna.
 20. WHILE a largura é < 1024px cada card SHALL ter a largura do conteúdo, empilhado a 24px do próximo.
 21. The card SHALL ter padding de 32px, 20px entre os filhos, borda 1px `--color-border-default`, raio `--radius-md` e fundo `--color-bg-page`, em 390px e 1440px.
-22. The links do card SHALL ficar em linha com 24px de gap, com quebra, depois da stack.
+22. The links do card SHALL ficar em linha com 24px de gap, com quebra, depois da stack e encostados no padding de baixo do card, mesmo quando outro card da linha é mais alto.
 23. The seção SHALL ter padding vertical de 128px (1440px) ou 80px (390px), cabeçalho a 64px (1440px) ou 40px (390px) do 1º card e `border-top-width` 0px.
 24. WHILE a largura é 390px a página SHALL não ter rolagem horizontal.
 25. The seção SHALL ter 1 `h2` e um `h3` por projeto, cada `h3` dentro do `article` do seu projeto.
@@ -83,13 +83,13 @@ da nav aponta para `#projetos`, que não existe, e o projeto `payments` não apa
 | PROJ-15 | AC 15 | T1 | Implementing |
 | PROJ-16 | AC 16 | T7 | In Tasks |
 | PROJ-17 | AC 17 | T7 | In Tasks |
-| PROJ-18 | AC 18 | T6 | In Tasks |
-| PROJ-19 | AC 19 | T6 | In Tasks |
-| PROJ-20 | AC 20 | T6 | In Tasks |
-| PROJ-21 | AC 21 | T6 | In Tasks |
-| PROJ-22 | AC 22 | T6 | In Tasks |
-| PROJ-23 | AC 23 | T6 | In Tasks |
-| PROJ-24 | AC 24 | T6 | In Tasks |
+| PROJ-18 | AC 18 | T6 | Implementing |
+| PROJ-19 | AC 19 | T6 | Implementing |
+| PROJ-20 | AC 20 | T6 | Implementing |
+| PROJ-21 | AC 21 | T6 | Implementing |
+| PROJ-22 | AC 22 | T6 | Implementing |
+| PROJ-23 | AC 23 | T6 | Implementing |
+| PROJ-24 | AC 24 | T6 | Implementing |
 | PROJ-25 | AC 25 | T5 | Implementing |
 | PROJ-26 | AC 26 | T5 | Implementing |
 | PROJ-27 | AC 27 | T8 | In Tasks |

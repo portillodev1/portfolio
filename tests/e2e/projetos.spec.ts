@@ -160,3 +160,211 @@ for (const viewport of [MOBILE, DESKTOP]) {
     });
   });
 }
+
+const TABLET = { width: 1023, height: 900 };
+const SMALL_DESKTOP = { width: 1024, height: 900 };
+
+type Box = { x: number; y: number; width: number; height: number };
+const box = async (locator: Locator): Promise<Box> => (await locator.boundingBox())!;
+const bottom = (b: Box) => b.y + b.height;
+const right = (b: Box) => b.x + b.width;
+
+/**
+ * Completa a grade com cópias do card real até `total` cards (o content.json tem 1 projeto).
+ * `longer` repete a descrição da cópia nesse índice, para deixá-la mais alta que as outras.
+ */
+function fillCards(page: Page, total: number, longer?: number) {
+  return page.evaluate(
+    ({ total, longer }) => {
+      const first = document.querySelector('section#projetos article')!;
+      const grid = first.parentElement!;
+      while (grid.children.length < total) grid.append(first.cloneNode(true));
+      if (longer !== undefined) {
+        const p = grid.children[longer]!.querySelector('p')!;
+        p.textContent = `${p.textContent} `.repeat(6);
+      }
+    },
+    { total, longer },
+  );
+}
+
+test.describe('projetos: layout', () => {
+  test('em 1440px os cards medem 384px, em 3 colunas a 24px, a partir da borda do conteúdo (PROJ-18)', async ({
+    page,
+  }) => {
+    await open(page, DESKTOP);
+    await fillCards(page, 3);
+    const content = await box(section(page));
+    const all = await Promise.all((await cards(page).all()).map(box));
+    expect(all).toHaveLength(3);
+    expect(all[0]!.x).toBe(content.x);
+    for (const card of all) {
+      expect(card.width).toBe(384);
+      expect(card.y).toBe(all[0]!.y);
+    }
+    expect(all[1]!.x - right(all[0]!)).toBe(24);
+    expect(all[2]!.x - right(all[1]!)).toBe(24);
+  });
+
+  test('em 1024px os cards ficam em 3 colunas iguais a 24px, ocupando a largura do conteúdo (PROJ-18)', async ({
+    page,
+  }) => {
+    await open(page, SMALL_DESKTOP);
+    await fillCards(page, 3);
+    const content = await box(section(page));
+    const all = await Promise.all((await cards(page).all()).map(box));
+    expect(all[0]!.x).toBe(content.x);
+    for (const card of all) {
+      expect(card.width).toBeCloseTo((content.width - 48) / 3, 0);
+      expect(card.y).toBe(all[0]!.y);
+    }
+    expect(all[1]!.x - right(all[0]!)).toBeCloseTo(24, 0);
+    expect(all[2]!.x - right(all[1]!)).toBeCloseTo(24, 0);
+    expect(right(all[2]!)).toBeCloseTo(right(content), 0);
+  });
+
+  test('em 1440px, com 4 projetos, o 4º card começa a 2ª linha na 1ª coluna, 24px abaixo (PROJ-19)', async ({
+    page,
+  }) => {
+    await open(page, DESKTOP);
+    await fillCards(page, 4);
+    const all = await Promise.all((await cards(page).all()).map(box));
+    expect(all[3]!.x).toBe(all[0]!.x);
+    expect(all[3]!.y - Math.max(...all.slice(0, 3).map(bottom))).toBe(24);
+  });
+
+  for (const viewport of [MOBILE, TABLET]) {
+    test(`em ${viewport.width}px cada card tem a largura do conteúdo e fica 24px acima do próximo (PROJ-20)`, async ({
+      page,
+    }) => {
+      await open(page, viewport);
+      await fillCards(page, 2);
+      const content = await box(section(page));
+      const [first, second] = await Promise.all((await cards(page).all()).map(box));
+      for (const card of [first!, second!]) {
+        expect(card.x).toBe(content.x);
+        expect(card.width).toBe(content.width);
+      }
+      expect(second!.y - bottom(first!)).toBe(24);
+    });
+  }
+
+  for (const viewport of [MOBILE, DESKTOP]) {
+    test(`em ${viewport.width}px o card tem padding de 32px, 20px entre os filhos, borda border-default, raio md e fundo bg-page (PROJ-21)`, async ({
+      page,
+    }) => {
+      await open(page, viewport);
+      const borderColor = await tokenColor(page, '--color-border-default');
+      const tokens = await page.evaluate(() => {
+        const probe = document.createElement('div');
+        probe.style.borderRadius = 'var(--radius-md)';
+        probe.style.backgroundColor = 'var(--color-bg-page)';
+        document.body.append(probe);
+        const s = getComputedStyle(probe);
+        const out = { radius: s.borderTopLeftRadius, background: s.backgroundColor };
+        probe.remove();
+        return out;
+      });
+      for (const item of await cards(page).all()) {
+        const style = await item.evaluate((el) => {
+          const s = getComputedStyle(el);
+          return {
+            padding: [s.paddingTop, s.paddingRight, s.paddingBottom, s.paddingLeft],
+            borderWidth: [
+              s.borderTopWidth,
+              s.borderRightWidth,
+              s.borderBottomWidth,
+              s.borderLeftWidth,
+            ],
+            borderStyle: s.borderTopStyle,
+            borderColor: s.borderTopColor,
+            radius: s.borderTopLeftRadius,
+            background: s.backgroundColor,
+          };
+        });
+        expect(style).toEqual({
+          padding: ['32px', '32px', '32px', '32px'],
+          borderWidth: ['1px', '1px', '1px', '1px'],
+          borderStyle: 'solid',
+          borderColor,
+          radius: tokens.radius,
+          background: tokens.background,
+        });
+        expect(tokens.radius).toBe('4px');
+        const gaps = await item.evaluate((el) => {
+          const rects = [...el.children].map((child) => child.getBoundingClientRect());
+          return rects.slice(1).map((rect, i) => Math.round(rect.top - rects[i]!.bottom));
+        });
+        expect(gaps.length).toBeGreaterThan(2);
+        expect(gaps).toEqual(gaps.map(() => 20));
+      }
+    });
+  }
+
+  for (const viewport of [MOBILE, DESKTOP]) {
+    test(`em ${viewport.width}px os links ficam em linha a 24px, com quebra, depois da stack (PROJ-22)`, async ({
+      page,
+    }) => {
+      await open(page, viewport);
+      for (const item of await cards(page).all()) {
+        const links = item.getByRole('link').first().locator('xpath=..');
+        const style = await links.evaluate((el) => {
+          const s = getComputedStyle(el);
+          return {
+            display: s.display,
+            direction: s.flexDirection,
+            gap: s.columnGap,
+            wrap: s.flexWrap,
+          };
+        });
+        expect(style).toEqual({ display: 'flex', direction: 'row', gap: '24px', wrap: 'wrap' });
+        expect((await box(links)).y - bottom(await box(item.getByRole('list')))).toBe(20);
+      }
+    });
+  }
+
+  test('em 1440px os links encostam no padding de baixo mesmo quando outro card da linha é mais alto (PROJ-22)', async ({
+    page,
+  }) => {
+    await open(page, DESKTOP);
+    await fillCards(page, 3, 1);
+    const all = await cards(page).all();
+    const heights = new Set<number>();
+    for (const item of all) {
+      const card = await box(item);
+      heights.add(card.height);
+      const links = await box(item.getByRole('link').first().locator('xpath=..'));
+      expect(bottom(card) - bottom(links)).toBe(33); // padding de 32px + borda de 1px
+    }
+    expect(heights.size).toBe(1);
+  });
+
+  for (const [viewport, pad, gap] of [
+    [DESKTOP, '128px', 64],
+    [MOBILE, '80px', 40],
+  ] as const) {
+    test(`em ${viewport.width}px a seção tem padding de ${pad}, cabeçalho a ${gap}px do 1º card e nenhuma borda superior (PROJ-23)`, async ({
+      page,
+    }) => {
+      await open(page, viewport);
+      const style = await section(page).evaluate((el) => {
+        const s = getComputedStyle(el);
+        return { top: s.paddingTop, bottom: s.paddingBottom, border: s.borderTopWidth };
+      });
+      expect(style).toEqual({ top: pad, bottom: pad, border: '0px' });
+      const header = await box(
+        section(page).getByRole('heading', { level: 2 }).locator('xpath=..'),
+      );
+      expect((await box(cards(page).first())).y - bottom(header)).toBe(gap);
+    });
+  }
+
+  test('em 390px a página não tem rolagem horizontal (PROJ-24)', async ({ page }) => {
+    await open(page, MOBILE);
+    const { scrollWidth, clientWidth } = await page.evaluate(() => ({
+      scrollWidth: document.documentElement.scrollWidth,
+      clientWidth: document.documentElement.clientWidth,
+    }));
+    expect(scrollWidth).toBe(clientWidth);
+  });
+});

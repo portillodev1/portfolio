@@ -78,8 +78,8 @@ T5 → T6 → T7 → T8
 **Tests**: e2e
 **Gate**: full
 
-### T6: Layout da seção
-**What**: Grade de 384px em 3 colunas com gap de 24px, 4º card na 2ª linha, uma coluna abaixo de 1024px, box do card, links em linha, espaços da seção, sem rolagem horizontal (PROJ-18..24).
+### T6: Layout da seção ✅
+**What**: Grade de 3 colunas iguais com gap de 24px (384px em 1440px), 4º card na 2ª linha, uma coluna abaixo de 1024px, box do card, links em linha, espaços da seção, sem rolagem horizontal (PROJ-18..24).
 **Where**: `src/components/Projects.astro`, `src/components/ProjectCard.astro`
 **Depends on**: T5
 **Tests**: e2e

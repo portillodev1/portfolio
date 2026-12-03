@@ -37,4 +37,17 @@ const { projetos = content.projetos } = Astro.props;
     margin-inline: auto;
     padding-block: var(--layout-section-padding);
   }
+
+  .cards {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-6);
+  }
+
+  /* 3 colunas iguais: 384px cada em 1440px (1200px de conteúdo). */
+  @media (min-width: 1024px) {
+    .cards {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
 </style>
