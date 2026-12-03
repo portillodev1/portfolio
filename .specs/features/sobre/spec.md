@@ -74,17 +74,17 @@ bio, formação e stack do `content.json` não aparecem na página.
 | SOBRE-06 | AC 6 | T2 | Implementing |
 | SOBRE-07 | AC 7 | T1 | Implementing |
 | SOBRE-08 | AC 8 | T2 | Implementing |
-| SOBRE-09 | AC 9 | - | Pending |
-| SOBRE-10 | AC 10 | - | Pending |
-| SOBRE-11 | AC 11 | - | Pending |
-| SOBRE-12 | AC 12 | - | Pending |
-| SOBRE-13 | AC 13 | - | Pending |
-| SOBRE-14 | AC 14 | - | Pending |
+| SOBRE-09 | AC 9 | T3 | Implementing |
+| SOBRE-10 | AC 10 | T3 | Implementing |
+| SOBRE-11 | AC 11 | T3 | Implementing |
+| SOBRE-12 | AC 12 | T3 | Implementing |
+| SOBRE-13 | AC 13 | T3 | Implementing |
+| SOBRE-14 | AC 14 | T3 | Implementing |
 | SOBRE-15 | AC 15 | T2 | Implementing |
 | SOBRE-16 | AC 16 | T2 | Implementing |
 | SOBRE-17 | AC 17 | T2 | Implementing |
 
-**Coverage:** 17 total, 0 mapped to tasks, 17 unmapped (Tasks ainda não rodou).
+**Coverage:** 17 total, 17 mapped to tasks, 0 unmapped.
 
 ## Success Criteria
 - [ ] Em 1440px, bio, formação e os 2 grupos da stack aparecem em duas colunas; em 390px, em uma coluna sem rolagem horizontal.

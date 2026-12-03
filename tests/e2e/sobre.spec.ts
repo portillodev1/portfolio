@@ -3,6 +3,7 @@ import content from '../../src/content/content.json' with { type: 'json' };
 
 const { sobre } = content;
 const DESKTOP = { width: 1440, height: 900 };
+const MOBILE = { width: 390, height: 844 };
 
 const section = (page: Page) => page.locator('section#sobre');
 
@@ -126,5 +127,113 @@ test.describe('sobre: qualidade', () => {
       'a[href], button, input, select, textarea, [tabindex]:not([tabindex="-1"])',
     );
     await expect(focusable).toHaveCount(0);
+  });
+});
+
+type Box = { x: number; y: number; width: number; height: number };
+const box = async (locator: ReturnType<Page['locator']>): Promise<Box> =>
+  (await locator.boundingBox())!;
+
+/** Coluna da bio e da formação, e coluna dos grupos da stack. */
+function columns(page: Page) {
+  const intro = section(page).getByText(sobre.bio, { exact: true }).locator('xpath=..');
+  const stack = section(page).locator('[id^="stack-"]').first().locator('xpath=../..');
+  return { intro, stack };
+}
+
+test.describe('sobre: layout', () => {
+  for (const width of [1024, 1440]) {
+    test(`em ${width}px as duas colunas ficam lado a lado, a 64px (SOBRE-09)`, async ({ page }) => {
+      await open(page, { width, height: 900 });
+      const { intro, stack } = columns(page);
+      const a = await box(intro);
+      const b = await box(stack);
+      expect(b.y).toBe(a.y);
+      expect(b.x - (a.x + a.width)).toBe(64);
+    });
+  }
+
+  test('em 1440px a formação fica 32px abaixo da bio e os grupos a 40px (SOBRE-10)', async ({
+    page,
+  }) => {
+    await open(page, DESKTOP);
+    const bio = await box(section(page).getByText(sobre.bio, { exact: true }));
+    const formacao = await box(
+      section(page)
+        .getByRole('list')
+        .filter({ has: page.getByText(sobre.formacao[0]!.curso, { exact: true }) }),
+    );
+    expect(formacao.y - (bio.y + bio.height)).toBe(32);
+
+    const groups = section(page).locator('[id^="stack-"]');
+    expect(await groups.count()).toBeGreaterThan(1);
+    for (let i = 1; i < (await groups.count()); i += 1) {
+      const prev = await box(groups.nth(i - 1).locator('xpath=..'));
+      const next = await box(groups.nth(i).locator('xpath=..'));
+      expect(next.y - (prev.y + prev.height)).toBe(40);
+    }
+  });
+
+  for (const viewport of [MOBILE, { width: 1023, height: 900 }]) {
+    test(`em ${viewport.width}px a stack fica abaixo da formação, a 40px, na mesma coluna (SOBRE-11)`, async ({
+      page,
+    }) => {
+      await open(page, viewport);
+      const { intro, stack } = columns(page);
+      const a = await box(intro);
+      const b = await box(stack);
+      expect(b.x).toBe(a.x);
+      expect(b.y - (a.y + a.height)).toBe(40);
+    });
+  }
+
+  test('as tags ficam a 8px umas das outras e quebram linha (SOBRE-12)', async ({ page }) => {
+    await open(page, MOBILE);
+    const group = Object.keys(sobre.stack)[0]!;
+    const items = section(page)
+      .getByRole('list', { name: group, exact: true })
+      .getByRole('listitem');
+    const boxes = await Promise.all((await items.all()).map((item) => box(item)));
+    const rows = new Set(boxes.map((b) => Math.round(b.y)));
+    expect(rows.size).toBeGreaterThan(1);
+    for (let i = 1; i < boxes.length; i += 1) {
+      const prev = boxes[i - 1]!;
+      const next = boxes[i]!;
+      if (Math.round(next.y) === Math.round(prev.y)) {
+        expect(next.x - (prev.x + prev.width)).toBe(8);
+      } else {
+        expect(next.y - (prev.y + prev.height)).toBe(8);
+      }
+    }
+  });
+
+  test('tem borda superior de 1px na cor --color-border-default (SOBRE-13)', async ({ page }) => {
+    await open(page, DESKTOP);
+    const border = await section(page).evaluate((el) => {
+      const probe = document.createElement('div');
+      probe.style.color = 'var(--color-border-default)';
+      document.body.append(probe);
+      const expected = getComputedStyle(probe).color;
+      probe.remove();
+      const style = getComputedStyle(el);
+      return {
+        width: style.borderTopWidth,
+        style: style.borderTopStyle,
+        color: style.borderTopColor,
+        expected,
+      };
+    });
+    expect(border.width).toBe('1px');
+    expect(border.style).toBe('solid');
+    expect(border.color).toBe(border.expected);
+  });
+
+  test('em 390px a página não tem rolagem horizontal (SOBRE-14)', async ({ page }) => {
+    await open(page, MOBILE);
+    const { scrollWidth, clientWidth } = await page.evaluate(() => ({
+      scrollWidth: document.documentElement.scrollWidth,
+      clientWidth: document.documentElement.clientWidth,
+    }));
+    expect(scrollWidth).toBe(clientWidth);
   });
 });

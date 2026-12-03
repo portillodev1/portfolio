@@ -1,7 +1,7 @@
 # Sobre Tasks
 
 Execute com a skill `tlc-spec-driven` (ative pelo nome; se não ativar, PARE).
-**Spec**: `.specs/features/sobre/spec.md` · **Design**: inline (sem `design.md`) · **Status**: In progress
+**Spec**: `.specs/features/sobre/spec.md` · **Design**: inline (sem `design.md`) · **Status**: Done
 
 ## Test Coverage Matrix
 > Guidelines found: `rules/tests.md`, `rules/implementation.md`, `AGENTS.md`.
@@ -47,7 +47,7 @@ T1 → T2 → T3
 **Tests**: e2e
 **Gate**: full
 
-### T3: Layout da seção
+### T3: Layout da seção ✅
 **What**: Duas colunas ≥ 1024px, uma coluna abaixo, espaços do handoff, borda superior, sem rolagem horizontal em 390px (SOBRE-09..14).
 **Where**: `src/components/About.astro`, `tests/e2e/sobre.spec.ts`
 **Depends on**: T2
