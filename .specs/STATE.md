@@ -17,7 +17,7 @@
 
 ## Handoff
 
-- **Feature:** sobre (F3) — concluída; T1–T4 (T4 = correção do Verifier); Verifier PASS na iteração 2 (20/20 ACs, 111 unit + 78 e2e, 8/8 mutantes). Relatório: `.specs/features/sobre/validation.md`
-- **Branch:** `feat/sobre` → PR para a `main` (AD-010)
-- **Próximo passo:** push e PR quando o dono pedir → revisão e merge → apagar `tasks.md` da F3 → F4 (`experiencia`) em `feat/experiencia`
+- **Feature:** experiencia (F4) — a iniciar (Specify). F3 (`sobre`) mergeada via PR #2; `tasks.md` da F3 apagado
+- **Branch:** `feat/experiencia` → PR para a `main` (AD-010)
+- **Próximo passo:** spec da F4 em `.specs/features/experiencia/spec.md` (design: `docs/design/components-blocks.md`)
 - **Bloqueios:** nenhum
