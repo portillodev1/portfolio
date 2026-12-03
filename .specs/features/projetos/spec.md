@@ -66,8 +66,8 @@ da nav aponta para `#projetos`, que não existe, e o projeto `payments` não apa
 ## Requirement Traceability
 | Requirement ID | Story | Task | Status |
 |---|---|---|---|
-| PROJ-01 | AC 1 | T5 | In Tasks |
-| PROJ-02 | AC 2 | T5 | In Tasks |
+| PROJ-01 | AC 1 | T5 | Implementing |
+| PROJ-02 | AC 2 | T5 | Implementing |
 | PROJ-03 | AC 3 | T3 | Implementing |
 | PROJ-04 | AC 4 | T3 | Implementing |
 | PROJ-05 | AC 5 | T3 | Implementing |
@@ -78,7 +78,7 @@ da nav aponta para `#projetos`, que não existe, e o projeto `payments` não apa
 | PROJ-10 | AC 10 | T3 | Implementing |
 | PROJ-11 | AC 11 | T3 | Implementing |
 | PROJ-12 | AC 12 | T3 | Implementing |
-| PROJ-13 | AC 13 | T5 | In Tasks |
+| PROJ-13 | AC 13 | T5 | Implementing |
 | PROJ-14 | AC 14 | T4 | Implementing |
 | PROJ-15 | AC 15 | T1 | Implementing |
 | PROJ-16 | AC 16 | T7 | In Tasks |
@@ -90,8 +90,8 @@ da nav aponta para `#projetos`, que não existe, e o projeto `payments` não apa
 | PROJ-22 | AC 22 | T6 | In Tasks |
 | PROJ-23 | AC 23 | T6 | In Tasks |
 | PROJ-24 | AC 24 | T6 | In Tasks |
-| PROJ-25 | AC 25 | T5 | In Tasks |
-| PROJ-26 | AC 26 | T5 | In Tasks |
+| PROJ-25 | AC 25 | T5 | Implementing |
+| PROJ-26 | AC 26 | T5 | Implementing |
 | PROJ-27 | AC 27 | T8 | In Tasks |
 | PROJ-28 | AC 28 | T8 | In Tasks |
 | PROJ-29 | AC 29 | T8 | In Tasks |

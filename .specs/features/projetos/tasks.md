@@ -71,7 +71,7 @@ T5 → T6 → T7 → T8
 **Tests**: unit
 **Gate**: quick
 
-### T5: Seção Projetos na Home
+### T5: Seção Projetos na Home ✅
 **What**: `Projects.astro` depois de Experiência, com SectionHeader e os cards; nada com `itens` vazio; conteúdo visível, hierarquia e axe nos dois temas e nas duas larguras (PROJ-01..13, PROJ-25, PROJ-26).
 **Where**: `src/components/Projects.astro`, `src/pages/index.astro`
 **Depends on**: None (fase 1 concluída)
