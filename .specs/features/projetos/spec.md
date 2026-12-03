@@ -68,16 +68,16 @@ da nav aponta para `#projetos`, que não existe, e o projeto `payments` não apa
 |---|---|---|---|
 | PROJ-01 | AC 1 | T5 | In Tasks |
 | PROJ-02 | AC 2 | T5 | In Tasks |
-| PROJ-03 | AC 3 | T3 | In Tasks |
-| PROJ-04 | AC 4 | T3 | In Tasks |
-| PROJ-05 | AC 5 | T3 | In Tasks |
-| PROJ-06 | AC 6 | T3 | In Tasks |
-| PROJ-07 | AC 7 | T3 | In Tasks |
-| PROJ-08 | AC 8 | T3 | In Tasks |
-| PROJ-09 | AC 9 | T3 | In Tasks |
-| PROJ-10 | AC 10 | T3 | In Tasks |
-| PROJ-11 | AC 11 | T3 | In Tasks |
-| PROJ-12 | AC 12 | T3 | In Tasks |
+| PROJ-03 | AC 3 | T3 | Implementing |
+| PROJ-04 | AC 4 | T3 | Implementing |
+| PROJ-05 | AC 5 | T3 | Implementing |
+| PROJ-06 | AC 6 | T3 | Implementing |
+| PROJ-07 | AC 7 | T3 | Implementing |
+| PROJ-08 | AC 8 | T3 | Implementing |
+| PROJ-09 | AC 9 | T3 | Implementing |
+| PROJ-10 | AC 10 | T3 | Implementing |
+| PROJ-11 | AC 11 | T3 | Implementing |
+| PROJ-12 | AC 12 | T3 | Implementing |
 | PROJ-13 | AC 13 | T5 | In Tasks |
 | PROJ-14 | AC 14 | T4 | In Tasks |
 | PROJ-15 | AC 15 | T1 | Implementing |

@@ -1,0 +1,75 @@
+---
+import Button from '~/components/Button.astro';
+import Tag from '~/components/Tag.astro';
+import { content } from '~/lib/content';
+import type { Content } from '~/lib/content';
+
+type Project = Content['projetos']['itens'][number];
+
+interface Props {
+  projeto: Project;
+  /** Posição do projeto na lista; dá o id do h3 (`projeto-1`, `projeto-2`...). */
+  index: number;
+}
+
+const { projeto, index } = Astro.props;
+const { ui } = content;
+const titleId = `projeto-${index + 1}`;
+---
+
+<article class="card">
+  {projeto.status && <Tag variant="status" label={projeto.status} />}
+  <h3 class="t-display-m" id={titleId}>
+    {projeto.nome}
+  </h3>
+  <p class="descricao t-body-m">{projeto.descricao}</p>
+  {projeto.stack.length > 0 && (
+    <ul class="stack">
+      {projeto.stack.map((item) => (
+        <li>
+          <Tag variant="stack" label={item} />
+        </li>
+      ))}
+    </ul>
+  )}
+  <div class="links">
+    <Button
+      variant="ghost"
+      label={ui.projeto.github}
+      href={projeto.github}
+      icon="arrow-up-right"
+      external
+      describedBy={titleId}
+    />
+    {projeto.demo && (
+      <Button
+        variant="ghost"
+        label={ui.projeto.demo}
+        href={projeto.demo}
+        icon="arrow-up-right"
+        external
+        describedBy={titleId}
+      />
+    )}
+  </div>
+</article>
+
+<style>
+  h3,
+  p,
+  ul {
+    margin: 0;
+  }
+
+  .descricao {
+    color: var(--color-text-secondary);
+  }
+
+  .stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    padding: 0;
+    list-style: none;
+  }
+</style>

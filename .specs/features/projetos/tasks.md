@@ -57,7 +57,7 @@ T5 → T6 → T7 → T8
 **Tests**: unit
 **Gate**: quick
 
-### T3: ProjectCard
+### T3: ProjectCard ✅
 **What**: Card com Tag `status` opcional, `h3`, descrição, stack opcional e links GitHub/demo com `aria-describedby` (PROJ-03..12).
 **Where**: `src/components/ProjectCard.astro`
 **Depends on**: T2
