@@ -35,7 +35,7 @@ T1 → T2 → T3 → T4
 ```
 ### Phase 2: Seção
 ```
-T5 → T6
+T5 → T6 → T7
 ```
 
 ## Task Breakdown
@@ -78,5 +78,12 @@ T5 → T6
 **What**: Colunas, bordas, paddings e espaços de desktop e mobile; sem rolagem horizontal (EXP-18..24).
 **Where**: `src/components/Experience.astro`, `src/components/ExperienceEntry.astro`, `src/components/DeliveryItem.astro`
 **Depends on**: T5
+**Tests**: e2e
+**Gate**: full
+
+### T7: Correções do Verifier (iteração 1) ✅
+**What**: ACs e testes para o gap de 8px do cabeçalho e a seção sem borda (mata M16 e M17); EXP-21/22 no mobile passam a medir todas as entregas (EXP-28, EXP-29).
+**Where**: `tests/e2e/experiencia.spec.ts`
+**Depends on**: T6
 **Tests**: e2e
 **Gate**: full

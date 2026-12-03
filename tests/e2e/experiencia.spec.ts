@@ -241,7 +241,6 @@ function padding(locator: Locator) {
 }
 
 const firstArticle = (page: Page) => articles(page).first();
-const firstItem = (page: Page) => firstArticle(page).getByRole('listitem').first();
 
 test.describe('experiência: layout', () => {
   for (const viewport of [SMALL_DESKTOP, DESKTOP]) {
@@ -304,20 +303,24 @@ test.describe('experiência: layout', () => {
       page,
     }) => {
       await open(page, viewport);
-      const item = firstItem(page);
-      const number = await box(item.locator('.number'));
-      const content = await box(item.getByRole('heading', { level: 4 }).locator('xpath=..'));
-      expect(content.x).toBe(number.x);
-      expect(content.y - bottom(number)).toBe(16);
+      for (const item of await section(page).getByRole('listitem').all()) {
+        const number = await box(item.locator('.number'));
+        const content = await box(item.getByRole('heading', { level: 4 }).locator('xpath=..'));
+        expect(content.x).toBe(number.x);
+        expect(content.y - bottom(number)).toBe(16);
+      }
     });
 
     test(`em ${viewport.width}px o dd fica abaixo do dt a 4px (EXP-22)`, async ({ page }) => {
       await open(page, viewport);
-      const dt = firstItem(page).locator('dt').first();
-      const term = await box(dt);
-      const desc = await box(dt.locator('xpath=following-sibling::dd[1]'));
-      expect(desc.x).toBe(term.x);
-      expect(desc.y - bottom(term)).toBe(4);
+      const dts = await section(page).locator('dt').all();
+      expect(dts.length).toBeGreaterThan(0);
+      for (const dt of dts) {
+        const term = await box(dt);
+        const desc = await box(dt.locator('xpath=following-sibling::dd[1]'));
+        expect(desc.x).toBe(term.x);
+        expect(desc.y - bottom(term)).toBe(4);
+      }
     });
   }
 
@@ -380,5 +383,28 @@ test.describe('experiência: layout', () => {
       clientWidth: document.documentElement.clientWidth,
     }));
     expect(scrollWidth).toBe(clientWidth);
+  });
+});
+
+test.describe('experiência: cabeçalho e borda', () => {
+  for (const viewport of [MOBILE, DESKTOP]) {
+    test(`em ${viewport.width}px os itens do cabeçalho da empresa ficam a 8px (EXP-28)`, async ({
+      page,
+    }) => {
+      await open(page, viewport);
+      for (const entry of await articles(page).all()) {
+        const gaps = await entry.locator('header').evaluate((el) => {
+          const rects = [...el.children].map((child) => child.getBoundingClientRect());
+          return rects.slice(1).map((rect, i) => rect.top - rects[i]!.bottom);
+        });
+        expect(gaps.length).toBeGreaterThanOrEqual(2);
+        expect(gaps).toEqual(gaps.map(() => 8));
+      }
+    });
+  }
+
+  test('a seção não tem borda superior (EXP-29)', async ({ page }) => {
+    await open(page);
+    expect(await border(section(page))).toMatchObject({ width: '0px' });
   });
 });

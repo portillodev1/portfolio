@@ -10,8 +10,7 @@ O recrutador quer ver o que o Gabriel entregou em cada empresa, com número quan
 ## Out of Scope
 | Feature | Reason |
 |---|---|
-| Entrada do SectionHeader ao rolar e NavLink ativo | F7 (`polimento`) |
-| Esconder a linha "Também" no mobile | Handoff: só se a página ficar longa demais; não é o caso com 4 empresas |
+| Entrada do SectionHeader, NavLink ativo, esconder "Também" no mobile | F7 (`polimento`); "Também" só sai se a página ficar longa demais (handoff) |
 
 ## Assumptions & Open Questions
 | Assumption / decision | Chosen default | Rationale | Confirmed? |
@@ -62,6 +61,8 @@ O recrutador quer ver o que o Gabriel entregou em cada empresa, com número quan
 25. The seção SHALL ter 1 `h2`, um `h3` por empresa e um `h4` por entrega, cada `h4` dentro do `article` da sua empresa.
 26. The página SHALL ter zero violações do axe na seção, nos temas claro e escuro, em 390px e 1440px.
 27. IF falta algum texto de `ui.entrega` THEN a validação do `content.json` SHALL falhar citando o caminho.
+28. The cabeçalho da empresa SHALL ter 8px entre `h3`, cargo, período e contexto, em 390px e 1440px.
+29. The `section` SHALL não ter borda superior (`border-top-width` 0px); a borda é a de cada `article`.
 
 ## Requirement Traceability
 | Requirement ID | Story | Task | Status |
@@ -93,8 +94,7 @@ O recrutador quer ver o que o Gabriel entregou em cada empresa, com número quan
 | EXP-25 | AC 25 | T5 | Implementing |
 | EXP-26 | AC 26 | T5 | Implementing |
 | EXP-27 | AC 27 | T1 | Implementing |
+| EXP-28 | AC 28 | T7 | Implementing |
+| EXP-29 | AC 29 | T7 | Implementing |
 
-**Coverage:** 27 total, 27 mapped to tasks, 0 unmapped.
-
-## Success Criteria
-- [ ] Em 1440px e 390px, as 4 empresas e as 9 entregas aparecem com métrica ou número de ordem; `verify.sh full` sai 0.
+**Coverage:** 29 total, 29 mapped to tasks, 0 unmapped.
