@@ -35,7 +35,7 @@ T1 → T2 → T3 → T4
 ```
 ### Phase 2: Seção
 ```
-T5 → T6 → T7 → T8
+T5 → T6 → T7 → T8 → T9
 ```
 
 ## Task Breakdown
@@ -92,5 +92,12 @@ T5 → T6 → T7 → T8
 **What**: EXP-29 testado em 390px e 1440px (mata M17b); os testes de conteúdo (EXP-01..17, EXP-25) rodam nas duas larguras e exigem visibilidade (lição L-012).
 **Where**: `tests/e2e/experiencia.spec.ts`
 **Depends on**: T7
+**Tests**: e2e
+**Gate**: full
+
+### T9: Correção do Verifier (iteração 3, aprovada pelo dono) ✅
+**What**: `toBeVisible` no `dt` do EXP-16 (mata V6) e, pela lição L-013, no h2, nos h3 e nos `<time>` (EXP-02, EXP-03, EXP-06).
+**Where**: `tests/e2e/experiencia.spec.ts`
+**Depends on**: T8
 **Tests**: e2e
 **Gate**: full

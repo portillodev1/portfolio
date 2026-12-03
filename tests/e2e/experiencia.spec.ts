@@ -57,6 +57,7 @@ for (const viewport of [MOBILE, DESKTOP]) {
 
     test('mostra rótulo, h2 e descrição do SectionHeader (EXP-02)', async ({ page }) => {
       await open(page, viewport);
+      await expect(section(page).getByRole('heading', { level: 2 })).toBeVisible();
       await expect(section(page).getByRole('heading', { level: 2 })).toHaveText(experiencia.titulo);
       await expect(section(page).getByText(experiencia.rotulo, { exact: true })).toBeVisible();
       await expect(section(page).getByText(experiencia.descricao, { exact: true })).toBeVisible();
@@ -69,7 +70,10 @@ for (const viewport of [MOBILE, DESKTOP]) {
       await expect(articles(page)).toHaveCount(experiencia.empresas.length);
       const h3 = articles(page).getByRole('heading', { level: 3 });
       await expect(h3).toHaveText(experiencia.empresas.map((e) => e.empresa));
-      for (const heading of await h3.all()) await expect(heading).toHaveClass(/\bt-display-m\b/);
+      for (const heading of await h3.all()) {
+        await expect(heading).toBeVisible();
+        await expect(heading).toHaveClass(/\bt-display-m\b/);
+      }
     });
 
     test('mostra cargo, "periodo · modelo" em text-secondary e as datas em <time> (EXP-04..06)', async ({
@@ -87,6 +91,7 @@ for (const viewport of [MOBILE, DESKTOP]) {
         expect(await color(linha)).toBe(secondary);
         const [inicio, fim] = empresa.periodo.split(' – ');
         await expect(linha.locator('time')).toHaveText([inicio!, fim!]);
+        for (const time of await linha.locator('time').all()) await expect(time).toBeVisible();
       }
       const motorola = article(page, 'Motorola Solutions').locator('time');
       await expect(motorola.nth(0)).toHaveAttribute('datetime', '2026-01');
@@ -192,6 +197,7 @@ for (const viewport of [MOBILE, DESKTOP]) {
           await expect(item.locator('dt')).toHaveText(pairs.map(([rotulo]) => rotulo!));
           await expect(item.locator('dd')).toHaveText(pairs.map(([, texto]) => texto!));
           for (const dt of await item.locator('dt').all()) {
+            await expect(dt).toBeVisible();
             await expect(dt).toHaveClass(/\bt-label\b/);
             expect(await color(dt)).toBe(secondary);
           }
