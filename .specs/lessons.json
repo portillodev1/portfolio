@@ -3,7 +3,7 @@
   "promote_threshold": 2,
   "window_days": 45,
   "quarantine_threshold": 2,
-  "next_id": 14,
+  "next_id": 16,
   "lessons": [
     {
       "id": "L-001",
@@ -241,6 +241,42 @@
       ],
       "created": "2026-12-03T03:58:04Z",
       "last_seen": "2026-12-03T03:58:04Z"
+    },
+    {
+      "id": "L-014",
+      "key": "surviving_mutant::when real content has a single item test list order and per position ids in the composing component with at least two items",
+      "text": "When real content has a single item, test list order and per-position ids in the composing component with at least two items",
+      "signal": "surviving_mutant",
+      "scope": "composition",
+      "status": "candidate",
+      "features": [
+        "projetos"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "validation.md M14/M15; src/components/Projects.astro:24-25; tests/unit/components/Projects.test.ts (PROJ-03, PROJ-12) (composition)"
+      ],
+      "created": "2026-12-03T14:49:24Z",
+      "last_seen": "2026-12-03T14:49:24Z"
+    },
+    {
+      "id": "L-015",
+      "key": "spec_deviation::specify the observable hit area behaviour not the pseudo element and check which pseudo elements the reused component already uses",
+      "text": "Specify the observable hit-area behaviour, not the pseudo-element, and check which pseudo-elements the reused component already uses",
+      "signal": "spec_deviation",
+      "scope": "spec-css",
+      "status": "candidate",
+      "features": [
+        "projetos"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "SPEC_DEVIATION src/components/ProjectCard.astro:110-113 (PROJ-16) (spec-css)"
+      ],
+      "created": "2026-12-03T14:49:24Z",
+      "last_seen": "2026-12-03T14:49:24Z"
     }
   ]
 }

@@ -17,7 +17,9 @@
 
 ## Handoff
 
-- **Feature:** projetos (F5) — spec aprovada pelo dono (30 ACs, todas as premissas confirmadas); `tasks.md` com T1–T8 em 2 fases, `validate_tasks` 0 erros (3 avisos de vários arquivos, justificados). Cabe num lote só: execução inline, sem sub-agents.
-- **Branch:** `feat/projetos` (AD-010)
-- **Próximo passo:** dono aprova as tarefas → Execute T1–T8 (um commit por tarefa) → Verifier
+- **Feature:** projetos (F5) — T1–T8 concluídas (fases 1 e 2), um commit por tarefa; fix do gap de teste em `aac1f0f`.
+- **Validação:** Verifier independente PASS na iteração 1 de 3 (`validation.md`): 30/30 ACs com evidência, sensor 14/14 mutantes mortos, `validate_state` 0 erros, `verify.sh full` verde.
+- **Branch:** `feat/projetos` (AD-010), sem push.
+- **Pendências do dono:** decidir se o AC 16 passa a citar `::before` (a área clicável usa `::before` porque o `::after` do Ghost é o sublinhado; `SPEC_DEVIATION` em `ProjectCard.astro`) e se o "Design inline" do `tasks.md` troca `repeat(auto-fill, 24rem)` pelo `repeat(3, minmax(0, 1fr))` do código.
+- **Próximo passo:** dono revisa → push e PR para a `main` → após o merge, apagar `tasks.md`.
 - **Bloqueios:** nenhum

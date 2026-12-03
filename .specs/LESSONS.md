@@ -90,6 +90,18 @@ Seen once or not yet corroborated. Tracked, not trusted.
 - evidence: V6 tests/e2e/experiencia.spec.ts:194 (EXP-16 dt without toBeVisible; dt hidden on mobile survived) (e2e-visibility)
 - last seen: 2026-12-03T03:58:04Z
 
+### L-014 - When real content has a single item, test list order and per-position ids in the composing component with at least two items
+- signal: `surviving_mutant` · recurrence: 1 feature(s) · scope: `composition` · harmful: 0
+- features: projetos
+- evidence: validation.md M14/M15; src/components/Projects.astro:24-25; tests/unit/components/Projects.test.ts (PROJ-03, PROJ-12) (composition)
+- last seen: 2026-12-03T14:49:24Z
+
+### L-015 - Specify the observable hit-area behaviour, not the pseudo-element, and check which pseudo-elements the reused component already uses
+- signal: `spec_deviation` · recurrence: 1 feature(s) · scope: `spec-css` · harmful: 0
+- features: projetos
+- evidence: SPEC_DEVIATION src/components/ProjectCard.astro:110-113 (PROJ-16) (spec-css)
+- last seen: 2026-12-03T14:49:24Z
+
 ## Quarantined (failed when applied - ignore)
 
 A confirmed lesson that recurred alongside failure. Kept for the maintainer to review.
