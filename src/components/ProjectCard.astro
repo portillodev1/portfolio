@@ -70,6 +70,8 @@ const titleId = `projeto-${index + 1}`;
     border: 1px solid var(--color-border-default);
     border-radius: var(--radius-md);
     background: var(--color-bg-page);
+    /* Recorta a área estendida do link do GitHub na borda do card. */
+    overflow: clip;
   }
 
   .descricao {
@@ -90,5 +92,22 @@ const titleId = `projeto-${index + 1}`;
     flex-wrap: wrap;
     gap: var(--space-6);
     margin-top: auto;
+  }
+
+  /*
+   * Card clicável: o link do GitHub ganha uma área que cobre o card todo.
+   * SPEC_DEVIATION: a área usa `::before`, não `::after` (PROJ-16).
+   * Reason: o `::after` do Ghost é o sublinhado, ancorado no próprio link; por isso a área
+   * sai do link para todos os lados e o `overflow: clip` do card corta no contorno dele.
+   */
+  .links > :global(a:first-child)::before {
+    content: '';
+    position: absolute;
+    inset: -100vmax;
+  }
+
+  /* O link de demo fica acima da área do GitHub (PROJ-17). */
+  .links > :global(a + a) {
+    z-index: 1;
   }
 </style>

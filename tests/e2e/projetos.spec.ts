@@ -368,3 +368,56 @@ test.describe('projetos: layout', () => {
     expect(scrollWidth).toBe(clientWidth);
   });
 });
+
+/** Elemento sob o ponto central de `locator`, como o navegador decide o alvo do clique. */
+async function hitAt(locator: Locator) {
+  await locator.scrollIntoViewIfNeeded();
+  return locator.evaluateHandle((el) => {
+    const r = el.getBoundingClientRect();
+    return document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2)!;
+  });
+}
+
+/** Acrescenta ao card um link de demo, cópia do link do GitHub (o content.json não tem demo). */
+function addDemo(page: Page) {
+  return page.evaluate(
+    ({ demo }) => {
+      const github = document.querySelector('section#projetos article a')!;
+      const link = github.cloneNode(true) as HTMLAnchorElement;
+      link.href = 'https://example.com/demo';
+      link.querySelector('span')!.textContent = demo;
+      github.parentElement!.append(link);
+    },
+    { demo: ui.projeto.demo },
+  );
+}
+
+test.describe('projetos: card clicável', () => {
+  for (const viewport of [MOBILE, DESKTOP]) {
+    test(`em ${viewport.width}px o centro da descrição cai no link do GitHub (PROJ-16)`, async ({
+      page,
+    }) => {
+      await open(page, viewport);
+      for (const projeto of projetos.itens) {
+        const item = card(page, projeto.nome);
+        const descricao = item.getByText(projeto.descricao, { exact: true });
+        const github = item.getByRole('link', { name: githubName, exact: true });
+        const hit = await hitAt(descricao);
+        expect(await github.evaluate((el, target) => el === target, hit)).toBe(true);
+      }
+    });
+
+    test(`em ${viewport.width}px o centro do link de demo cai no próprio link de demo (PROJ-17)`, async ({
+      page,
+    }) => {
+      await open(page, viewport);
+      await addDemo(page);
+      const demo = cards(page)
+        .first()
+        .getByRole('link', { name: `${ui.projeto.demo} ${ui.nova_aba}`, exact: true });
+      await expect(demo).toBeVisible();
+      const hit = await hitAt(demo);
+      expect(await demo.evaluate((el, target) => el.contains(target), hit)).toBe(true);
+    });
+  }
+});

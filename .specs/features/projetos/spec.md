@@ -81,8 +81,8 @@ da nav aponta para `#projetos`, que não existe, e o projeto `payments` não apa
 | PROJ-13 | AC 13 | T5 | Implementing |
 | PROJ-14 | AC 14 | T4 | Implementing |
 | PROJ-15 | AC 15 | T1 | Implementing |
-| PROJ-16 | AC 16 | T7 | In Tasks |
-| PROJ-17 | AC 17 | T7 | In Tasks |
+| PROJ-16 | AC 16 | T7 | Implementing |
+| PROJ-17 | AC 17 | T7 | Implementing |
 | PROJ-18 | AC 18 | T6 | Implementing |
 | PROJ-19 | AC 19 | T6 | Implementing |
 | PROJ-20 | AC 20 | T6 | Implementing |

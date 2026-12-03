@@ -85,7 +85,7 @@ T5 → T6 → T7 → T8
 **Tests**: e2e
 **Gate**: full
 
-### T7: Card clicável
+### T7: Card clicável ✅
 **What**: `::after` do link do GitHub cobre o card; o centro da descrição cai no link do GitHub e o centro do link de demo cai nele (PROJ-16, PROJ-17).
 **Where**: `src/components/ProjectCard.astro`
 **Depends on**: T6
