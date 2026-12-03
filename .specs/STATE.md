@@ -17,7 +17,8 @@
 
 ## Handoff
 
-- **Feature:** experiencia (F4) — concluída; T1–T6 + correções T7–T9; Verifier PASS na iteração 4 (a 4ª aprovada pelo dono após o limite de 3): 29/29 ACs, 153 unit + 125 e2e, 8/8 mutantes no escopo (V9, faixa de breakpoint inventada, fora do placar). Relatório: `.specs/features/experiencia/validation.md`
-- **Branch:** `feat/experiencia` → PR para a `main` (AD-010)
-- **Próximo passo:** push e PR quando o dono pedir → revisão e merge → apagar `tasks.md` da F4 → F5 (`projetos`) em `feat/projetos`
+- **Feature:** projetos (F5) — Specify pronto: `.specs/features/projetos/spec.md`, 30 ACs (`PROJ-01`–`PROJ-30`), `validate_spec` 0 erros. 4 decisões do dono já na spec (`ui.projeto`, nav sem projetos, tablet em 1 coluna, hover na F5); 7 padrões do agente aguardam OK.
+- **F4:** PR #3 mergeado na `main`; `tasks.md` da F4 apagado.
+- **Branch:** `feat/projetos`, criada da `main` atualizada (AD-010)
+- **Próximo passo:** dono aprova a spec → Tasks (`tasks.md`) → Execute → Verifier
 - **Bloqueios:** nenhum
