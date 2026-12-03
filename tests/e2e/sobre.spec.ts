@@ -237,3 +237,59 @@ test.describe('sobre: layout', () => {
     expect(scrollWidth).toBe(clientWidth);
   });
 });
+
+/** Cor calculada de um token de cor, para comparar com `getComputedStyle`. */
+function tokenColor(page: Page, token: string) {
+  return page.evaluate((name) => {
+    const probe = document.createElement('div');
+    probe.style.color = `var(${name})`;
+    document.body.append(probe);
+    const color = getComputedStyle(probe).color;
+    probe.remove();
+    return color;
+  }, token);
+}
+
+test.describe('sobre: medidas e tipografia', () => {
+  for (const width of [1024, 1440]) {
+    test(`em ${width}px a coluna de bio e formação mede 560px (SOBRE-18)`, async ({ page }) => {
+      await open(page, { width, height: 900 });
+      expect((await box(columns(page).intro)).width).toBe(560);
+    });
+  }
+
+  for (const [viewport, padding] of [
+    [DESKTOP, '128px'],
+    [MOBILE, '80px'],
+  ] as const) {
+    test(`em ${viewport.width}px a seção tem padding vertical de ${padding} (SOBRE-19)`, async ({
+      page,
+    }) => {
+      await open(page, viewport);
+      const { top, bottom } = await section(page).evaluate((el) => {
+        const style = getComputedStyle(el);
+        return { top: style.paddingTop, bottom: style.paddingBottom };
+      });
+      expect(top).toBe(padding);
+      expect(bottom).toBe(padding);
+    });
+  }
+
+  test('o curso usa .t-body-m em text-primary e o quando .t-caption em text-secondary (SOBRE-20)', async ({
+    page,
+  }) => {
+    await open(page, DESKTOP);
+    const primary = await tokenColor(page, '--color-text-primary');
+    const secondary = await tokenColor(page, '--color-text-secondary');
+    expect(primary).not.toBe(secondary);
+
+    for (const entry of sobre.formacao) {
+      const curso = section(page).getByText(entry.curso, { exact: true });
+      const quando = section(page).getByText(entry.quando, { exact: true });
+      await expect(curso).toHaveClass(/\bt-body-m\b/);
+      await expect(quando).toHaveClass(/\bt-caption\b/);
+      await expect(curso).toHaveCSS('color', primary);
+      await expect(quando).toHaveCSS('color', secondary);
+    }
+  });
+});

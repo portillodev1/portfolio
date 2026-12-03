@@ -29,7 +29,7 @@ Execute com a skill `tlc-spec-driven` (ative pelo nome; se não ativar, PARE).
 ## Execution Plan
 ### Phase 1: Conteúdo
 ```
-T1 → T2 → T3
+T1 → T2 → T3 → T4
 ```
 
 ## Task Breakdown
@@ -51,5 +51,12 @@ T1 → T2 → T3
 **What**: Duas colunas ≥ 1024px, uma coluna abaixo, espaços do handoff, borda superior, sem rolagem horizontal em 390px (SOBRE-09..14).
 **Where**: `src/components/About.astro`, `tests/e2e/sobre.spec.ts`
 **Depends on**: T2
+**Tests**: e2e
+**Gate**: full
+
+### T4: Correções do Verifier (iteração 1) ✅
+**What**: ACs e testes para a coluna de 560px, o padding da seção e a tipografia da formação; mata os mutantes M6, M9 e M14 (SOBRE-18..20).
+**Where**: `tests/e2e/sobre.spec.ts`
+**Depends on**: T3
 **Tests**: e2e
 **Gate**: full

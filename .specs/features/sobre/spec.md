@@ -52,6 +52,9 @@ bio, formação e stack do `content.json` não aparecem na página.
 12. The tags de um grupo SHALL ficar a 8px umas das outras e quebrar linha quando não couberem.
 13. The seção SHALL ter borda superior de 1px na cor `--color-border-default`.
 14. WHILE a largura é 390px a página SHALL não ter rolagem horizontal (`scrollWidth` igual a `clientWidth`).
+18. WHILE a largura é ≥ 1024px a coluna de bio e formação SHALL medir exatamente 560px de largura.
+19. The seção SHALL ter `padding-top` e `padding-bottom` iguais a `--layout-section-padding`: 128px em 1440px e 80px em 390px.
+20. The item da formação SHALL mostrar `curso` em `.t-body-m` na cor `--color-text-primary` e `quando` em `.t-caption` na cor `--color-text-secondary`.
 
 ### P1: Qualidade
 **User Story**: Como dono, quero a seção coberta pelos sensores de acessibilidade.
@@ -83,8 +86,11 @@ bio, formação e stack do `content.json` não aparecem na página.
 | SOBRE-15 | AC 15 | T2 | Implementing |
 | SOBRE-16 | AC 16 | T2 | Implementing |
 | SOBRE-17 | AC 17 | T2 | Implementing |
+| SOBRE-18 | AC 18 | T4 | Implementing |
+| SOBRE-19 | AC 19 | T4 | Implementing |
+| SOBRE-20 | AC 20 | T4 | Implementing |
 
-**Coverage:** 17 total, 17 mapped to tasks, 0 unmapped.
+**Coverage:** 20 total, 20 mapped to tasks, 0 unmapped.
 
 ## Success Criteria
 - [ ] Em 1440px, bio, formação e os 2 grupos da stack aparecem em duas colunas; em 390px, em uma coluna sem rolagem horizontal.
