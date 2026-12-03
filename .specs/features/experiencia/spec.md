@@ -66,8 +66,8 @@ O recrutador quer ver o que o Gabriel entregou em cada empresa, com número quan
 ## Requirement Traceability
 | Requirement ID | Story | Task | Status |
 |---|---|---|---|
-| EXP-01 | AC 1 | - | Pending |
-| EXP-02 | AC 2 | - | Pending |
+| EXP-01 | AC 1 | T5 | Implementing |
+| EXP-02 | AC 2 | T5 | Implementing |
 | EXP-03 | AC 3 | T4 | Implementing |
 | EXP-04 | AC 4 | T4 | Implementing |
 | EXP-05 | AC 5 | T4 | Implementing |
@@ -90,8 +90,8 @@ O recrutador quer ver o que o Gabriel entregou em cada empresa, com número quan
 | EXP-22 | AC 22 | - | Pending |
 | EXP-23 | AC 23 | - | Pending |
 | EXP-24 | AC 24 | - | Pending |
-| EXP-25 | AC 25 | - | Pending |
-| EXP-26 | AC 26 | - | Pending |
+| EXP-25 | AC 25 | T5 | Implementing |
+| EXP-26 | AC 26 | T5 | Implementing |
 | EXP-27 | AC 27 | T1 | Implementing |
 
 **Coverage:** 27 total, 0 mapped to tasks, 27 unmapped (Tasks ainda não rodou).

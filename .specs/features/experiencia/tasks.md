@@ -67,7 +67,7 @@ T5 → T6
 **Tests**: unit
 **Gate**: quick
 
-### T5: Seção Experiência na Home
+### T5: Seção Experiência na Home ✅
 **What**: `Experience.astro` depois de Sobre, com SectionHeader e as empresas; conteúdo, hierarquia e axe na página (EXP-01..17, EXP-25, EXP-26).
 **Where**: `src/components/Experience.astro`, `src/pages/index.astro`
 **Depends on**: None (fase 1 concluída)
