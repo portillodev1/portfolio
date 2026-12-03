@@ -6,12 +6,13 @@ const { ui, pessoa } = content;
 const DESKTOP = { width: 1440, height: 900 };
 const MOBILE = { width: 390, height: 844 };
 
-async function axeViolations(page: Page) {
+async function axeViolations(page: Page, include?: string) {
   // Analisa o estado que o leitor vê: depois que a entrada animada termina.
   await page.evaluate(() =>
     Promise.all(document.getAnimations().map((a) => a.finished.catch(() => undefined))),
   );
-  const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze();
+  const builder = new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']);
+  const results = await (include ? builder.include(include) : builder).analyze();
   return results.violations.map(
     (v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`,
   );
@@ -33,6 +34,18 @@ for (const colorScheme of ['light', 'dark'] as const) {
       await page.emulateMedia({ colorScheme });
       await page.goto('/');
       expect(await axeViolations(page)).toEqual([]);
+    });
+  }
+
+  for (const viewport of [DESKTOP, MOBILE]) {
+    test(`zero violações axe na seção Sobre em ${viewport.width}px no tema ${colorScheme} (SOBRE-17)`, async ({
+      page,
+    }) => {
+      await page.setViewportSize(viewport);
+      await page.emulateMedia({ colorScheme });
+      await page.goto('/');
+      await expect(page.locator('section#sobre')).toBeVisible();
+      expect(await axeViolations(page, '#sobre')).toEqual([]);
     });
   }
 

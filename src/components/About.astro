@@ -1,0 +1,125 @@
+---
+import SectionHeader from '~/components/SectionHeader.astro';
+import Tag from '~/components/Tag.astro';
+import { content } from '~/lib/content';
+
+const { sobre } = content;
+const grupos = Object.entries(sobre.stack);
+---
+
+<section class="about" id="sobre" aria-labelledby="sobre-titulo">
+  <SectionHeader label={sobre.rotulo} title={sobre.titulo} id="sobre-titulo" />
+
+  <div class="body">
+    <div class="intro">
+      <p class="bio t-body-l">{sobre.bio}</p>
+      <ul class="formacao">
+        {sobre.formacao.map((item) => (
+          <li>
+            <span class="curso t-body-m">{item.curso}</span>
+            <span class="quando t-caption">{item.quando}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <div class="stack">
+      {grupos.map(([grupo, itens], i) => (
+        <div class="grupo">
+          <p class="t-label" id={`stack-${i}`}>
+            {grupo}
+          </p>
+          <ul class="tags" aria-labelledby={`stack-${i}`}>
+            {itens.map((item) => (
+              <li>
+                <Tag variant="stack" label={item} />
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .about {
+    display: flex;
+    flex-direction: column;
+    gap: var(--layout-section-gap);
+    max-width: var(--layout-content-max);
+    margin-inline: auto;
+    padding-block: var(--layout-section-padding);
+    border-top: 1px solid var(--color-border-default);
+  }
+
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  p {
+    margin: 0;
+  }
+
+  .body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-10);
+  }
+
+  .intro {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+    max-width: 35rem;
+  }
+
+  .formacao {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  .formacao li {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+  }
+
+  .quando {
+    color: var(--color-text-secondary);
+  }
+
+  .stack {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-10);
+  }
+
+  .grupo {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  .grupo .t-label {
+    color: var(--color-text-secondary);
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  @media (min-width: 64rem) {
+    .body {
+      display: grid;
+      grid-template-columns: 35rem 1fr;
+      align-items: start;
+      gap: var(--space-16);
+    }
+  }
+</style>

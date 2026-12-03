@@ -3,7 +3,7 @@
   "promote_threshold": 2,
   "window_days": 45,
   "quarantine_threshold": 2,
-  "next_id": 9,
+  "next_id": 11,
   "lessons": [
     {
       "id": "L-001",
@@ -148,6 +148,43 @@
       ],
       "created": "2026-12-02T21:10:32Z",
       "last_seen": "2026-12-02T21:10:32Z"
+    },
+    {
+      "id": "L-009",
+      "key": "surviving_mutant::turn every confirmed assumptions table decision size spacing typography into an ac with an assertion an assumption without an ac is never tested",
+      "text": "Turn every confirmed Assumptions-table decision (size, spacing, typography) into an AC with an assertion; an assumption without an AC is never tested",
+      "signal": "surviving_mutant",
+      "scope": "spec-assumptions",
+      "status": "candidate",
+      "features": [
+        "sobre"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "M6 src/components/About.astro:52 (padding-block) (spec-assumptions)",
+        "M14 src/components/About.astro:92 (.quando color) (spec-assumptions)"
+      ],
+      "created": "2026-12-03T02:59:47Z",
+      "last_seen": "2026-12-03T02:59:47Z"
+    },
+    {
+      "id": "L-010",
+      "key": "spec_precision_gap::when the design fixes an exact size write the ac as an exact value and assert equality not an upper bound",
+      "text": "When the design fixes an exact size, write the AC as an exact value and assert equality, not an upper bound",
+      "signal": "spec_precision_gap",
+      "scope": "e2e-layout",
+      "status": "candidate",
+      "features": [
+        "sobre"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "SOBRE-03 tests/e2e/sobre.spec.ts:51 (M9) (e2e-layout)"
+      ],
+      "created": "2026-12-03T02:59:47Z",
+      "last_seen": "2026-12-03T02:59:47Z"
     }
   ]
 }
