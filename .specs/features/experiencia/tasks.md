@@ -35,7 +35,7 @@ T1 → T2 → T3 → T4
 ```
 ### Phase 2: Seção
 ```
-T5 → T6 → T7
+T5 → T6 → T7 → T8
 ```
 
 ## Task Breakdown
@@ -85,5 +85,12 @@ T5 → T6 → T7
 **What**: ACs e testes para o gap de 8px do cabeçalho e a seção sem borda (mata M16 e M17); EXP-21/22 no mobile passam a medir todas as entregas (EXP-28, EXP-29).
 **Where**: `tests/e2e/experiencia.spec.ts`
 **Depends on**: T6
+**Tests**: e2e
+**Gate**: full
+
+### T8: Correções do Verifier (iteração 2) ✅
+**What**: EXP-29 testado em 390px e 1440px (mata M17b); os testes de conteúdo (EXP-01..17, EXP-25) rodam nas duas larguras e exigem visibilidade (lição L-012).
+**Where**: `tests/e2e/experiencia.spec.ts`
+**Depends on**: T7
 **Tests**: e2e
 **Gate**: full

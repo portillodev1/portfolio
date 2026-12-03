@@ -62,7 +62,7 @@ O recrutador quer ver o que o Gabriel entregou em cada empresa, com número quan
 26. The página SHALL ter zero violações do axe na seção, nos temas claro e escuro, em 390px e 1440px.
 27. IF falta algum texto de `ui.entrega` THEN a validação do `content.json` SHALL falhar citando o caminho.
 28. The cabeçalho da empresa SHALL ter 8px entre `h3`, cargo, período e contexto, em 390px e 1440px.
-29. The `section` SHALL não ter borda superior (`border-top-width` 0px); a borda é a de cada `article`.
+29. The `section` SHALL não ter borda superior (`border-top-width` 0px) em 390px e 1440px; a borda é a de cada `article`.
 
 ## Requirement Traceability
 | Requirement ID | Story | Task | Status |
