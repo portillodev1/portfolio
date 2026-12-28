@@ -14,6 +14,7 @@
 | AD-008 | Source Serif 4 variável com `opsz` (ADR-0003), aprovado pelo dono | O estático deixava os títulos mais largos que o Figma (h1 em 3 linhas) | 2026-12-02 |
 | AD-009 | Testes de axe e de layout rodam depois que `document.getAnimations()` terminam (`rules/tests.md`) | A entrada do hero (F2) deixa opacidade parcial por 580ms; o leitor avalia o estado final. HERO-17/18 protegem os estados sem JS e final | 2026-12-02 |
 | AD-010 | A partir da F2: uma branch por feature (`feat/<slug>`) e PR para a `main`; o dono revisa e faz o merge. Nada direto na `main` (ADR-0004) | Pedido do dono | 2026-12-02 |
+| AD-011 | Host = Vercel: `@astrojs/vercel` quando `VERCEL` existe no build, `@astrojs/node` no local e no CI; `verify.sh full` confere os dois (ADR-0005), aprovado pelo dono | Com o adaptador Node, `/` e `/api/health` davam 404 em produção | 2026-12-28 |
 
 ## Handoff
 

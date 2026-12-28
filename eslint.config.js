@@ -5,6 +5,7 @@ export default [
   {
     ignores: [
       'dist/',
+      '.vercel/',
       '.astro/',
       'node_modules/',
       'test-results/',

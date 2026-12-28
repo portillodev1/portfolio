@@ -5,9 +5,11 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 const verify = join(import.meta.dirname, '../../scripts/verify.sh');
+const VERCEL_CHECK = 'scripts/deploy/check-vercel-output.mjs';
 
 // Troca o npx por um stub: os sensores reais não rodam, só a orquestração do verify.sh.
-// failNodeScript troca também o node: só o script indicado falha, o resto roda no node real.
+// O node também é trocado: failNodeScript falha, a checagem da Vercel passa (o npx falso não gera
+// .vercel/output; ela tem teste próprio) e o resto roda no node real.
 function runVerify(mode: 'quick' | 'full', failWhenFirstArgIs = '', failNodeScript = '') {
   const bin = mkdtempSync(join(tmpdir(), 'npx-stub-'));
   const stub = join(bin, 'npx');
@@ -16,14 +18,12 @@ function runVerify(mode: 'quick' | 'full', failWhenFirstArgIs = '', failNodeScri
     `#!/usr/bin/env bash\n[[ "$1" == "${failWhenFirstArgIs}" ]] && exit 1\nexit 0\n`,
   );
   chmodSync(stub, 0o755);
-  if (failNodeScript) {
-    const node = join(bin, 'node');
-    writeFileSync(
-      node,
-      `#!/usr/bin/env bash\n[[ "$1" == "${failNodeScript}" ]] && exit 1\nexec "${process.execPath}" "$@"\n`,
-    );
-    chmodSync(node, 0o755);
-  }
+  const node = join(bin, 'node');
+  writeFileSync(
+    node,
+    `#!/usr/bin/env bash\n[[ "$1" == "${failNodeScript}" ]] && exit 1\n[[ "$1" == "${VERCEL_CHECK}" ]] && exit 0\nexec "${process.execPath}" "$@"\n`,
+  );
+  chmodSync(node, 0o755);
   try {
     return spawnSync('bash', [verify, mode], {
       encoding: 'utf8',
@@ -44,7 +44,7 @@ describe('scripts/verify.sh', () => {
     expect(result.stdout).toContain('PASS verify quick');
   });
 
-  it('full acrescenta build e e2e ao quick (BOOT-15)', () => {
+  it('full acrescenta a checagem da Vercel, o build e o e2e ao quick (BOOT-15)', () => {
     const result = runVerify('full');
     expect(result.status).toBe(0);
     expect(stepsIn(result.stdout)).toEqual([
@@ -54,6 +54,8 @@ describe('scripts/verify.sh', () => {
       'tokens',
       'design',
       'unit',
+      'vercel-build',
+      'vercel',
       'build',
       'e2e',
     ]);
@@ -65,6 +67,14 @@ describe('scripts/verify.sh', () => {
     expect(result.status).toBe(1);
     expect(result.stderr).toContain('FAIL [lint]');
     expect(stepsIn(result.stdout)).toEqual(['types', 'lint']);
+    expect(result.stdout).not.toContain('PASS');
+  });
+
+  it('sai 1 com FAIL [vercel] quando o build da Vercel daria 404, antes do e2e', () => {
+    const result = runVerify('full', '', VERCEL_CHECK);
+    expect(result.status).toBe(1);
+    expect(result.stderr).toContain('FAIL [vercel]');
+    expect(stepsIn(result.stdout)).not.toContain('e2e');
     expect(result.stdout).not.toContain('PASS');
   });
 

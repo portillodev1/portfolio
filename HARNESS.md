@@ -35,6 +35,7 @@
 | Spec da feature (`.specs/features/*/spec.md`, EARS) | guia | inferencial | antes da geração | — |
 | Vitest (`tests/unit`) | sensor | computacional | `verify.sh quick` | sim |
 | Playwright contra o servidor buildado (`tests/e2e`) | sensor | computacional | `verify.sh full` | sim (trace em `test-results/`) |
+| Build da Vercel: Home na raiz e API numa função (`scripts/deploy/check-vercel-output.mjs`) | sensor | computacional | `verify.sh full` | sim (rota + `FAIL [vercel]`) |
 | axe WCAG A/AA nos temas claro e escuro | sensor | computacional | `verify.sh full` | sim (regra + seletor) |
 | Verifier independente + mutantes | sensor | inferencial + computacional | fim da feature | sim (`validation.md`) |
 
@@ -60,3 +61,4 @@
 |---|---|---|
 | 2026-12-02 | Preferência do dono (herdada do `payments`): commits nunca atribuídos a IA | Hook `commit-msg` + BOUNDARIES do `AGENTS.md` |
 | 2026-12-02 | Regra "só tokens em componente" era só guia | Sensor `design` no gate quick (F1/T2) |
+| 2026-12-28 | Deploy "Ready" na Vercel com `/` e `/api/health` em 404 | Passos `vercel-build` e `vercel` no gate full (ADR-0005) |

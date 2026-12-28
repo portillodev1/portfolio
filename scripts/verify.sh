@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Sensores computacionais do repo (eval gates). Uso: scripts/verify.sh [quick|full]
 #   quick: tipos, lint, formatação, drift de tokens, cores/curvas literais e testes unitários
-#   full:  quick + build de produção + e2e (Playwright)
+#   full:  quick + build da Vercel conferido + build Node + e2e (Playwright)
 # Sai 0 só se tudo passar. A primeira falha para e diz o que fazer.
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -23,6 +23,9 @@ run_step design "troque a cor ou curva literal pelo token de src/styles/tokens.c
 run_step unit "um teste falhou; corrija o código, não o teste (rules/tests.md)." npx vitest run
 
 if [[ "$mode" == "full" ]]; then
+  # Antes do build Node: os dois escrevem em dist/, e o e2e usa o do Node.
+  run_step vercel-build "o build da Vercel falhou; leia o erro acima." env VERCEL=1 npx astro build
+  run_step vercel "a Home ou a API daria 404 na Vercel; veja a linha acima (ADR-0005)." node scripts/deploy/check-vercel-output.mjs
   run_step build "o build falhou; leia o erro acima (conteúdo inválido aparece com o caminho do campo)." npx astro build
   run_step e2e "um e2e falhou; veja o trace em test-results/ (npx playwright show-trace)." npx playwright test
 fi
