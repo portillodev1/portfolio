@@ -17,9 +17,8 @@
 
 ## Handoff
 
-- **Feature:** projetos (F5) — T1–T8 concluídas (fases 1 e 2), um commit por tarefa; fix do gap de teste em `aac1f0f`.
-- **Validação:** Verifier independente PASS na iteração 1 de 3 (`validation.md`): 30/30 ACs com evidência, sensor 14/14 mutantes mortos, `validate_state` 0 erros, `verify.sh full` verde.
-- **Branch:** `feat/projetos` (AD-010), sem push.
-- **Pendências do dono:** decidir se o AC 16 passa a citar `::before` (a área clicável usa `::before` porque o `::after` do Ghost é o sublinhado; `SPEC_DEVIATION` em `ProjectCard.astro`) e se o "Design inline" do `tasks.md` troca `repeat(auto-fill, 24rem)` pelo `repeat(3, minmax(0, 1fr))` do código.
-- **Próximo passo:** dono revisa → push e PR para a `main` → após o merge, apagar `tasks.md`.
+- **Feature:** contato (F6) — a iniciar (Specify). F5 (`projetos`) mergeada via PR #4; `tasks.md` da F5 apagado
+- **Branch:** `feat/contato` → PR para a `main` (AD-010)
+- **Pendência do dono (F5):** decidir se o AC 16 passa a citar `::before` (a área clicável usa `::before` porque o `::after` do Ghost é o sublinhado; `SPEC_DEVIATION` em `ProjectCard.astro`)
+- **Próximo passo:** spec da F6 em `.specs/features/contato/spec.md` (design: `docs/design/sections-theme-motion.md`)
 - **Bloqueios:** nenhum
