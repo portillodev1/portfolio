@@ -172,7 +172,7 @@ const bottom = (b: Box) => b.y + b.height;
 const right = (b: Box) => b.x + b.width;
 
 /**
- * Completa a grade com cópias do card real até `total` cards (o content.json tem 1 projeto).
+ * Completa a grade com cópias do card real até `total` cards (o content.json tem menos de 3 projetos).
  * `longer` repete a descrição da cópia nesse índice, para deixá-la mais alta que as outras.
  */
 function fillCards(page: Page, total: number, longer?: number) {
@@ -188,6 +188,15 @@ function fillCards(page: Page, total: number, longer?: number) {
     },
     { total, longer },
   );
+}
+
+/**
+ * Respiro entre a stack e os links: 20px. Em 3 colunas o card mais curto da linha estica e os links
+ * descem até o padding de baixo (AC 22), então só o mais alto fica com 20px exatos.
+ */
+function expectLinksGaps(gaps: number[], viewport: { width: number }) {
+  if (viewport.width < 1024) expect(gaps).toEqual(gaps.map(() => 20));
+  else expect(Math.min(...gaps)).toBe(20);
 }
 
 test.describe('projetos: layout', () => {
@@ -267,6 +276,7 @@ test.describe('projetos: layout', () => {
         probe.remove();
         return out;
       });
+      const linksGaps: number[] = [];
       for (const item of await cards(page).all()) {
         const style = await item.evaluate((el) => {
           const s = getComputedStyle(el);
@@ -298,8 +308,10 @@ test.describe('projetos: layout', () => {
           return rects.slice(1).map((rect, i) => Math.round(rect.top - rects[i]!.bottom));
         });
         expect(gaps.length).toBeGreaterThan(2);
+        linksGaps.push(gaps.pop()!);
         expect(gaps).toEqual(gaps.map(() => 20));
       }
+      expectLinksGaps(linksGaps, viewport);
     });
   }
 
@@ -308,6 +320,7 @@ test.describe('projetos: layout', () => {
       page,
     }) => {
       await open(page, viewport);
+      const linksGaps: number[] = [];
       for (const item of await cards(page).all()) {
         const links = item.getByRole('link').first().locator('xpath=..');
         const style = await links.evaluate((el) => {
@@ -320,8 +333,10 @@ test.describe('projetos: layout', () => {
           };
         });
         expect(style).toEqual({ display: 'flex', direction: 'row', gap: '24px', wrap: 'wrap' });
-        expect((await box(links)).y - bottom(await box(item.getByRole('list')))).toBe(20);
+        linksGaps.push((await box(links)).y - bottom(await box(item.getByRole('list'))));
+        expect(bottom(await box(item)) - bottom(await box(links))).toBe(33); // padding + borda
       }
+      expectLinksGaps(linksGaps, viewport);
     });
   }
 

@@ -211,7 +211,7 @@
       {
         "nome": "payments",
         "status": "Em desenvolvimento",
-        "descricao": "Gateway de pagamentos orientado a eventos em .NET, organizado como monolito modular, com os módulos Payments e Processing e um adquirente simulado.",
+        "descricao": "Gateway de pagamentos orientado a eventos em .NET, organizado como monolito modular. Evita cobrança duplicada com chave de idempotência, reprocessa falhas com tópicos de retry e DLQ no Kafka e tem adquirente simulado.",
         "stack": [
           "C#",
           ".NET 10",
@@ -219,9 +219,20 @@
           "PostgreSQL",
           "Kafka",
           "Docker Compose",
-          "xUnit"
+          "xUnit",
+          "Redis",
+          "Terraform",
+          "GitHub Actions"
         ],
         "github": "https://github.com/portillodev1/payments",
+        "demo": null
+      },
+      {
+        "nome": "suporte-ecommerce",
+        "status": "Em desenvolvimento",
+        "descricao": "Página de suporte de uma loja fictícia, com perguntas frequentes e um chat que responde com base nos documentos da loja e mostra as fontes. O modelo de linguagem roda localmente.",
+        "stack": ["Python", "FastAPI", "Angular", "TypeScript", "LangChain", "Ollama"],
+        "github": "https://github.com/portillodev1/suporte-ecommerce",
         "demo": null
       }
     ]
