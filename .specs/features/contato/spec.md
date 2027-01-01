@@ -57,25 +57,25 @@ Depois de ver os projetos, o recrutador quer falar com o Gabriel. Hoje o link "C
 ## Requirement Traceability
 | Requirement ID | Story | Task | Status |
 |---|---|---|---|
-| CONT-01 | AC 1 | T1 | Pending |
-| CONT-02 | AC 2 | T1 | Pending |
-| CONT-03 | AC 3 | T1 | Pending |
-| CONT-04 | AC 4 | T1 | Pending |
-| CONT-05 | AC 5 | T1 | Pending |
-| CONT-06 | AC 6 | T1 | Pending |
-| CONT-07 | AC 7 | T1 | Pending |
-| CONT-08 | AC 8 | T1 | Pending |
-| CONT-09 | AC 9 | T1 | Pending |
-| CONT-10 | AC 10 | T1 | Pending |
-| CONT-11 | AC 11 | T1 | Pending |
-| CONT-12 | AC 12 | T1 | Pending |
-| CONT-13 | AC 13 | T1 | Pending |
-| CONT-14 | AC 14 | T1 | Pending |
-| CONT-15 | AC 15 | T1 | Pending |
-| CONT-16 | AC 16 | T1 | Pending |
-| CONT-17 | AC 17 | T1 | Pending |
-| CONT-18 | AC 18 | T1 | Pending |
-| CONT-19 | AC 19 | T1 | Pending |
-| CONT-20 | AC 20 | T1 | Pending |
+| CONT-01 | AC 1 | T1 | Implemented |
+| CONT-02 | AC 2 | T1 | Implemented |
+| CONT-03 | AC 3 | T1 | Implemented |
+| CONT-04 | AC 4 | T1 | Implemented |
+| CONT-05 | AC 5 | T1 | Implemented |
+| CONT-06 | AC 6 | T1 | Implemented |
+| CONT-07 | AC 7 | T1 | Implemented |
+| CONT-08 | AC 8 | T1 | Implemented |
+| CONT-09 | AC 9 | T1 | Implemented |
+| CONT-10 | AC 10 | T1 | Implemented |
+| CONT-11 | AC 11 | T1 | Implemented |
+| CONT-12 | AC 12 | T1 | Implemented |
+| CONT-13 | AC 13 | T1 | Implemented |
+| CONT-14 | AC 14 | T1 | Implemented |
+| CONT-15 | AC 15 | T1 | Implemented |
+| CONT-16 | AC 16 | T1 | Implemented |
+| CONT-17 | AC 17 | T1 | Implemented |
+| CONT-18 | AC 18 | T1 | Implemented |
+| CONT-19 | AC 19 | T1 | Implemented |
+| CONT-20 | AC 20 | T1 | Implemented |
 
 **Coverage:** 20 total, 20 mapped to tasks, 0 unmapped.

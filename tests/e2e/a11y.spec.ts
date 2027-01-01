@@ -73,6 +73,18 @@ for (const colorScheme of ['light', 'dark'] as const) {
     });
   }
 
+  for (const viewport of [DESKTOP, MOBILE]) {
+    test(`zero violações axe na seção Contato em ${viewport.width}px no tema ${colorScheme} (CONT-19)`, async ({
+      page,
+    }) => {
+      await page.setViewportSize(viewport);
+      await page.emulateMedia({ colorScheme });
+      await page.goto('/');
+      await expect(page.locator('section#contato')).toBeVisible();
+      expect(await axeViolations(page, '#contato')).toEqual([]);
+    });
+  }
+
   test(`zero violações axe WCAG A/AA em 390px com o menu aberto no tema ${colorScheme} (UI-24)`, async ({
     page,
   }) => {

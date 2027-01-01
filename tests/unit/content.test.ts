@@ -75,6 +75,12 @@ describe('parseContent', () => {
     expect(() => parseContent(input)).toThrow(/ui\.projeto\.demo/);
   });
 
+  it('falha sem ui.contato.email e cita o caminho (CONT-08)', () => {
+    const input = clone();
+    delete input.ui.contato.email;
+    expect(() => parseContent(input)).toThrow(/ui\.contato\.email/);
+  });
+
   it.each(uiLeaves)('cita o caminho ui.%s quando esse texto falta (UI-09)', (leaf) => {
     const input = clone();
     const keys = leaf.split('.');
@@ -103,6 +109,7 @@ describe('parseContent', () => {
       rodape: { github: 'GitHub', linkedin: 'LinkedIn', email: 'E-mail' },
       entrega: { problema: 'Problema', acao: 'O que fiz', resultado: 'Resultado' },
       projeto: { github: 'Ver código no GitHub', demo: 'Ver demo' },
+      contato: { email: 'Enviar e-mail' },
     });
   });
 
@@ -127,6 +134,7 @@ describe('parseContent', () => {
     'ui.rodape',
     'ui.entrega',
     'ui.projeto',
+    'ui.contato',
   ];
 
   it.each(objectPaths)('recusa campo desconhecido em "%s" (BOOT-07)', (path) => {
