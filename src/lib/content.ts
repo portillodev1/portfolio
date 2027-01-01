@@ -95,6 +95,7 @@ export const contentSchema = z.strictObject({
     rodape: z.strictObject({ github: text, linkedin: text, email: text }),
     entrega: z.strictObject({ problema: text, acao: text, resultado: text }),
     projeto: z.strictObject({ github: text, demo: text }),
+    contato: z.strictObject({ email: text }),
   }),
 });
 

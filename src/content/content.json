@@ -261,6 +261,7 @@
     "nova_aba": "(abre em nova aba)",
     "rodape": { "github": "GitHub", "linkedin": "LinkedIn", "email": "E-mail" },
     "entrega": { "problema": "Problema", "acao": "O que fiz", "resultado": "Resultado" },
-    "projeto": { "github": "Ver código no GitHub", "demo": "Ver demo" }
+    "projeto": { "github": "Ver código no GitHub", "demo": "Ver demo" },
+    "contato": { "email": "Enviar e-mail" }
   }
 }

@@ -1,0 +1,92 @@
+---
+import Button from '~/components/Button.astro';
+import SectionHeader from '~/components/SectionHeader.astro';
+import { content } from '~/lib/content';
+
+const { contato, pessoa, ui } = content;
+const mailto = `mailto:${pessoa.email}`;
+---
+
+<section class="contact" id="contato" aria-labelledby="contato-titulo">
+  <SectionHeader
+    label={contato.rotulo}
+    title={contato.titulo}
+    description={contato.descricao}
+    id="contato-titulo"
+  />
+  <a class="email t-heading" href={mailto}>
+    {pessoa.email}
+  </a>
+  <ul class="links">
+    <li>
+      <Button variant="primary" icon="mail" full label={ui.contato.email} href={mailto} />
+    </li>
+    <li>
+      <Button
+        variant="ghost"
+        icon="arrow-up-right"
+        external
+        label={ui.rodape.linkedin}
+        href={pessoa.linkedin}
+      />
+    </li>
+    <li>
+      <Button
+        variant="ghost"
+        icon="arrow-up-right"
+        external
+        label={ui.rodape.github}
+        href={pessoa.github}
+      />
+    </li>
+  </ul>
+</section>
+
+<style>
+  .contact {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--layout-section-gap);
+    max-width: var(--layout-content-max);
+    margin-inline: auto;
+    padding-block: var(--layout-section-padding);
+  }
+
+  .email {
+    display: inline-flex;
+    align-items: center;
+    max-width: 100%;
+    min-height: 44px;
+    color: var(--color-text-primary);
+    overflow-wrap: anywhere;
+    text-decoration: none;
+  }
+
+  .links {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  @media (min-width: 1024px) {
+    /* Os valores de .t-display-m: a classe do e-mail muda com a largura. */
+    .email {
+      font-family: var(--font-family-display);
+      font-weight: 400;
+      font-size: var(--font-size-display-m);
+      line-height: var(--font-line-height-display-m);
+      letter-spacing: -0.01em;
+    }
+
+    .links {
+      flex-direction: row;
+      align-items: center;
+      gap: var(--space-6);
+    }
+  }
+</style>
