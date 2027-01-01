@@ -5,8 +5,8 @@ Depois de ver os projetos, o recrutador quer falar com o Gabriel. Hoje o link "C
 `#contato`, que não existe, e a página termina nos projetos.
 
 ## Goals
-- [ ] A seção `#contato` mostra o e-mail e os links de e-mail, LinkedIn e GitHub, com textos do `content.json`.
-- [ ] O link "Contato" da nav leva à seção; `scripts/verify.sh full` sai 0 com axe limpo nos dois temas.
+- [x] A seção `#contato` mostra o e-mail e os links de e-mail, LinkedIn e GitHub, com textos do `content.json`.
+- [x] O link "Contato" da nav leva à seção; `scripts/verify.sh full` sai 0 com axe limpo nos dois temas.
 
 ## Out of Scope
 | Feature | Reason |
@@ -57,25 +57,25 @@ Depois de ver os projetos, o recrutador quer falar com o Gabriel. Hoje o link "C
 ## Requirement Traceability
 | Requirement ID | Story | Task | Status |
 |---|---|---|---|
-| CONT-01 | AC 1 | T1 | Implemented |
-| CONT-02 | AC 2 | T1 | Implemented |
-| CONT-03 | AC 3 | T1 | Implemented |
-| CONT-04 | AC 4 | T1 | Implemented |
-| CONT-05 | AC 5 | T1 | Implemented |
-| CONT-06 | AC 6 | T1 | Implemented |
-| CONT-07 | AC 7 | T1 | Implemented |
-| CONT-08 | AC 8 | T1 | Implemented |
-| CONT-09 | AC 9 | T1 | Implemented |
-| CONT-10 | AC 10 | T1 | Implemented |
-| CONT-11 | AC 11 | T1 | Implemented |
-| CONT-12 | AC 12 | T1 | Implemented |
-| CONT-13 | AC 13 | T1 | Implemented |
-| CONT-14 | AC 14 | T1 | Implemented |
-| CONT-15 | AC 15 | T1 | Implemented |
-| CONT-16 | AC 16 | T1 | Implemented |
-| CONT-17 | AC 17 | T1 | Implemented |
-| CONT-18 | AC 18 | T1 | Implemented |
-| CONT-19 | AC 19 | T1 | Implemented |
-| CONT-20 | AC 20 | T1 | Implemented |
+| CONT-01 | AC 1 | T1 | Verified |
+| CONT-02 | AC 2 | T1 | Verified |
+| CONT-03 | AC 3 | T1 | Verified |
+| CONT-04 | AC 4 | T1 | Verified |
+| CONT-05 | AC 5 | T1 | Verified |
+| CONT-06 | AC 6 | T1 | Verified |
+| CONT-07 | AC 7 | T1 | Verified |
+| CONT-08 | AC 8 | T1 | Verified |
+| CONT-09 | AC 9 | T1 | Verified |
+| CONT-10 | AC 10 | T1 | Verified |
+| CONT-11 | AC 11 | T1 | Verified |
+| CONT-12 | AC 12 | T1 | Verified |
+| CONT-13 | AC 13 | T1 | Verified |
+| CONT-14 | AC 14 | T1 | Verified |
+| CONT-15 | AC 15 | T1 | Verified |
+| CONT-16 | AC 16 | T1 | Verified |
+| CONT-17 | AC 17 | T1 | Verified |
+| CONT-18 | AC 18 | T1 | Verified |
+| CONT-19 | AC 19 | T1 | Verified |
+| CONT-20 | AC 20 | T1 | Verified |
 
 **Coverage:** 20 total, 20 mapped to tasks, 0 unmapped.

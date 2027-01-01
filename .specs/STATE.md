@@ -18,8 +18,9 @@
 
 ## Handoff
 
-- **Feature:** contato (F6) — a iniciar (Specify). F5 (`projetos`) mergeada via PR #4; `tasks.md` da F5 apagado
+- **Feature:** contato (F6), só links (sem formulário, escolha do dono). Código e testes em `9a186ce`
+- **Validação:** Verifier independente PASS na iteração 0 (`validation.md`): 20/20 ACs com evidência, `verify.sh full` verde
 - **Branch:** `feat/contato` → PR para a `main` (AD-010)
 - **Pendência do dono (F5):** decidir se o AC 16 passa a citar `::before` (a área clicável usa `::before` porque o `::after` do Ghost é o sublinhado; `SPEC_DEVIATION` em `ProjectCard.astro`)
-- **Próximo passo:** spec da F6 em `.specs/features/contato/spec.md` (design: `docs/design/sections-theme-motion.md`)
+- **Próximo passo:** dono revisa e faz o merge → spec da F7 (`polimento`), incluindo a rolagem horizontal com só o texto a 200% (`validation.md` da F6, gap 4)
 - **Bloqueios:** nenhum
