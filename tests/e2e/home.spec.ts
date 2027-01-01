@@ -64,4 +64,11 @@ test.describe('home (esqueleto)', () => {
     await expect(focused).toHaveAttribute('href', '#conteudo');
     await expect(page.locator('main#conteudo')).toHaveCount(1);
   });
+
+  test('o PDF do "Baixar CV" responde 200 como application/pdf', async ({ request }) => {
+    const response = await request.get(content.pessoa.cv_pdf);
+    expect(response.status()).toBe(200);
+    expect(response.headers()['content-type']).toContain('application/pdf');
+    expect((await response.body()).subarray(0, 5).toString()).toBe('%PDF-');
+  });
 });
